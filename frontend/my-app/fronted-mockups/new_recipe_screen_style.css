@@ -1,0 +1,68 @@
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0px;
+}
+
+header {
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    overflow: hidden;
+    background-color:#f2e8c6;
+    position: relative;
+    padding: 0.5rem 2rem;
+}
+
+h1 {
+    color: #481d24;
+}
+
+h2 {
+    color: #481d24;
+    position: relative;
+    padding: 0.5rem 2rem;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    overflow: hidden;
+}
+
+textarea{
+ resize: none;
+}
+
+a.icon {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 2.2rem;
+    font-size: 25px;
+    color: #481d24;
+}
+
+.r_name{
+    border: none;
+    border-bottom: 2px solid #481d246e;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    overflow: hidden;
+    font-size: larger;
+    font-style: italic; 
+}
+.subtitle{
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    color: #481d24;
+    position: relative;
+    padding: 0.5rem 2rem;
+    font-size: large;
+}
+
+.ingredients{
+    padding: 0.5rem 2rem;
+}
+.instructions{
+    padding: 0.5rem 2rem;
+    padding-bottom: 3rem;
+}
+.my_button{
+    width: 8rem;
+    height: 2rem;
+    float: right;
+}
