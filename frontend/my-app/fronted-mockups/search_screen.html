@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Recipe Buddy</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="search_screen_style.css">
+
+        <!-- Load an icon library: for hamburger menu (bars) on small screens -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    </head>
+    <body>
+        <header>
+            <h1>Recipe Buddy</h1>
+            <a class="icon">
+                <i class="fa fa-bars"></i>
+            </a>
+        </header>
+        <main>
+            <div class="search_container">
+                <input type="text" placeholder="Chicken noodle soup" class="search">
+                <div class="search_tag_container">
+                    <button class="tag_select">Gluten-Free ✖</button>
+                </div>
+            </div>
+
+            <h3>Search Results</h3>
+            <div class="results_container">
+                <div class="result_card">
+                    <div class="result_card_body">
+                        <div class="result_card_text">
+                            <h4>Grandma's Chicken Noodle Soup</h4>
+                            <p>By <b>AmyPenguin</b></p>
+                            <p>★★★★★ (511)</p>
+                        </div>
+                        <div class="result_img">
+                            <div id="rectangle"></div>
+                        </div>
+                    </div>
+                    <div class="result_tags">
+                        <div class="mini_tag">Gluten-Free</div>
+                    </div>
+                </div>
+
+                <div class="result_card">
+                    <div class="result_card_body">
+                        <div class="result_card_text">
+                            <h4>Sick Day Soup</h4>
+                            <p>By <b>Benny124</b></p>
+                            <p>★★★★ (29)</p>
+                        </div>
+                        <div class="result_img">
+                            <div id="rectangle"></div>
+                        </div>
+                    </div>
+                    <div class="result_tags">
+                        <div class="mini_tag">Gluten-Free</div>
+                        <div class="mini_tag">Quick</div>
+                    </div>
+                </div>
+
+                <div class="result_card">
+                    <div class="result_card_body">
+                        <div class="result_card_text">
+                            <h4>Spicy Chicken Noodle Soup</h4>
+                            <p>By <b>Polly_Foler</b></p>
+                            <p>★★★★ (54)</p>
+                        </div>
+                        <div class="result_img">
+                            <div id="rectangle"></div>
+                        </div>
+                    </div>
+                    <div class="result_tags">
+                        <div class="mini_tag">Gluten-Free</div>
+                        <div class="mini_tag">Holiday</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <br>
+        <footer>
+            Copyright © CMPT 315 Recipe Buddy Team, 2025
+        </footer>
+    </body>
+</html>

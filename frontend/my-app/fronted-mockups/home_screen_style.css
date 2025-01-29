@@ -1,6 +1,8 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
     margin: 0px;
+    overflow: auto;
+    margin-bottom: 100px;
 }
 
 header {
@@ -11,8 +13,22 @@ header {
     padding: 0.5rem 2rem;
 }
 
-h1 {
+#main_content {
+    position: fixed;
+    right: 0;
+    left: 0;
+    margin-right: auto;
+    margin-left: auto;
+    min-height: 10em;
+    width: 90%;
+}
+
+h1, h2 {
     color: #481d24;
+}
+
+h2 {
+    text-align: center;
 }
 
 a.icon {
@@ -27,21 +43,88 @@ a.icon {
 
 .tagline {
     text-align: center;
-    font-weight: 400;
-    font-size: 40px;
-    padding: 3rem;
-}
-
-.search {
-    display: block;
-    height: 3vh;
-    width: 60vw;
-    margin: 0 auto;
-    padding: 0.75rem;
+    font-size: 45px;;
+    color: #481d24;
+    font-weight: bold;
+    padding: 0rem 1rem;
 }
 
 input {
-    font-size: 20px;
-    border: 2px solid #481d24;
+    display: block;
+    height: 3vh;
+    width: 60vw;
+    font-size: 18px;
+    padding: 0.75rem;
+    margin: 0 auto;
+    background-color: #f7f8f9;
+    border: 1px solid grey;
     border-radius: 10px;
 }
+
+.search_tag_container {
+    width: 61vw;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+.tag_select {
+    background-color: #a71d31;
+    border: 2px solid #a71d31;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0.2rem 0.1rem;
+    color: white;
+}
+
+.tag_select:hover {
+    background-color: white;
+    color: #a71d31;
+    border: 2px solid #a71d31;
+}
+
+.featured {
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    margin: 0 auto;
+}
+
+.featured_card {
+    background-color: #e5e5e5;
+    color: #a71d31;
+    border-radius: 10px;
+    padding: 1rem;
+
+    h3 {
+        color: black;
+    }
+}
+
+.result_img {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 10px;
+}
+
+#rectangle {
+    width: 300px;
+    height: 200px;
+    background: grey;
+    border-radius: 12px;
+}
+
+footer {
+    position: fixed;
+    background-color: white;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    font-size: 14px;
+    color: black;
+    text-align: center;
+    padding: 0.5rem;
+  }
