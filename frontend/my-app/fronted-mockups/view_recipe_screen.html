@@ -18,40 +18,125 @@
         </a>
     </header>
     <main>
-        <section id="hook-section">
-        <h2>Recipe Title</h2>
-        <nav>
-            <a href= "#recipe-section">Jump to Recipe</a>
-        </nav>
-        <img src="images/lasagna.png">
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
-        </section>
+        <div class="side-container"></div>
+        <div class="main-container">
+            <section id="hook-section">
 
-        <section id="recipe-section">
-            <div id="information">
-
+            <div id="top-title-and-author">
+            <h2>Recipe Title</h2>
+            <p>By [Author Name]</p>
             </div>
-            <div id="ingredients">
-                <h3>Ingredients</h3>
-                <ul>
-                    <li>500g pasta</li>
-                    <li>500 ml tomato sauce</li>
-                    <li>salt; <em>to taste</em></li>
-                    <li>100g cheese</li>
-                    <li>30 ml tomato paste</li>
-                    <li>100 g ricotta</li>
-                </ul>
 
+            <div class="options">
+                <div class="circle-shape"> 
+                    <a class="icon">
+                        <i class="fa fa-bookmark"></i>
+                    </a>
+                </div>
+                <div class="circle-shape"> 
+                    <a class="icon">
+                        <i class="fa fa-share"></i>
+                    </a>
+                </div>
             </div>
-            <div id="instructions">
-                <h3>Instructions</h3>
 
-            </div>
-        </section>
+            <nav>
+                <a id= "nav-recipe" href= "#recipe-section">↓ Jump to Recipe</a>
+            </nav>
 
-        <section id="review-section">
 
-        </section>
+            <img src="images/lasagna.png">
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
+            </section>
+
+            <section id="recipe-section">
+                <div id="recipe-info">
+                    <p>Prep Time: 10 min</p>
+                    <p>Cook Time: 25 min</p>
+                    <p>Total Time: 35 min</p>
+                    <p>Servings: 6</p>
+                </div>
+                <div id="ingredients">
+                    <h3>Ingredients</h3>
+                    <ul>
+                        <li>500g pasta</li>
+                        <li>500 ml tomato sauce</li>
+                        <li>salt; <em>to taste</em></li>
+                        <li>100g cheese</li>
+                        <li>30 ml tomato paste</li>
+                        <li>100 g ricotta</li>
+                    </ul>
+
+                </div>
+                <div id="instructions">
+                    <h3>Instructions</h3>
+                    <ol>
+                        <li>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quos corporis, laboriosam beatae vitae delectus, natus facilis laudantium.</li>
+                        <li>Odi corpori, natus facilis laudantium.</li>
+                        <li>Quir ioio, natus facilis soop.</li>
+                        <li> Quos corporis, laboriosam beatae vitae delectus, natus facilis laudantium.</li>
+
+
+                    </ol>
+
+                </div>
+            </section>
+
+            <section id="review-section">
+                <div class="flex-container review-header">
+                    <h3>Reviews</h3>
+                    <div class="flex-container">
+                        <p>5.0</p>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+                        <p>(1)</p>
+
+                    </div>
+
+                </div>
+                <!--Review example-->
+
+                <div class="review-container">
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum accusantium vel laborum enim aut architecto delectus error, alias incidunt nam, possimus earum ab suscipit aspernatur exercitationem consectetur ducimus excepturi. Et?S</p>
+                    <div class="flex-container">
+                        <p>5.0</p>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+                        <a class="icon star">
+                            <i class="fa fa-star"></i>
+                        </a>
+
+                    </div>
+                    <p>- [Username]</p>
+                </div>
+                <button>Write A Review</button>
+            </section>
+        </div>
+        <div class="side-container"></div>
+
     </main>
     <footer>
         <p>Copyright © Recipe Buddy 2025</p>
