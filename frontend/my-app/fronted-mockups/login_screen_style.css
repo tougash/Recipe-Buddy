@@ -38,6 +38,11 @@ input {
     border-radius: 10px;
 }
 
+#submit:hover {
+    background-color: #f7f8f9;
+    color: #1d232b;
+}
+
 .line {
     display: flex;
     align-items: center;
@@ -50,7 +55,7 @@ input {
     content: "";
     flex: 1;
     height: 1px;
-    background-color: black;
+    background-color: #1d232b;
     margin: 0 10px;
   }
   
@@ -78,8 +83,16 @@ input {
     background-color: white;
 }
 
+.social-button:hover {
+    background-color: #1d232b;  
+}
+
+.social-button:hover i {
+    color: white; 
+}
+
 i {
-    color: #333;
+    color: #1d232b;
 }
 
 a {
