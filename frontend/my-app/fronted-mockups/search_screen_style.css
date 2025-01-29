@@ -1,0 +1,156 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0px;
+    overflow: auto;
+}
+
+header {
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    overflow: hidden;
+    background-color:#f2e8c6;
+    position: relative;
+    padding: 0.5rem 2rem;
+}
+
+h1 {
+    color: #481d24;
+}
+
+h3 {
+    text-align: left;
+    padding-left: 2rem;
+}
+
+h4 {
+    margin-top: 0.5rem;
+}
+
+b {
+    color: #481d24;
+}
+
+p {
+    font-size: 14px;
+    margin: 0.5rem 0rem;
+}
+
+a.icon {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 2.2rem;
+    font-size: 25px;
+    color: #481d24;
+}
+
+.tagline {
+    text-align: center;
+    color: #481d24;
+    font-weight: bold;
+    font-size: 40px;
+    padding: 3rem;
+}
+
+.search_container {
+    margin: 1rem;
+}
+
+input {
+    display: block;
+    height: 3vh;
+    width: 80vw;
+    font-size: 18px;
+    padding: 0.75rem;
+    margin: 0 auto;
+    background-color: #f7f8f9;
+    border: 1px solid grey;
+    border-radius: 10px;
+}
+
+.search_tag_container {
+    padding: 1rem;
+    width: 80vw;
+    margin: auto;
+}
+
+.tag_select {
+    background-color: #a71d31;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    color: white;
+}
+
+.results_container {
+    margin: 1rem;
+    text-align: left;
+}
+
+.result_card {
+    background-color:rgb(220, 220, 220);
+    padding: 1rem;
+    margin: 1rem;
+    border: none;
+    border-radius: 12px;
+}
+
+.result_card_body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border: none;
+    border-radius: 12px;
+}
+
+.result_card_text {
+    flex: 1;
+    padding: 0.5rem 1rem;
+}
+
+.result_img {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+#rectangle {
+    width: 80px;
+    height: 80px;
+    background: grey;
+    margin: 0;
+    border: none;
+    border-radius: 12px;
+}
+
+.result_tags {
+    display: flex;
+    padding-top: 0.8rem;
+}
+
+.mini_tag {
+    background-color: #a71d31;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    margin: 0.2rem;
+    color: white;
+}
+
+footer {
+    position: fixed;
+    background-color: white;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    font-size: 14px;
+    color: black;
+    text-align: center;
+    padding: 0.5rem;
+}
