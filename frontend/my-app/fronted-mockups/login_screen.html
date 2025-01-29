@@ -4,20 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="login_screen_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <title>Recipe Buddy</title>
 </head>
 <body>
     <main>
-        <div>
-            <div id="header">
-                <h1>Log In</h1>
-                <h1>Sign Up</h1>
+        <div id="content">
+            <h1>Welcome back! Your recipes await!</h1>
+            <input type="email" placeholder="Enter your email">
+            <input type="password" placeholder="Enter your password">
+            <button id="submit">Login</button>
+            <div class="line">
+                <span class="line-text">Or Login with</span>
             </div>
-            <div id="content">
-                <input type="text">
-                <input type="password">
+            <div id="social-media-buttons">
+                <button class="social-button">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </button>
+                <button class="social-button">
+                    <i class="fa-brands fa-google"></i>
+                </button>
+                <button class="social-button">
+                    <i class="fa-brands fa-apple"></i>
+                </button>
             </div>
         </div>
     </main>
+    <footer>
+        <p>Don't have an account? <a href="signup_screen.html">Register Now</a></p>
+    </footer>
 </body>
 </html>
