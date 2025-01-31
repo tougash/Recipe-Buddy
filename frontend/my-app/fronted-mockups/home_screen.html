@@ -10,11 +10,23 @@
 
         <!-- Load an icon library: for hamburger menu (bars) on small screens -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        
+        <script src="view-recipe-screen-script.js"></script>
     </head>
     <body>
+        <!--Reference: https://www.w3schools.com/howto/howto_js_sidenav.asp-->
+        <div id="menu-side-nav" class="side-nav">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <a href="home_screen.html">Home</a>
+            <a href="#">My Profile</a>
+            <a href="#">Saved Recipes</a>
+            <a href="new_recipe_screen.html">Create New Recipe</a>
+            <a href="login_screen.html">Sign Out</a>
+        </div>
+
         <header>
             <h1>Recipe Buddy</h1>
-            <a class="icon">
+            <a class="icon" onclick="openNav()">
                 <i class="fa fa-bars"></i>
             </a>
         </header>
@@ -22,7 +34,12 @@
         <main>
             <div id="main_content">
                 <h2 class="tagline">Discover recipes today</h2>
-                <input type="text" placeholder="Search..." class="search_bar"> 
+                <div class="search_row">
+                    <input type="text" placeholder="Search..." class="search_bar"> 
+                    <a class="search_icon" href="search_screen.html">
+                        <i class="fa fa-search"></i>
+                    </a>
+                </div>
 
                 <div class="search_tag_container">
                     <button class="tag_select">Breakfast</button>
