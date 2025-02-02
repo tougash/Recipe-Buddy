@@ -11,52 +11,81 @@
         <!-- Load an icon library: for hamburger menu (bars) on small screens -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
+        <script src="view-recipe-screen-script.js"></script>
+        
     </head>
     <body>
+        <div id="menu-side-nav" class="side-nav">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <a href="home_screen.html">Home</a>
+            <a href="#">My Profile</a>
+            <a href="#">Saved Recipes</a>
+            <a href="new_recipe_screen.html">Create New Recipe</a>
+            <a href="login_screen.html">Sign Out</a>
+        </div>
+
         <header>
             <h1>Recipe Buddy</h1>
-            <a class="icon">
+            <a class="icon" onclick="openNav()">
                 <i class="fa fa-bars"></i>
             </a>
         </header>
-    </body>
-    <body>
-        <div>
-            <h2>
-                <input type="text" placeholder="Recipe Name" class="r_name">
-            </h2>
-            <p class = "subtitle">Description:</p>
-            <textarea rows="5" cols="80"></textarea>
-        </div>
-            <div class="ingredients">
+
+        <main>
+            <div>
+                <h2>
+                    <input type="text" placeholder="Recipe Name" class="r_name">
+                </h2>
+            </div>
+
+            <div>
+                <p class="subtitle">Image: </p>
+                <div  class="r_image">
+                    <img id="recipe_image" src="images/lasagna.png">
+                    <input type="file" id ="file_input" accept="image/*">
+                </div>
+            </div>
+
+            <div>
+                <p class = "subtitle">Description:</p>
+                <textarea rows="5" cols="80"></textarea>
+            </div>
+
+            <div>
                 <p class = "subtitle">Ingredients:</p>
-                <ul>
-                    <li>
-                        <input type="number" min="0" step="any"> 
-                        <select>
-                            <option value="none"></option>
-                            <option value="tsp">Tsp</option>
-                            <option value="tbsp">Tbsp</option>
-                            <option value="cups">Cups</option>
-                            <option value="mL">mL</option>
-                            <option value="Litre">Litres</option>
-                        </select>
-                        <input type="text" placeholder="Ingredient">
-                    </li>
-                </ul>
-                <button type="button" class="my_button">New Ingredient</button>
+                <div class="ingredients">
+                    <ul>
+                        <li id = "ingredient_list">
+                            <input type="number" min="0" step="any" class="ig_input" placeholder = 1> 
+                            <select>
+                                <option value="none"></option>
+                                <option value="tsp">Tsp</option>
+                                <option value="tbsp">Tbsp</option>
+                                <option value="cups">Cups</option>
+                                <option value="mL">mL</option>
+                                <option value="Litre">Litres</option>
+                            </select>
+                            <input type="text" placeholder="Ingredient" class="ig_input">
+                        </li>
+                    </ul>
+                    <button type="button" class="my_button" id="add_ingredient">New Ingredient</button>
+                </div>
             </div>
-            <div class="instructions">
+
+            <div >
                 <p class = "subtitle">Instructions:</p>
-                <ol>
-                    <li>Step 1</li>
-                    <li>Step 2</li>
-                </ol>
-                <button type="button" class="my_button">Add a Step</button>
+                <div class="instructions">
+                    <ol id="instruction_list">
+                        <li><input type="text" class="is_input" placeholder="New Step"></li>
+                        <li><input type="text" class="is_input" placeholder="New Step"></li>
+                    </ol>
+                    <button type="button" class="my_button" id="add_instruction">Add a Step</button>
+                    
+                </div>
+                <div class="complete_button"><button type="button" class="my_button">Complete</button></div>
             </div>
-            <div class="instructions">
-                <footer><button type="button" class="my_button">Complete</button></footer>
-            </div>
-            
+
+        </main>
+        <script src="new_recipe_screen.js"></script>
     </body>
 </html>
