@@ -1,0 +1,227 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    overflow: auto;
+    padding-bottom: 100px;
+}
+
+header {
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    overflow: hidden;
+    background-color:#f2e8c6;
+    position: relative;
+    padding: 0.5rem 2rem;
+}
+
+h1 {
+    color: #481d24;
+    text-decoration: none;
+    text-transform: none;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.username {
+    margin: 1rem;
+}
+
+.bio {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.edit {
+    background-color: #a71d31;
+    border: 2px solid #a71d31;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0.5rem;
+    font-size: 16px;
+    color: white;
+}
+
+.edit:hover {
+    background-color: white;
+    color: #a71d31;
+    border: 2px solid #a71d31;
+}
+
+.profile_photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #e8e8e8;
+    margin-top: 2rem;
+}
+
+a.icon {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 2.2rem;
+    font-size: 25px;
+    color: #481d24;
+}
+
+a.icon:hover {
+    color:#a71d31;
+}
+
+.bio {
+    font-size: 16px;
+    text-align: center;
+    width: 70vw;
+}
+
+.stats_container {
+    display: flex;
+    gap: 2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.stats_half {
+    background-color: #e8e8e8;
+    border-radius: 20px;
+    padding: 0rem 1rem;
+}
+
+.big_number {
+    font-size: 28px;
+    text-align: center;
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.stats_caption {
+    font-size: 15px;
+    margin: 0.5rem 0rem 1rem;
+}
+
+.settings_container {
+    background-color: #ffffff;
+    margin-top: 1rem;
+    padding: 1rem 2rem 1rem 2rem;
+}
+
+.settings_area {
+    padding-bottom: 1rem;
+}
+
+.settings_desc {
+    font-size: 14px;
+}
+
+.text_part {
+    display: flex;
+    flex-direction: column;
+
+    label {
+        font-size: 14px;
+        padding-right: 2rem;
+    }
+    input {
+        width: 250px;
+        font-size: 15px;
+        margin: 0.75rem 0rem;
+        padding-left: 8px;
+        height: 30px;
+        border-radius: 10px;
+        border: 1px solid lightgray;
+    }
+}
+
+.settings_change {
+    width: 265px;
+    background-color: #481d24;
+    border: 2px solid #481d24;
+    border-radius: 12px;
+    padding: 6px;
+    margin-top: 4px;
+    margin-bottom: 0.5rem;
+    font-size: 14px;
+    color: white;
+}
+
+.settings_change:hover {
+    background-color: white;
+    color: #481d24;
+}
+
+.settings_change_danger {
+    text-align: center;
+    width: 205px;
+    background-color: #d41e3c;
+    border: 2px solid #d41e3c;
+    border-radius: 12px;
+    padding: 6px;
+    margin: 0 0 0.5rem;    
+    font-size: 14px;
+    color: white;
+}
+
+footer {
+    position: fixed;
+    background-color: white;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    font-size: 14px;
+    color: black;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+/* The side navigation menu */
+.side-nav {
+    height: 100%; /* 100% Full-height */
+    width: 0; /* 0 width - change this with JavaScript */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Stay on top */
+    top: 0; /* Stay at the top */
+    right: 0;
+    background-color: #111; /* Black*/
+    overflow-x: hidden; /* Disable horizontal scroll */
+    padding-top: 60px; /* Place content 60px from the top */
+    transition: 0.5s; /* 0.5 second transition effect to slide in the sidenav */
+  }
+  
+  /* The navigation menu links */
+  .side-nav a {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #818181;
+    display: block;
+    transition: 0.3s;
+  }
+  
+  /* When you mouse over the navigation links, change their color */
+  .side-nav a:hover {
+    color: #f1f1f1;
+  }
+  
+  /* Position and style the close button (top right corner) */
+  .side-nav .closebtn {
+    position: absolute;
+    top: 0;
+    right: 0px;
+    font-size: 36px;
+    margin-left: 40px;
+  }
+  
+  /* Style page content - use this if you want to push the page content to the right when you open the side navigation */
+  #main {
+    transition: margin-left .5s;
+  }
+  
+  /* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+  @media screen and (max-height: 450px) {
+    .side-nav {padding-top: 15px;}
+    .side-nav a {font-size: 18px;}
+  }

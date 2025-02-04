@@ -2,6 +2,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     margin: 0px;
     overflow: auto;
+    padding-bottom: 100px;
 }
 
 header {
@@ -12,12 +13,9 @@ header {
     padding: 0.5rem 2rem;
 }
 
-#main_content {
-    position: fixed;
-    right: 0;
-    left: 0;
-    margin-right: auto;
-    margin-left: auto;
+main {
+    position: relative;
+    margin: 0 auto;
     min-height: 10em;
     width: 90%;
 }
@@ -48,29 +46,39 @@ a.icon:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0;
+    border: 1px solid grey;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: white;
+    max-width: 500px;
+    margin: 0 auto;
 }
 
 .search_bar {
     flex: 1;
     max-width: 500px;
-    height: 40px;
+    height: 50px;
     font-size: 18px;
-    padding: 0.5rem;
-    background-color: #f7f8f9;
-    border: 1px solid grey;
+    padding-left: 0.5rem;
+    background-color: none;
+    border: none;
     border-radius: 10px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
 }
 
 .search_icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 45px;
-    height: 45px;
+    width: 50px;
+    height: 52px;
     background-color: #818181;
     color: white;
-    border-radius: 10px;
+    border-radius: 9px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
     text-decoration: none;
 }
 
