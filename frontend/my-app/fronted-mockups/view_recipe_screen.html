@@ -10,17 +10,18 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     
     <script src="view-recipe-screen-script.js"></script>
+    <script src="screen_navigation.js"></script>
 
 </head>
 <body>
     <!--Reference: https://www.w3schools.com/howto/howto_js_sidenav.asp-->
     <div id="menu-side-nav" class="side-nav">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-        <a href="home_screen.html">Home</a>
-        <a href="#">My Profile</a>
-        <a href="#">Saved Recipes</a>
-        <a href="new_recipe_screen.html">Create New Recipe</a>
-        <a href="login_screen.html">Sign Out</a>
+        <a onclick="navigateToHomeScreen()">Home</a>
+        <a onclick="navigateToProfileScreen()">My Profile</a>
+        <a onclick="navigateToSavedRecipesScreen()">Saved Recipes</a>
+        <a onclick="navigateToNewRecipeScreen()">Create New Recipe</a>
+        <a onclick="navigateToLoginScreen()">Sign Out</a>
       </div>
 
       <!-- Add all page content inside this div if you want the side nav to push page content to the right (not used if you only want the sidenav to sit on top of the page -->
@@ -37,7 +38,7 @@
         <div class="main-container">
             <!--Navigate back to search screen-->
             <div class="flex-container top-container">
-                <a class="icon back-button" href ="search_screen.html">
+                <a class="icon back-button" onclick="navigateToSearchScreen()">
                     <i class="fa fa-arrow-left"></i>
                 </a>
                 <div class="flex-container">
