@@ -10,17 +10,18 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     
     <script src="view-recipe-screen-script.js"></script>
+    <script src="screen_navigation.js"></script>
 
 </head>
 <body>
     <!--Reference: https://www.w3schools.com/howto/howto_js_sidenav.asp-->
     <div id="menu-side-nav" class="side-nav">
         <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-        <a href="home_screen.html">Home</a>
-        <a href="#">My Profile</a>
-        <a href="#">Saved Recipes</a>
-        <a href="new_recipe_screen.html">Create New Recipe</a>
-        <a href="login_screen.html">Sign Out</a>
+        <a onclick="navigateToHomeScreen()">Home</a>
+        <a onclick="navigateToProfileScreen()">My Profile</a>
+        <a onclick="navigateToSavedRecipesScreen()">Saved Recipes</a>
+        <a onclick="navigateToNewRecipeScreen()">Create New Recipe</a>
+        <a onclick="navigateToLoginScreen()">Sign Out</a>
       </div>
 
       <!-- Add all page content inside this div if you want the side nav to push page content to the right (not used if you only want the sidenav to sit on top of the page -->
@@ -28,7 +29,7 @@
     
     <header>
         <h1>Recipe Buddy</h1>
-        <a class="icon" onclick="openNav()">
+        <a class="icon-header" onclick="openNav()">
             <i class="fa fa-bars"></i>
         </a>
     </header>
@@ -36,9 +37,18 @@
         <div class="side-container"></div>
         <div class="main-container">
             <!--Navigate back to search screen-->
-            <a class="icon" href ="search_screen.html">
-                <i class="fa fa-arrow-left"></i>
-            </a>
+            <div class="flex-container top-container">
+                <a class="icon back-button" onclick="navigateToSearchScreen()">
+                    <i class="fa fa-arrow-left"></i>
+                </a>
+                <div class="flex-container">
+                    <div class="mini-tag">Quick</div>
+                    <div class="mini-tag">Dinner</div>
+                    <div class="mini-tag">Vegetarian</div>
+                </div>
+
+    
+            </div>
             <section id="hook-section">
         
             <div id="top-title-and-author">
@@ -62,7 +72,6 @@
             <nav>
                 <a id= "nav-recipe" href= "#recipe-section">↓ Jump to Recipe</a>
             </nav>
-
 
             <img src="images/lasagna.png">
                 <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
@@ -102,27 +111,10 @@
             </section>
 
             <section id="review-section">
-                <div class="flex-container review-header">
-                    <h3>Reviews</h3>
-                    <div class="flex-container">
-                        <p>5.0</p>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-                        <p>(1)</p>
-
+                <div class="review-header">
+                    <h3>Reviews </h3>
+                    <div>
+                        <p>5.0 ★★★★ (1)</p>
                     </div>
 
                 </div>
@@ -130,28 +122,26 @@
 
                 <div class="review-container">
                     <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum accusantium vel laborum enim aut architecto delectus error, alias incidunt nam, possimus earum ab suscipit aspernatur exercitationem consectetur ducimus excepturi. Et?S</p>
-                    <div class="flex-container">
-                        <p>5.0</p>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-                        <a class="icon star">
-                            <i class="fa fa-star"></i>
-                        </a>
-
-                    </div>
+                    <p>5.0 ★★★★★</p>
                     <p>- [Username]</p>
                 </div>
-                <button>Write A Review</button>
+                <form>
+                    <h4>Write A Review</h4>
+                    <textarea rows="3"></textarea>
+                    <div class="rating-container">
+                        <label>Rating: </label>
+                        <select id="rating">
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+
+                </form>
+                <button>Submit</button>
             </section>
         </div>
         <div class="side-container"></div>
