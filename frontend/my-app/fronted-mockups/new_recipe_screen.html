@@ -34,7 +34,7 @@
         <main>
             <div>
                 <h2>
-                    <input type="text" placeholder="Recipe Name" class="r_name">
+                    <input type="text" placeholder="Recipe Name" class="r_name" id="r_name">
                 </h2>
             </div>
 
@@ -48,7 +48,7 @@
 
             <div>
                 <p class = "subtitle">Description:</p>
-                <textarea rows="5" cols="80"></textarea>
+                <textarea rows="5" cols="80" id = "description"></textarea>
             </div>
 
             <div>
@@ -56,8 +56,8 @@
                 <div class="ingredients">
                     <ul>
                         <li id = "ingredient_list">
-                            <input type="number" min="0" step="any" class="ig_input" placeholder = 1> 
-                            <select>
+                            <input type="number" min="0" step="any" class="ig_input" placeholder = 1 id=ingredient_input> 
+                            <select id=ingredient_input>
                                 <option value="none"></option>
                                 <option value="tsp">Tsp</option>
                                 <option value="tbsp">Tbsp</option>
@@ -65,7 +65,7 @@
                                 <option value="mL">mL</option>
                                 <option value="Litre">Litres</option>
                             </select>
-                            <input type="text" placeholder="Ingredient" class="ig_input">
+                            <input type="text" placeholder="Ingredient" class="ig_input" id=ingredient_input>
                         </li>
                     </ul>
                     <button type="button" class="my_button" id="add_ingredient">New Ingredient</button>
@@ -75,14 +75,14 @@
             <div >
                 <p class = "subtitle">Instructions:</p>
                 <div class="instructions">
-                    <ol id="instruction_list">
+                    <ol id = "instruction_list">
                         <li><input type="text" class="is_input" placeholder="New Step"></li>
                         <li><input type="text" class="is_input" placeholder="New Step"></li>
                     </ol>
                     <button type="button" class="my_button" id="add_instruction">Add a Step</button>
                     
                 </div>
-                <div class="complete_button"><button type="button" class="my_button">Complete</button></div>
+                <div class="complete_button"><button type="button" class="my_button" id ="complete_button">Complete</button></div>
             </div>
 
         </main>
