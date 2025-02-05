@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Recipe Buddy</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="profile_screen_style.css">
+
+        <!-- Load an icon library: for hamburger menu (bars) on small screens -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        
+        <script src="view-recipe-screen-script.js"></script>
+    </head>
+    <body>
+        <!--Reference: https://www.w3schools.com/howto/howto_js_sidenav.asp-->
+        <div id="menu-side-nav" class="side-nav">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+            <a href="home_screen.html">Home</a>
+            <a href="profile_screen.html">My Profile</a>
+            <a href="#">Saved Recipes</a>
+            <a href="new_recipe_screen.html">Create New Recipe</a>
+            <a href="login_screen.html">Sign Out</a>
+        </div>
+
+        <header>
+            <h1>Recipe Buddy</h1>
+            <a class="icon" onclick="openNav()">
+                <i class="fa fa-bars"></i>
+            </a>
+        </header>
+        <main>
+            <img class="profile_photo" src="images/person.svg"/>
+            <h2 class="username">InventiveChef56</h2>
+            <p class="bio">
+                Hello!! I'm here to share some of my favourite recipes from my grandmother's cookbook. 
+                Hope you all enjoy :D
+            </p>
+            <div class="stats_container">
+                <div class="stats_half">
+                    <h2 class="big_number">14</h2>
+                    <p class="stats_caption">Recipes Posted</p>
+                </div>
+                <div class="stats_half">
+                    <h2 class="big_number">9</h2>
+                    <p class="stats_caption">Ratings Given</p>
+                </div>
+            </div>
+            <button class="edit">Edit Profile</button>
+            <button class="edit">Saved Recipes</button>
+
+            <div class="settings_container">
+                <h3>Account Settings</h3>
+                <div class="settings_area"> 
+                    <h4>Email Address</h4>
+                    <p class="settings_desc">Here you can change your account email address.</p>
+                    <div class="text_part">
+                        <label for="email">Your email address is currently set to:</label>
+                        <input type="text" class="display_detail" id="email" placeholder="coreypeterson123@hotmail.com" readonly>
+                    </div>
+                    <button class="settings_change">Change email address</button>
+                </div>
+
+                <div class="settings_area"> 
+                    <h4>Password</h4>
+                        <p class="settings_desc">To change your password, enter your previous password, then your new one.</p>
+                        <div class="text_part">
+                            <label for="prev_pw">Previous password:</label>
+                            <input type="text" class="display_detail" id="prev_pw">
+                            <label for="new_pw">New password:</label>
+                            <input type="text" class="display_detail" id="new_pw">
+                        </div>
+                        <button class="settings_change">Change password</button>
+                </div>
+
+                <div class="settings_area"> 
+                    <h4>Account Management</h4>
+                    <button class="settings_change_danger">Delete all user data</button>
+                    <button class="settings_change_danger">Delete my account</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            Copyright © CMPT 315 Recipe Buddy, 2025
+        </footer>
+    </body>
+</html>
