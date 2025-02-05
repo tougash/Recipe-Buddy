@@ -9,9 +9,6 @@
     <!-- Load an icon library: for hamburger menu (bars) on small screens -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     
-    <script src="view-recipe-screen-script.js"></script>
-    <script src="screen_navigation.js"></script>
-
 </head>
 <body>
     <!--Reference: https://www.w3schools.com/howto/howto_js_sidenav.asp-->
@@ -22,10 +19,10 @@
         <a onclick="navigateToSavedRecipesScreen()">Saved Recipes</a>
         <a onclick="navigateToNewRecipeScreen()">Create New Recipe</a>
         <a onclick="navigateToLoginScreen()">Sign Out</a>
-      </div>
+    </div>
 
-      <!-- Add all page content inside this div if you want the side nav to push page content to the right (not used if you only want the sidenav to sit on top of the page -->
-      <div id="main">
+    <!-- Add all page content inside this div if you want the side nav to push page content to the right (not used if you only want the sidenav to sit on top of the page -->
+    <div id="main">
     
     <header>
         <h1>Recipe Buddy</h1>
@@ -57,7 +54,7 @@
             </div>
 
             <div class="options">
-                <div class="circle-shape"> 
+                <div class="circle-shape" id="save-recipe-button"> 
                     <a class="icon">
                         <i class="fa fa-bookmark"></i>
                     </a>
@@ -127,10 +124,10 @@
                 </div>
                 <form>
                     <h4>Write A Review</h4>
-                    <textarea rows="3"></textarea>
+                    <textarea rows="3" id="review-comment"></textarea>
                     <div class="rating-container">
                         <label>Rating: </label>
-                        <select id="rating">
+                        <select id="review-rating">
                             <option value="0">0</option>
                             <option value="1">1</option>
                             <option value="2">2</option>
@@ -141,7 +138,7 @@
                     </div>
 
                 </form>
-                <button>Submit</button>
+                <button id="submit">Submit</button>
             </section>
         </div>
         <div class="side-container"></div>
@@ -151,6 +148,9 @@
         <p>Copyright © Recipe Buddy 2025</p>
     </footer>
 </div>
+
+<script src="screen_navigation.js"></script>
+<script src="view-recipe-screen-script.js"></script>
 
 </body>
 </html>

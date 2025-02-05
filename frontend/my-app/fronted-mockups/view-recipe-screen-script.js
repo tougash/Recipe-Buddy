@@ -8,26 +8,36 @@ function openNav() {
     document.getElementById("menu-side-nav").style.width = "0";
 }
 
-document.getElementById("submit").addEventListener("click", function () {
-  const username = document.getElementById("username").value;
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirm-password").value;
 
-  const signupData = {
-      username: username,
-      email: email,
-      password: password
+document.getElementById("submit").addEventListener("click", function () {
+  const comments = document.getElementById("review-comment").value;
+  const rating = document.getElementById("review-rating").value;
+
+  const reviewData = {
+      reviewId: Math.floor(Math.random() * 10000),
+      recipeId: 1298209,
+      usernameId: "jillmadge",
+      comment: comments,
+      rating: rating,
   };
 
-  console.log(signupData);
+  console.log(reviewData);
 
-  if (password !== confirmPassword) {
-      console.error("Passwords do not match!");
-      return;
-  }
-  else {
-      window.location.href='login_screen.html';
-  }
+  document.getElementById("review-comment").value = "";
+  document.getElementById("review-rating").value = 0;
+
 });
+
+document.getElementById("save-recipe-button").addEventListener("click", function () {
+
+  const savedRecipeData = {
+      recipeId: "1298209",
+      author: "JohnDoe",
+      usernameId: "jillmadge",
+  };
+
+  console.log(savedRecipeData);
+
+});
+
 
