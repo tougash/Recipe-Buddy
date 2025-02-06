@@ -34,10 +34,9 @@
         </header>
         <main>
             <img class="profile_photo" src="images/person.svg"/>
-            <h2 class="username">InventiveChef56</h2>
-            <p class="bio">
-                Hello!! I'm here to share some of my favourite recipes from my grandmother's cookbook. 
-                Hope you all enjoy :D
+            <h2 id="username" class="username">InventiveChef56</h2>
+            <p id="bio" class="bio">
+                Hello!! I'm here to share some of my favourite recipes from my grandmother's cookbook. Hope you all enjoy :D
             </p>
             <div class="stats_container">
                 <div class="stats_half">
@@ -49,19 +48,18 @@
                     <p class="stats_caption">Ratings Given</p>
                 </div>
             </div>
-            <button class="edit">Edit Profile</button>
-            <button class="edit">Saved Recipes</button>
+            <button id="edit" class="edit">Edit Profile</button>
 
             <div class="settings_container">
-                <h3>Account Settings</h3>
                 <div class="settings_area"> 
+                    <h3>Account Settings</h3>
                     <h4>Email Address</h4>
-                    <p class="settings_desc">Here you can change your account email address.</p>
+                    <p class="settings_desc">Here you can change the email address associated with your account.</p>
                     <div class="text_part">
                         <label for="email">Your email address is currently set to:</label>
-                        <input type="text" class="display_detail" id="email" placeholder="coreypeterson123@hotmail.com" readonly>
+                        <input type="text" class="display_detail" id="email" value="coreypeterson123@hotmail.com" readonly>
                     </div>
-                    <button class="settings_change">Change email address</button>
+                    <button id="submit_email_change" class="settings_change">Change email address</button>
                 </div>
 
                 <div class="settings_area"> 
@@ -73,19 +71,20 @@
                             <label for="new_pw">New password:</label>
                             <input type="text" class="display_detail" id="new_pw">
                         </div>
-                        <button class="settings_change">Change password</button>
+                        <button id="submit_pw_change" class="settings_change">Change password</button>
                 </div>
 
                 <div class="settings_area"> 
                     <h4>Account Management</h4>
-                    <button class="settings_change_danger">Delete all user data</button>
-                    <button class="settings_change_danger">Delete my account</button>
+                    <div class="button_container">
+                        <button class="settings_change_danger">Delete all user data</button>
+                    </div>
                 </div>
             </div>
         </main>
-        
         <footer>
             Copyright © CMPT 315 Recipe Buddy, 2025
         </footer>
+        <script src="profile_screen.js"></script>
     </body>
 </html>
