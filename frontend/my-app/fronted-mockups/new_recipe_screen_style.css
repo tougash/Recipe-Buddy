@@ -97,10 +97,20 @@ a.icon {
 }
 
 .my_button{
-    font-size: 1.2rem;
-    width: fit-content;
-    height: 3rem;
+    background-color: #a71d31;
+    border: 2px solid #a71d31;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0.5rem 0.5rem 2rem;
+    font-size: 16px;
+    color: white;
     float: right;
+}
+
+.my_button:hover {
+    background-color: white;
+    color: #a71d31;
+    border: 2px solid #a71d31;
 }
 
 .r_image
