@@ -57,7 +57,8 @@ nav{
     display: block;
     font-size: 24px;
     margin: 4px;
-    color: #1d232b;
+    color: #481d24;
+
 }
 
 a.icon-small {
@@ -181,22 +182,22 @@ button {
     padding: 15px;
     margin-bottom: 15px;
     margin-top: 10px;
-    background-color: #1d232b;
+    background-color: #481d24;
     color: #f7f8f9;
-    border: 3px solid #1d232b;
+    border: 3px solid #481d24;
     border-radius: 10px;
 }
 #nav-recipe {
     text-decoration: none;
-    background-color: #1d232b;
+    background-color: #481d24;
     color: #f7f8f9;
-    border: 3px solid #1d232b;
+    border: 3px solid #481d24;
     padding: 10px;
     border-radius: 10px;
 }
 
 #nav-recipe:hover, button:hover{
-    color: #1d232b;
+    color: #481d24;
     background-color: white;
 }
 
