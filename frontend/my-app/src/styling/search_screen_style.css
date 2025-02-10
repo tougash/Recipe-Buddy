@@ -1,0 +1,155 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0px;
+}
+
+h3 {
+    text-align: left;
+    padding-left: 2rem;
+}
+
+b {
+    color: #481d24;
+}
+
+p {
+    font-size: 14px;
+    margin: 0.5rem 0rem;
+}
+
+.tagline {
+    text-align: center;
+    color: #481d24;
+    font-weight: bold;
+    font-size: 40px;
+    padding: 3rem;
+}
+
+.search_row {
+    display: flex;
+    align-items: center;
+    border: 1px solid grey;
+    border-radius: 10px;
+    background-color: white;
+    width: fit-content;
+    margin: 20px auto;
+}
+
+.search_bar {
+    height: 50px;
+    width: 300px;
+    font-size: 16px;
+    border: none;
+    padding: 0 10px;
+    margin: 0;
+    outline: none;
+}
+
+.search_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background-color: #818181;
+    color: white;
+    font-size: 20px;
+    border-radius: 0 9px 9px 0;
+}
+
+.search_button:hover {
+    background-color: #a71d31;
+}
+
+.search_container .search_tag_container {
+    margin: 0;
+    padding: 0rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tag_select {
+    background-color: #a71d31;
+    border: none;
+    border-radius: 12px;
+    margin: 0px;
+    padding: 12px;
+    color: white;
+}
+
+.results_container {
+    margin: 1rem;
+    text-align: left;
+}
+
+.result_card {
+    background-color:rgb(220, 220, 220);
+    padding: 1rem;
+    margin: 1rem;
+    border: none;
+    border-radius: 12px;
+}
+
+.result_card_body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border: none;
+    border-radius: 12px;
+}
+
+.result_card_body:hover {
+    h4 {
+        text-decoration: underline;
+    }
+}
+
+.result_card_text {
+    flex: 1;
+    padding: 0.5rem 1rem;
+
+    h4 {
+        margin-top: 0.5rem;
+
+        a {
+            text-decoration: none;
+            color: black;
+        }
+    }
+}
+
+.result_img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+    width: 200px;
+}
+
+#rectangle_result {
+    flex-shrink: 0;
+    flex-basis: auto;
+    background: grey;
+    border: none;
+    border-radius: 12px;
+}
+
+.result_tags {
+    display: flex;
+    padding-top: 0.8rem;
+}
+
+.mini_tag {
+    background-color: #a71d31;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    margin: 0.2rem;
+    color: white;
+}
