@@ -1,0 +1,28 @@
+header {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    overflow: hidden;
+    background-color: #f2e8c6;
+    position: relative;
+    padding: 0.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    color: #481d24;
+}
+
+a.icon {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 2.2rem;
+    font-size: 25px;
+    color: #481d24;
+}
+
+a.icon:hover {
+    color:#a71d31;
+}
