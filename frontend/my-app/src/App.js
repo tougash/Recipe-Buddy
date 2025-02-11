@@ -5,6 +5,8 @@ import { HashRouter as Router, Route, Routes } from 'react-router-dom';
 import Header from "./components/Header";
 
 import Login from './pages/Login';
+import Settings from './pages/Settings';
+import Profile from './pages/Profile';
 import Search from './pages/Search';
 import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -23,6 +25,12 @@ function App() {
           }/>
           <Route path='/login' element={
             <Login/>
+          }/>
+          <Route path='/profile' element={
+            <Profile/>
+          }/>
+          <Route path='/settings' element={
+            <Settings/>
           }/>
         </Routes>
       </Router>

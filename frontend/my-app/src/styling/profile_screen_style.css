@@ -1,0 +1,116 @@
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100vw;
+}
+
+.username {
+    margin: 1rem;
+}
+
+.bio {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.edit {
+    background-color: #a71d31;
+    border: 2px solid #a71d31;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0.5rem 0.5rem 2rem;
+    font-size: 16px;
+    color: white;
+}
+
+.edit:hover {
+    background-color: white;
+    color: #a71d31;
+    border: 2px solid #a71d31;
+}
+
+.display-detail {
+    width: 250px;
+    font-size: 15px;
+    padding-left: 8px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1px solid lightgray;
+}
+
+.profile_photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #e8e8e8;
+    margin-top: 2rem;
+}
+
+.bio {
+    font-size: 16px;
+    text-align: center;
+    width: 70vw;
+}
+
+.stats_container {
+    display: flex;
+    gap: 2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.stats_half {
+    background-color: #e8e8e8;
+    border-radius: 20px;
+    padding: 0rem 1rem;
+}
+
+.big_number {
+    font-size: 28px;
+    text-align: center;
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.stats_caption {
+    font-size: 15px;
+    margin: 0.5rem 0rem 1rem;
+}
+
+.posts_container {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.column {
+    flex: 1;
+    background: #e8e8e8;
+    padding: 15px;
+    border-radius: 10px;
+
+    h3 {
+        text-align: left;
+    }
+}
+
+.activity_item {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+.activity_item:last-child {
+    border-bottom: none;
+}
+
+.date {
+    display: block;
+    font-size: 14px;
+    color: gray;
+    margin-top: 5px;
+}

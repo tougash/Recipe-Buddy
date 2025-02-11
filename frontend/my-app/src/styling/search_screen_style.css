@@ -1,6 +1,7 @@
-body {
+html, body, #main_content {
     font-family: Arial, Helvetica, sans-serif;
     margin: 0px;
+    width: 100vw;
 }
 
 h3 {
@@ -17,12 +18,12 @@ p {
     margin: 0.5rem 0rem;
 }
 
-.tagline {
-    text-align: center;
-    color: #481d24;
-    font-weight: bold;
-    font-size: 40px;
-    padding: 3rem;
+.search_container {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    width: 60vw;
+    padding: 2rem;
 }
 
 .search_row {
@@ -37,7 +38,6 @@ p {
 
 .search_bar {
     height: 50px;
-    width: 300px;
     font-size: 16px;
     border: none;
     padding: 0 10px;
@@ -61,12 +61,10 @@ p {
     background-color: #a71d31;
 }
 
-.search_container .search_tag_container {
-    margin: 0;
-    padding: 0rem;
+.search_result_tag_container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    align-content: center;
 }
 
 .tag_select {
@@ -128,12 +126,11 @@ p {
     border: none;
     border-radius: 12px;
     padding: 1rem;
-    width: 200px;
 }
 
-#rectangle_result {
-    flex-shrink: 0;
-    flex-basis: auto;
+.rectangle_result {
+    height: 100px;
+    width: 100px;
     background: grey;
     border: none;
     border-radius: 12px;
