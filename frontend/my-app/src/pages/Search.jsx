@@ -7,7 +7,7 @@ import { FaSearch } from "react-icons/fa";
 const Search = () => {
     return (
         <>
-            <main>
+            <div id="main_content">
                 <div className="search_container">
                     <div className="search_row">
                         <input
@@ -19,7 +19,7 @@ const Search = () => {
                             <FaSearch />
                         </a>
                     </div>
-                    <div className="search_tag_container">
+                    <div className="search_result_tag_container">
                         <button className="tag_select">Gluten-Free ✖</button>
                     </div>
                 </div>
@@ -38,7 +38,7 @@ const Search = () => {
                                 <p>★★★★★ (511)</p>
                             </div>
                         <div className="result_img">
-                            <div id="rectangle" />
+                            <div className="rectangle_result" />
                         </div>
                     </div>
 
@@ -58,7 +58,7 @@ const Search = () => {
                                 <p>★★★★ (29)</p>
                             </div>
                             <div className="result_img">
-                                <div id="rectangle" />
+                                <div className="rectangle_result" />
                             </div>
                         </div>
                         <div className="result_tags">
@@ -78,7 +78,7 @@ const Search = () => {
                                 <p>★★★★ (54)</p>
                             </div>
                             <div className="result_img">
-                                <div id="rectangle_result" />
+                                <div className="rectangle_result" />
                             </div>
                         </div>
                         <div className="result_tags">
@@ -87,7 +87,7 @@ const Search = () => {
                         </div>
                     </div>
                 </div>
-            </main>
+            </div>
         </>
     )
 }
