@@ -1,0 +1,290 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0px;
+    overflow: auto;
+    padding-bottom: 100px;
+}
+
+header {
+    font-family:Georgia, 'Times New Roman', Times, serif;
+    overflow: hidden;
+    background-color:#f2e8c6;
+    position: relative;
+    padding: 0.5rem 2rem;
+}
+
+h1 {
+    color: #481d24;
+}
+
+h2 {
+    text-align: left;
+    padding-left: 2rem;
+}
+
+b {
+    color: #481d24;
+}
+
+p {
+    font-size: 14px;
+    margin: 0.5rem 0rem;
+}
+
+a.icon {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 0;
+    padding: 2.2rem;
+    font-size: 25px;
+    color: #481d24;
+}
+
+.icon-button {
+    display: block;
+    font-size: 15px;
+    margin: 4px;
+    color: #1d232b;
+}
+
+.circle-shape{
+    background-color: #e5ce9c;
+    margin: 5px;
+    padding: 3px;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    box-shadow: 2px 2px 5px gray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bookmark{
+    background-color: #a07c51;
+}
+.circle-shape:hover{
+    background-color: #cba66b;
+}
+
+
+.options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.tagline {
+    text-align: center;
+    color: #481d24;
+    font-weight: bold;
+    font-size: 40px;
+    padding: 3rem;
+}
+
+.search_container {
+    margin: 1rem;
+}
+
+.search_row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border: 1px solid grey;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: white;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.search_bar {
+    flex: 1;
+    max-width: 800px;
+    height: 50px;
+    font-size: 18px;
+    padding-left: 0.5rem;
+    background-color: none;
+    border: none;
+    border-radius: 10px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.search_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 52px;
+    background-color: #818181;
+    color: white;
+    border-radius: 9px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    text-decoration: none;
+}
+
+.search_icon i {
+    font-size: 20px;
+}
+
+.search_icon:hover {
+    background-color: #a71d31;
+}
+
+.search_tag_container {
+    width: 800px;
+    padding: 1rem 0rem;
+    margin: auto;
+}
+
+.tag_select {
+    background-color: #a71d31;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    color: white;
+}
+
+.results_container {
+    margin: 1rem;
+    text-align: left;
+}
+
+.result_card {
+    background-color:rgb(220, 220, 220);
+    padding: 1rem;
+    margin: 1rem;
+    border: none;
+    border-radius: 12px;
+}
+
+.result_card_body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border: none;
+    border-radius: 12px;
+}
+
+.result_card_body:hover {
+
+    h4 {
+        text-decoration: underline;
+    }
+}
+
+.result_card_text {
+    flex: 1;
+    padding: 0.5rem 1rem;
+
+    h4 {
+        margin-top: 0.5rem;
+
+        a {
+            text-decoration: none;
+            color: black;
+        }
+    }
+}
+
+.result_img {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem;
+    flex-direction: column;
+}
+
+#rectangle {
+    width: 80px;
+    height: 80px;
+    background: grey;
+    margin: 0;
+    border: none;
+    border-radius: 12px;
+}
+
+.result_tags {
+    display: flex;
+    padding-top: 0.8rem;
+}
+
+.mini_tag {
+    background-color: #a71d31;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    margin: 0.2rem;
+    color: white;
+}
+
+footer {
+    position: fixed;
+    background-color: white;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    font-size: 14px;
+    color: black;
+    text-align: center;
+    padding: 0.5rem;
+}
+
+/* The side navigation menu */
+.side-nav {
+    height: 100%; /* 100% Full-height */
+    width: 0; /* 0 width - change this with JavaScript */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Stay on top */
+    top: 0; /* Stay at the top */
+    right: 0;
+    background-color: #111; /* Black*/
+    overflow-x: hidden; /* Disable horizontal scroll */
+    padding-top: 60px; /* Place content 60px from the top */
+    transition: 0.5s; /* 0.5 second transition effect to slide in the sidenav */
+  }
+  
+  /* The navigation menu links */
+  .side-nav a {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #818181;
+    display: block;
+    transition: 0.3s;
+  }
+  
+  /* When you mouse over the navigation links, change their color */
+  .side-nav a:hover {
+    color: #f1f1f1;
+  }
+  
+  /* Position and style the close button (top right corner) */
+  .side-nav .closebtn {
+    position: absolute;
+    top: 0;
+    right: 0px;
+    font-size: 36px;
+    margin-left: 40px;
+  }
+  
+  /* Style page content - use this if you want to push the page content to the right when you open the side navigation */
+  #main {
+    transition: margin-left .5s;
+  }
+  
+  /* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+  @media screen and (max-height: 450px) {
+    .side-nav {padding-top: 15px;}
+    .side-nav a {font-size: 18px;}
+  }

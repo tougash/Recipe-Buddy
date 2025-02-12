@@ -9,6 +9,8 @@ import Settings from './pages/Settings';
 import Profile from './pages/Profile';
 import Search from './pages/Search';
 import Home from './pages/Home';
+import ViewRecipe from './pages/ViewRecipe';
+import SavedRecipes from './pages/SavedRecipes';
 import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
@@ -31,6 +33,12 @@ function App() {
           }/>
           <Route path='/settings' element={
             <Settings/>
+          }/>
+          <Route path='/view_recipe' element={
+            <ViewRecipe/>
+          }/>
+          <Route path='/saved_recipes' element={
+            <SavedRecipes/>
           }/>
         </Routes>
       </Router>
