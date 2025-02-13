@@ -7,6 +7,7 @@ import Header from "./components/Header";
 import Login from './pages/Login';
 import Settings from './pages/Settings';
 import Profile from './pages/Profile';
+import NewRecipe from './pages/NewRecipe';
 import Search from './pages/Search';
 import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -31,6 +32,9 @@ function App() {
           }/>
           <Route path='/settings' element={
             <Settings/>
+          }/>
+          <Route path='/new-recipe' element={
+            <NewRecipe/>
           }/>
         </Routes>
       </Router>

@@ -10,7 +10,7 @@ function IngredientInput()
     var [unit,setUnit] = useState(''); 
     var [ingredient,setIngredient] = useState(''); 
     return(
-        <li>
+        <li className='ingredient_row'>
             <input type="number" min="0" step="any" className="qntty_input" placeholder = "0" value = {measurement} onChange={(e)=>setMeasurement(e.target.value)}></input>
             <select id="ingredient_input" value = {unit} onChange={(e)=>setUnit(e.target.value)}>
                 <option value="none"></option>

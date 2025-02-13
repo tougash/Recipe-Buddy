@@ -9,21 +9,23 @@ const Home = () => {
         <>
             <div id="main_content">
                 <h2 className="tagline">Discover recipes today</h2>
-                <div className="search_row">
-                    <input type="text" placeholder="Search..." className="search_bar" />
-                    <div className="search_button" >
-                        <FaSearch />
+                <div className='search_container_home'>
+                    <div className="search_row">
+                        <input type="text" placeholder="Search..." className="search_bar" />
+                        <div className="search_button" >
+                            <FaSearch />
+                        </div>
                     </div>
-                </div>
-                <div className="search_tag_container">
-                    <button className="tag_select">Breakfast</button>
-                    <button className="tag_select">Vegan</button>
-                    <button className="tag_select">Gluten-Free</button>
-                    <button className="tag_select">Low Calorie</button>
-                    <button className="tag_select">Holiday</button>
-                    <button className="tag_select">Dessert</button>
-                    <button className="tag_select">Dairy-Free</button>
-                    <button className="tag_select">Quick To Make</button>
+                    <div className="search_tag_container">
+                        <button className="tag_select">Breakfast</button>
+                        <button className="tag_select">Vegan</button>
+                        <button className="tag_select">Gluten-Free</button>
+                        <button className="tag_select">Low Calorie</button>
+                        <button className="tag_select">Holiday</button>
+                        <button className="tag_select">Dessert</button>
+                        <button className="tag_select">Dairy-Free</button>
+                        <button className="tag_select">Quick To Make</button>
+                    </div>
                 </div>
                 <h2>Our Pick</h2>
                 <div className="featured">

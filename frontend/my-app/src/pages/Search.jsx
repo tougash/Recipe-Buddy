@@ -8,7 +8,7 @@ const Search = () => {
     return (
         <>
             <div id="main_content">
-                <div className="search_container">
+                <div className="search_container_result">
                     <div className="search_row">
                         <input
                             type="text"
