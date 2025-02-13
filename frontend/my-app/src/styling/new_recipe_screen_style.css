@@ -51,8 +51,7 @@ textarea{
     padding: 5px;
 }
 
-ul, ol
-{
+.new_recipe_list{
     display: flex;
     flex-direction: column;
     align-items: center;

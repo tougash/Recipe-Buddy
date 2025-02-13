@@ -68,14 +68,14 @@ function NewRecipe()
                 </div>
                 <h3 className='sec_subtitle'>Ingredients</h3>
                 <div className ="input_section">
-                        <ul>
+                        <ul className="new_recipe_list">
                             {ingredient_components}
                         </ul>
                     <button className="new_recipe_button" onClick={add_ingredient_component}>New Ingredient</button>
                 </div>
                 <h3 className='sec_subtitle'>Instructions</h3>
                 <div className ="input_section">
-                        <ol>
+                        <ol className="new_recipe_list">
                             {instruction_components}
                         </ol>
                     <div><button className="new_recipe_button" onClick={add_instruction_component}>Add a Step</button></div>
