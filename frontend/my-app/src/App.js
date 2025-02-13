@@ -16,25 +16,42 @@ function App() {
   return (
     <div className="App">
       <Router>
-        <Header/>
         <Routes>
           <Route path='/' element={
+              <Login/>
+          }/>
+          <Route path='/home' element={
+            <div>
+              <Header/>
               <Home/>
+            </div>
           }/>
           <Route path='/search' element={
+            <div>
+              <Header/>
               <Search/>
+            </div>
           }/>
           <Route path='/login' element={
             <Login/>
           }/>
           <Route path='/profile' element={
-            <Profile/>
+            <div>
+              <Header/>
+              <Profile/>
+            </div>
           }/>
           <Route path='/settings' element={
-            <Settings/>
+            <div>
+              <Header/>
+              <Settings/>
+            </div>
           }/>
           <Route path='/new-recipe' element={
-            <NewRecipe/>
+            <div>
+              <Header/>
+              <NewRecipe/>
+            </div>
           }/>
         </Routes>
       </Router>

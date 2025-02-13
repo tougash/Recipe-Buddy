@@ -11,6 +11,28 @@ function Login() {
     const navigate = useNavigate();
 
     const handleSubmit = async (event) => {
+        event.preventDefault();
+
+        const userData = {
+            username: username,
+            password: password
+        };
+    
+        const realUserData = {
+            username: "123",
+            password: "pass123"
+        }
+    
+        if (userData.username === realUserData.username && userData.password === realUserData.password) {
+            console.log(userData);  
+            navigate('/home');
+        }
+        else {
+            console.log(userData);  
+            console.error("Invalid Login");
+            setError('Login failed. Please try again.');
+        }
+
         // Disable backend functionality
         return;
 
@@ -49,7 +71,7 @@ function Login() {
                 <div id="content">
                     <h1>Welcome back! Your recipes await!</h1>
 
-                    <form onSubmit={handleSubmit}>
+                    <form id="login" onSubmit={handleSubmit}>
                         <input
                             type="text"
                             placeholder="Enter your username"
@@ -69,23 +91,7 @@ function Login() {
                         </button>
                     </form>
 
-                    {error && <div id="error-message">{error}</div>}
-
-                    <div className="line">
-                        <span className="line-text">Or Login with</span>
-                    </div>
-
-                    <div id="social-media-buttons">
-                        <button className="social-button">
-                            <i className="fa-brands fa-facebook-f"></i>
-                        </button>
-                        <button className="social-button">
-                            <i className="fa-brands fa-google"></i>
-                        </button>
-                        <button className="social-button">
-                            <i className="fa-brands fa-apple"></i>
-                        </button>
-                    </div>
+                    {error && <div id="error-message" style={{textAlign: "center"}}>{error}</div>}
                 </div>
             </main>
 
