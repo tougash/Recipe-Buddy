@@ -6,14 +6,6 @@ html, body, #main_content {
 }
 
 
-header {
-    font-family:Georgia, 'Times New Roman', Times, serif;
-    overflow: hidden;
-    background-color:#f2e8c6;
-    position: relative;
-    padding: 0.5rem 2rem;
-}
-
 h1 {
     color: #481d24;
 }

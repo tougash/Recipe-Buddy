@@ -18,9 +18,13 @@ const Home = () => {
                 <div className='search_container_home'>
                     <div className="search_row">
                         <input type="text" placeholder="Search..." className="search_bar" />
+                        <Link to="/Search">
+                        
                         <div className="search_button" >
                             <FaSearch />
                         </div>
+                        </Link>
+
                     </div>
                     <div className="search_tag_container">
                         <button className="tag_select">Breakfast</button>

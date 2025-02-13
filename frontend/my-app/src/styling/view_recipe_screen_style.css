@@ -1,6 +1,8 @@
 main {
     display: flex;
     flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+
 }
 
 #top-title-and-author{
@@ -19,6 +21,12 @@ main {
 .view_sec_title {
     margin: 10px 0;
 }
+
+#ingredients, #instructions{
+    display: flex;
+    flex-direction: column;
+}
+
 
 .view_r_description {
     padding: 10px;
@@ -49,9 +57,6 @@ nav{
     text-align: center;
 }
 
-
-
-
 #hook-section {
     text-align: center;
     align-items: center;
@@ -59,6 +64,7 @@ nav{
 }
 
 li {
+    width: 70%;    
     padding: 10px;
 }
 
@@ -94,11 +100,6 @@ li {
 }
 
 
-.review-section{
-    margin: 100px;
-    padding: 20px;
-}
-
 .review-header{
     gap: 20px;
     display: flex;
@@ -112,18 +113,28 @@ li {
 }
 
 
-textarea{
-    width: 100%;
+#review-comment{
+    width: 80%;
+    padding: 20px;
+    font-size: 12px;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
+#review-rating{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    padding: 10px;
+    margin: 10px;
+
+}
 .circle-shape:hover{
     background-color: #b29972;
 }
 
 .rating-container{
     display: flex;
-    gap: 20px;
     padding: 10px;
+    align-items: center;
 }
 .mini-tag {
     background-color: #a71d31;
