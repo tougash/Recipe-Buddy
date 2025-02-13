@@ -13,7 +13,7 @@ const Search = () => {
         <SideBar/>
         <Header />
             <div id="main_content">
-                <div className="search_container">
+                <div className="search_container_result">
                     <div className="search_row">
                         <input
                             type="text"

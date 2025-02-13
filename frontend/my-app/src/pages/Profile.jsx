@@ -61,7 +61,7 @@ const Profile = () => {
                                 <div key={comment.id} className="activity_item">
                                     <p>{comment.rating}/5</p>
                                     <span>"{comment.text}"</span> 
-                                    <p>on {comment.recipe}</p>
+                                    <p>on <em>{comment.recipe}</em></p>
                                     <span className="date">{comment.date}</span>
                                 </div>
                             ))
