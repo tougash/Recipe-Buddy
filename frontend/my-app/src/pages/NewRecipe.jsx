@@ -3,8 +3,11 @@ import IngredientInput from '../components/IngredientInput';
 import { useNavigate } from 'react-router-dom';
 import '../styling/new_recipe_screen_style.css';
 import InstructionInput from '../components/InstructionInput.jsx';
+import Header from "../components/Header";
+import SideBar from "../components/Sidebar";
 
 const BACKEND_URL = "http://localhost:8080";
+
 
 function NewRecipe()
 {
@@ -46,6 +49,8 @@ function NewRecipe()
 
     return (
         <div>
+            <SideBar/>
+            <Header />
             <main>
                 <h2 className='title'>
                     <input type="text" value={recipe_name} onChange={(e)=>setName(e.target.value)} className="r_name"></input>

@@ -1,0 +1,157 @@
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+#top-title-and-author{
+    display:flex;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#recipe-info, #ingredients, #instructions, #review-section, #hook-section{
+    width:80%;
+}
+
+
+nav{
+    margin: 10px;
+}
+
+.top-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+}
+
+.image-container {
+    align-self: center;
+    background-color: #1d232b;
+    padding: 400px;
+    align-self: center;
+
+    margin-top: 30px;
+    height: 200px;
+    background-color: #525252;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+
+
+#hook-section {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+li {
+    padding: 10px;
+}
+
+#recipe-info{
+    background-color: #e5ce9c;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px;
+
+}
+
+.circle-shape{
+    background-color: #e5ce9c;
+    margin: 10px;
+    padding: 5px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    box-shadow: 2px 2px 5px gray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+.review-section{
+    margin: 100px;
+    padding: 20px;
+}
+
+.review-header{
+    gap: 20px;
+    display: flex;
+}
+
+.flex-container{
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    align-items: center;
+}
+
+
+textarea{
+    width: 100%;
+}
+
+.circle-shape:hover{
+    background-color: #b29972;
+}
+
+.rating-container{
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+}
+.mini-tag {
+    background-color: #a71d31;
+    border: none;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    margin: 0.2rem;
+    color: white;
+}
+
+.review-container{
+    background-color: rgb(244, 243, 243);
+    padding:20px;
+    border-radius: 10px;
+}
+
+
+#review-submit-button {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    margin-top: 10px;
+    background-color: #481d24;
+    color: #f7f8f9;
+    border: 3px solid #481d24;
+    border-radius: 10px;
+}
+#nav-recipe {
+    text-decoration: none;
+    background-color: #481d24;
+    color: #f7f8f9;
+    border: 3px solid #481d24;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#nav-recipe:hover, button:hover{
+    color: #481d24;
+    background-color: white;
+}

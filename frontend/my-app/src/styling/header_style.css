@@ -11,6 +11,8 @@ header {
 
 h1 {
     color: #481d24;
+    flex-grow:1;
+
 }
 
 a.icon {

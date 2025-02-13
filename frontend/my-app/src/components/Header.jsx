@@ -7,9 +7,6 @@ function Header() {
         <>
         <header>
             <h1>Recipe Buddy</h1>
-            <a className="icon">
-                <RxHamburgerMenu />
-            </a>
         </header>
         </>
     );

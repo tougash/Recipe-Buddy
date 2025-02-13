@@ -4,9 +4,14 @@ import { useNavigate } from 'react-router-dom';
 import '../styling/search_screen_style.css';
 import { FaSearch } from "react-icons/fa";
 
+import Header from "../components/Header";
+import SideBar from "../components/Sidebar";
+
 const Search = () => {
     return (
-        <>
+        <>        
+        <SideBar/>
+        <Header />
             <div id="main_content">
                 <div className="search_container_result">
                     <div className="search_row">

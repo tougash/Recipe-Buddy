@@ -2,6 +2,10 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styling/login_screen_style.css';
 
+import Header from "../components/Header";
+import SideBar from "../components/Sidebar";
+
+
 const BACKEND_URL = "http://localhost:8080";
 
 function Login() {
@@ -67,6 +71,8 @@ function Login() {
 
     return (
         <div>
+                <SideBar/>
+                <Header />  
             <main>
                 <div id="content">
                     <h1>Welcome back! Your recipes await!</h1>
