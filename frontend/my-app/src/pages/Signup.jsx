@@ -58,6 +58,7 @@ function Signup() {
                     <input 
                         type="text" 
                         id="username" 
+                        className='login_field'
                         placeholder="Username"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
@@ -65,6 +66,7 @@ function Signup() {
                     <input 
                         type="email" 
                         id="email" 
+                        className='login_field'
                         placeholder="Email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -72,6 +74,7 @@ function Signup() {
                     <input 
                         type="password" 
                         id="password" 
+                        className='login_field'
                         placeholder="Password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -79,6 +82,7 @@ function Signup() {
                     <input 
                         type="password" 
                         id="confirm-password" 
+                        className='login_field'
                         placeholder="Confirm password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}

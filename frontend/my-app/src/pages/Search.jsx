@@ -29,7 +29,7 @@ const Search = () => {
                     </div>
                 </div>
 
-                <h3>Search Results</h3>
+                <h3 className='results_title'>Search Results</h3>
                 <div className="results_container">
                     <div className="result_card">
                         <div className="result_card_body">

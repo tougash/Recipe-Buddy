@@ -84,6 +84,7 @@ function Login() {
                     <form id="login" onSubmit={handleSubmit}>
                         <input
                             type="text"
+                            className='login_field'
                             placeholder="Enter your username"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
@@ -91,6 +92,7 @@ function Login() {
                         />
                         <input
                             type="password"
+                            className='login_field'
                             placeholder="Enter your password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
