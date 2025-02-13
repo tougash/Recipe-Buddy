@@ -1,6 +1,6 @@
 import { useState } from "react";
 import '../styling/view_recipe_screen_style.css';
-import { FaArrowLeft, FaSave, FaSearch, FaShare } from "react-icons/fa";
+import { FaArrowLeft, FaBookmark, FaSave, FaSearch, FaShare } from "react-icons/fa";
 
 import Header from "../components/Header";
 import SideBar from "../components/Sidebar";
@@ -32,7 +32,7 @@ const ViewRecipe = () => {
 
         <div className="options">
             <div className="circle-shape" id="save-recipe-button"> 
-                <FaSave id="icon" />
+                <FaBookmark id="icon" />
             </div>
             <div className="circle-shape"> 
                 <FaShare id="icon" />
