@@ -12,36 +12,37 @@ import Home from './pages/Home';
 import ViewRecipe from './pages/ViewRecipe';
 import SavedRecipes from './pages/SavedRecipes';
 import ProtectedRoute from './components/ProtectedRoute';
-
+import SideBar from "./components/Sidebar"
 function App() {
   return (
     <div className="App">
       <Router>
-        <Header/>
         <Routes>
           <Route path='/' element={
               <Home/>
           }/>
-          <Route path='/search' element={
+          <Route path='/Search' element={
               <Search/>
           }/>
-          <Route path='/login' element={
+          <Route path='/Login' element={
             <Login/>
           }/>
-          <Route path='/profile' element={
+          <Route path='/Profile' element={
             <Profile/>
           }/>
-          <Route path='/settings' element={
+          <Route path='/Settings' element={
             <Settings/>
           }/>
-          <Route path='/view_recipe' element={
+          <Route path='/ViewRecipe' element={
             <ViewRecipe/>
           }/>
-          <Route path='/saved_recipes' element={
+          <Route path='/SavedRecipes' element={
             <SavedRecipes/>
           }/>
         </Routes>
       </Router>
+  
+
     </div>
   );
 }

@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 
 import '../styling/settings_screen_style.css';
 
+import Header from "../components/Header";
+import SideBar from "../components/Sidebar";
+
 const Settings = () => {
     const [username, setUsername] = useState("InventiveChef56");
     const [bio, setBio] = useState("Hello!! I'm here to share some of my favourite recipes from my grandmother's cookbook. Hope you all enjoy :D");
@@ -10,6 +13,8 @@ const Settings = () => {
 
     return (
         <>
+        <SideBar/>
+        <Header />
             <main>
                 <h2>Your Settings</h2>
 

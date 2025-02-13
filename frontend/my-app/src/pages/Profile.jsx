@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 
 import '../styling/profile_screen_style.css';
 import defaultProPic from "../assets/person.svg";
+import Header from "../components/Header";
+
+import SideBar from "../components/Sidebar";
 
 const Profile = () => {
     const [postedRecipes, setPostedRecipes] = useState([
@@ -18,7 +21,9 @@ const Profile = () => {
 
     return (
         <>
-            <main>
+            <SideBar/>
+            <Header />
+                <main>
                 <img className="profile_photo" src={defaultProPic} />
                 <h2 id="username" className="username">InventiveChef56</h2>
                 <p id="bio" className="bio">

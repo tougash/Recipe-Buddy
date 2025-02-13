@@ -2,13 +2,18 @@ import { useState } from "react";
 import '../styling/view_recipe_screen_style.css';
 import { FaSearch } from "react-icons/fa";
 
+import Header from "../components/Header";
+import SideBar from "../components/Sidebar";
+
 const ViewRecipe = () => {
   const [count, setCount] = useState(0);
 
   const increment = () => setCount(count + 1);
 
   return (
-    <div class="main-container">
+    <div>
+        <SideBar/>
+        <Header />
         <div class="flex-container top-container">
             <a class="icon back-button" onclick="navigateToSearchScreen()">
                 <i class="fa fa-arrow-left"></i>
@@ -44,6 +49,7 @@ const ViewRecipe = () => {
         <nav>
             <a id= "nav-recipe" href= "#recipe-section">↓ Jump to Recipe</a>
         </nav>
+        <div class="image-container"></div>
             <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
         </section>
 

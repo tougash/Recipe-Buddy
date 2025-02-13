@@ -3,10 +3,16 @@ import { useNavigate } from 'react-router-dom';
 
 import '../styling/home_screen_style.css';
 import { FaSearch } from "react-icons/fa";
+import { Link } from 'react-router-dom';
+
+import Header from "../components/Header";
+import SideBar from "../components/Sidebar";
 
 const Home = () => {
     return (
         <>
+        <SideBar/>
+        <Header />
             <div id="main_content">
                 <h2 className="tagline">Discover recipes today</h2>
                 <div className="search_row">
