@@ -46,18 +46,18 @@ const ViewRecipe = () => {
         <div className="image-container"></div>
             <p className="view_r_description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
         </div>
+        <div id="recipe-info">
+            <p>Prep Time: 10 min</p>
+            <p>Cook Time: 25 min</p>
+            <p>Total Time: 35 min</p>
+            <p>Servings: 6</p>
+        </div>
 
-            <div id="recipe-info">
-                <p>Prep Time: 10 min</p>
-                <p>Cook Time: 25 min</p>
-                <p>Total Time: 35 min</p>
-                <p>Servings: 6</p>
-            </div>
-
-
+        <div class="container">
         <div id="ingredients">
             <h3 className="view_sec_title">Ingredients</h3>
-            <ul>
+            
+            <ul className="view-list">
                 <li>500g pasta</li>
                 <li>500ml tomato sauce</li>
                 <li>salt; <em>to taste</em></li>
@@ -69,17 +69,14 @@ const ViewRecipe = () => {
     
         <div id="instructions">
             <h3 className="view_sec_title">Instructions</h3>
-            <ol>
+            <ol className="view-list">
                 <li>Lorem ipsum dolor sit amet, consectetur .</li>
                 <li>Odi corpori, natus facilis laudantium.</li>
                 <li>Quir ioio, natus facilis soop.</li>
-                <li> Quos corporis, laboriosam beatae vi.</li>
-
-
+                <li>Quos corporis, laboriosam beatae vi.</li>
             </ol>
-
         </div>
-
+        </div>
         <div id="review-section">
                 <h3 className="view_sec_title">Reviews </h3>
             <div className="review-container">
