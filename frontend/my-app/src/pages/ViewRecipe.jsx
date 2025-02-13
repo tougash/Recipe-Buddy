@@ -88,8 +88,8 @@ const ViewRecipe = () => {
                 <p>- [Username]</p>
             </div>
             <form>
-                <h4>Write A Review</h4>
-                <textarea rows="3" id="review-comment"></textarea>
+                <h3>Write A Review</h3>
+                <textarea rows="3" id="review-comment" placeholder="Write a comment..."></textarea>
                 <div className="rating-container">
                     <label>Rating: </label>
                     <select id="review-rating">
