@@ -15,11 +15,22 @@ function Signup() {
     const [error, setError] = useState(null);
     const navigate = useNavigate();
 
+    const validateEmail = (email) => {
+        // Regular expression for validating an email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    };
+
     const handleSubmit = async (event) => {
         event.preventDefault();
 
+        if (!validateEmail(email)) {
+            setError("Invalid email format.");
+            return;
+        }
+
         if (password !== confirmPassword) {
-            setError("Passwords do not match!");
+            setError("Passwords do not match.");
             return;
         }
         
