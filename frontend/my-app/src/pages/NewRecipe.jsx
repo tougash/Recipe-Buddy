@@ -1,0 +1,86 @@
+import React, { useState } from 'react';
+import IngredientInput from '../components/IngredientInput';
+import { useNavigate } from 'react-router-dom';
+import '../styling/new_recipe_screen_style.css';
+import InstructionInput from '../components/InstructionInput.jsx';
+
+const BACKEND_URL = "http://localhost:8080";
+
+function NewRecipe()
+{
+    var [recipe_name, setName] = useState('New Recipe');
+    var [image, setImage] = useState(require("..\\fronted-mockups\\images\\lasagna.png"));
+    var [description, setDescription] = useState('');
+    var [ingredient_components, setIngredientList] = useState([<IngredientInput/>]);
+    var [instruction_components, setInstructionList] = useState([<InstructionInput key={0} />]);
+
+    const add_ingredient_component = event => {
+        setIngredientList(ingredient_components.concat(<IngredientInput key={ingredient_components.length}/>));
+    }
+    
+    const add_instruction_component = event => {
+        setInstructionList(instruction_components.concat(<InstructionInput key={instruction_components.length}/>));
+    }
+
+    function swapImage(e)
+    {
+        try
+        {
+            setImage(URL.createObjectURL(e.target.files[0]));
+        }
+        catch(e)
+        {
+            console.log(e);
+        }
+    }
+
+    function collectInfo()
+    {
+        const new_recipe = {}
+        new_recipe.name = recipe_name;
+        new_recipe.image = image;
+        new_recipe.description = description;
+        new_recipe.ingredients = []
+        new_recipe.instructions = []
+    }
+
+    return (
+        <div>
+            <main>
+                <h2>
+                    <input type="text" value={recipe_name} onChange={(e)=>setName(e.target.value)} className="r_name"></input>
+                </h2>
+                <h3>Image</h3>
+                <div className ="input_section">
+                    <div  className="r_image">
+                        <img src={image}></img>
+                        <input type="file" accept="image/*" onChange={swapImage}></input>
+                    </div>
+                </div>
+                <h3>Description</h3>
+                <div className ="input_section">
+                    <textarea rows="5" cols="80" value = {description} onChange={setDescription}></textarea>
+                </div>
+                <h3>Ingredients</h3>
+                <div className ="input_section">
+                        <ul>
+                            {ingredient_components}
+                        </ul>
+                    <button onClick={add_ingredient_component}>New Ingredient</button>
+                </div>
+                <h3>Instructions</h3>
+                <div className ="input_section">
+                        <ol>
+                            {instruction_components}
+                        </ol>
+                    <div><button onClick={add_instruction_component}>Add a Step</button></div>
+                </div>
+                <h3></h3>
+                <button className="complete_button" onClick={collectInfo}>Complete</button>
+            </main>
+            <script src="new_recipe_screen.js"></script>
+        </div>
+    );
+}
+
+export default NewRecipe;
