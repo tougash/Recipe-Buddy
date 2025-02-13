@@ -8,12 +8,12 @@ export default props => {
   return (
   
     <Menu {...props}>
-      <Link to="/">Home</Link>
+      <Link to="/Home">Home</Link>
       <Link to="/Profile">My Profile</Link>
       <Link to="/SavedRecipes">Saved Recipes</Link>
       <Link to="/CreateNewRecipe">Create New Recipe</Link>
       <Link to="/Settings">Settings</Link>
-      <Link to="/Login">Sign Out</Link>
+      <Link to="/">Sign Out</Link>
     </Menu>
   );
 }

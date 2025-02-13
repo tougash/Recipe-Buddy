@@ -69,10 +69,14 @@ function Login() {
         }
     };
 
+    const handleSignupClick = async (event) => {
+        event.preventDefault();
+        
+        navigate('/Register');
+    }
+
     return (
         <div>
-                <SideBar/>
-                <Header />  
             <main>
                 <div id="content">
                     <h1>Welcome back! Your recipes await!</h1>
@@ -102,7 +106,7 @@ function Login() {
             </main>
 
             <footer>
-                <p>Don't have an account? <a href="signup_screen.html">Register Now</a></p>
+                <p>Don't have an account? <a onClick={handleSignupClick}>Register Now</a></p>
             </footer>
         </div>
     );
