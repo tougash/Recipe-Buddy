@@ -13,6 +13,12 @@ main {
 
 }
 
+.reviews-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 #recipe-info, #ingredients, #instructions, #review-section, #hook-section{
     width:80%;
     padding-top: 20px;

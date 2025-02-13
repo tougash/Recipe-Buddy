@@ -4,6 +4,8 @@ import { FaArrowLeft, FaBookmark, FaSave, FaSearch, FaShare } from "react-icons/
 
 import Header from "../components/Header";
 import SideBar from "../components/Sidebar";
+import SaveShareButtons from "../components/SaveShareButtons";
+import Review from "../components/Review";
 
 const ViewRecipe = () => {
     const [count, setCount] = useState(0);
@@ -29,20 +31,12 @@ const ViewRecipe = () => {
         <h1>Recipe Title</h1>
         <p>By [Author Name]</p>
 
-
-        <div className="options">
-            <div className="circle-shape" id="save-recipe-button"> 
-                <FaBookmark id="icon" />
-            </div>
-            <div className="circle-shape"> 
-                <FaShare id="icon" />
-
-            </div>
-        </div>
+        <SaveShareButtons/>
 
         <nav>
             <a id= "nav-recipe" href= "#recipe-section">↓ Jump to Recipe</a>
         </nav>
+
         <div className="image-container"></div>
             <p className="view_r_description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
         </div>
@@ -80,11 +74,12 @@ const ViewRecipe = () => {
 
         <div id="review-section">
                 <h3 className="view_sec_title">Reviews </h3>
-            <div className="review-container">
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum accusantium vel laborum enim aut architecto delectus error, alias incidunt nam, possimus earum ab suscipit aspernatur exercitationem consectetur ducimus excepturi. Et?S</p>
-                <p>5.0 ★★★★★</p>
-                <p>- [Username]</p>
+
+            <div class="reviews-container">
+                <Review/>
+                <Review/>
             </div>
+
             <form>
                 <h3>Write A Review</h3>
                 <textarea rows="3" id="review-comment" placeholder="Write a comment..."></textarea>
