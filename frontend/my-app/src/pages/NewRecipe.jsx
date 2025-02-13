@@ -3,11 +3,11 @@ import IngredientInput from '../components/IngredientInput';
 import { useNavigate } from 'react-router-dom';
 import '../styling/new_recipe_screen_style.css';
 import InstructionInput from '../components/InstructionInput.jsx';
+import Header from "../components/Header";
+import SideBar from "../components/Sidebar";
 
 const BACKEND_URL = "http://localhost:8080";
 
-import Header from "../components/Header";
-import SideBar from "../components/Sidebar";
 
 function NewRecipe()
 {

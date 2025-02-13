@@ -55,7 +55,7 @@ const ViewRecipe = () => {
             </div>
 
 
-        <div class="ingredients">
+        <div id="ingredients">
             <h3>Ingredients</h3>
             <ul>
                 <li>500g pasta</li>
@@ -67,7 +67,7 @@ const ViewRecipe = () => {
             </ul>
         </div>
     
-        <div class="ingredients">
+        <div id="instructions">
             <h3>Instructions</h3>
             <ol>
                 <li>Lorem ipsum dolor sit amet, consectetur .</li>
