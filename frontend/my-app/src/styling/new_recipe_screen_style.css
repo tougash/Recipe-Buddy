@@ -43,27 +43,25 @@ textarea{
     margin-left: auto;
     margin-right: auto;
     border: 0.5px solid black;
-    font-size: 1.3rem;
+    font-size: 1rem;
     background-color: #f7f8f9;
     border: 1px solid black;
     border-radius: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 5px;
 }
 
 ul, ol
 {
-    margin-bottom: 6rem;
-    margin-left: 0;
-    width: 90%;
-    display: block;
-    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-left:0;
 }
 
 li
 {
-    font-size: 1.1rem;
-    float: left;
-    margin-left: 0;
-    width: 90%;
+    font-size: 1rem;
 }
 
 img
@@ -85,7 +83,7 @@ img
 .qntty_input
 {
     height: fit-content;
-    width: 5%;
+    width: 30px;
     border: 0.5px solid black;
     font-size: 1.1rem;
     margin-bottom: 0px;
@@ -107,6 +105,15 @@ img
     margin-right: 10px;
 }
 
+.new_recipe_field {
+    font-size: 1.3rem;
+    background-color: #f7f8f9;
+    border: 1px solid black;
+    border-radius: 10px;
+    height: 50px;
+    padding-left: 5px;
+}
+
 .new_recipe_button {
     background-color: #a71d31;
     border: 2px solid #a71d31;
@@ -119,7 +126,7 @@ img
     display: block;
     
     margin: auto;
-    margin-top: 5rem;
+    margin-top: 1rem;
     text-align: center;
 }
 
@@ -155,14 +162,17 @@ img
 
 .complete_button:hover {
     background-color: white;
-    color: #a71d31;
     border: 2px solid #a71d31;
+    color: #a71d31;
+
+    b {
+        color: #a71d31;
+    }
 }
 
 .input_section
 {
     width: 100%;
-    
 }
 
 .ingredient_row {

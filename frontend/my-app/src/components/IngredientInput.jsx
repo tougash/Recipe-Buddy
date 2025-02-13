@@ -11,7 +11,7 @@ function IngredientInput()
     var [ingredient,setIngredient] = useState(''); 
     return(
         <li className='ingredient_row'>
-            <input type="number" min="0" step="any" className="qntty_input" placeholder = "0" value = {measurement} onChange={(e)=>setMeasurement(e.target.value)}></input>
+            <input type="number" min="0" step="any" className="qntty_input new_recipe_field" placeholder = "0" value = {measurement} onChange={(e)=>setMeasurement(e.target.value)}></input>
             <select id="ingredient_input" value = {unit} onChange={(e)=>setUnit(e.target.value)}>
                 <option value="none"></option>
                 <option value="tsp">Tsp</option>
@@ -20,7 +20,7 @@ function IngredientInput()
                 <option value="mL">mL</option>
                 <option value="Litre">Litres</option>
             </select>
-            <input type="text" placeholder="Ingredient" className="ig_input" id="ingredient_input" value = {ingredient} onChange={(e)=>setIngredient(e.target.value)}></input>
+            <input type="text" placeholder="Ingredient" className="ig_input new_recipe_field" id="ingredient_input" value = {ingredient} onChange={(e)=>setIngredient(e.target.value)}></input>
         </li>
 );}
 

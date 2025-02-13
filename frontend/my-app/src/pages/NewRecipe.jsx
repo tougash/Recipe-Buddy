@@ -64,7 +64,7 @@ function NewRecipe()
                 </div>
                 <h3 className='sec_subtitle'>Description</h3>
                 <div className ="input_section">
-                    <textarea rows="5" cols="80" value = {description} onChange={setDescription}></textarea>
+                    <textarea rows="5" cols="80" value = {description} onChange={(e)=>setDescription(e.target.value)}></textarea>
                 </div>
                 <h3 className='sec_subtitle'>Ingredients</h3>
                 <div className ="input_section">

@@ -17,7 +17,7 @@ const SavedRecipes = () => {
     <SideBar/>
     <Header />
         <div id="main_content">
-            <h3>Saved Recipes</h3>
+            <h3 className="results_title">Saved Recipes</h3>
             <div className="results_container">
                 <div className="result_card">
                     <div className="result_card_body">

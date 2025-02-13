@@ -10,11 +10,6 @@ h1 {
     color: #481d24;
 }
 
-h2 {
-    text-align: left;
-    padding-left: 2rem;
-}
-
 b {
     color: #481d24;
 }
@@ -69,14 +64,6 @@ a.icon {
 
 }
 
-.tagline {
-    text-align: center;
-    color: #481d24;
-    font-weight: bold;
-    font-size: 40px;
-    padding: 3rem;
-}
-
 .search_container {
     margin: 1rem;
 }
@@ -127,20 +114,6 @@ a.icon {
 
 .search_icon:hover {
     background-color: #a71d31;
-}
-
-.search_tag_container {
-    width: 800px;
-    padding: 1rem 0rem;
-    margin: auto;
-}
-
-.tag_select {
-    background-color: #a71d31;
-    border: none;
-    border-radius: 12px;
-    padding: 12px;
-    color: white;
 }
 
 .results_container {

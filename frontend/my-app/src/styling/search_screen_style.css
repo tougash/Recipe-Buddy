@@ -4,7 +4,7 @@ html, body, #main_content {
     width: 100vw;
 }
 
-h3 {
+.results_title {
     text-align: left;
     padding-left: 2rem;
 }

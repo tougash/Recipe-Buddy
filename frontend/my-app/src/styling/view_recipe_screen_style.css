@@ -15,8 +15,16 @@ main {
 
 #recipe-info, #ingredients, #instructions, #review-section, #hook-section{
     width:80%;
+    padding-top: 20px;
 }
 
+.view_sec_title {
+    margin: 10px 0;
+}
+
+.view_r_description {
+    padding: 10px;
+}
 
 nav{
     margin: 10px;
@@ -58,7 +66,9 @@ li {
 
 #recipe-info{
     background-color: #e5ce9c;
-    padding: 20px;
+    width: fit-content;
+    padding: 10px 80px;
+    margin: 10px;
     border-radius: 10px;
     text-align: center;
 }
@@ -134,7 +144,7 @@ li {
 
 .review-container{
     background-color: rgb(244, 243, 243);
-    padding:20px;
+    padding:20px ;
     border-radius: 10px;
 }
 

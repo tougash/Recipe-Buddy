@@ -44,7 +44,7 @@ const ViewRecipe = () => {
             <a id= "nav-recipe" href= "#recipe-section">↓ Jump to Recipe</a>
         </nav>
         <div className="image-container"></div>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
+            <p className="view_r_description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
         </div>
 
             <div id="recipe-info">
@@ -56,19 +56,19 @@ const ViewRecipe = () => {
 
 
         <div id="ingredients">
-            <h3>Ingredients</h3>
+            <h3 className="view_sec_title">Ingredients</h3>
             <ul>
                 <li>500g pasta</li>
-                <li>500 ml tomato sauce</li>
+                <li>500ml tomato sauce</li>
                 <li>salt; <em>to taste</em></li>
                 <li>100g cheese</li>
-                <li>30 ml tomato paste</li>
-                <li>100 g ricotta</li>
+                <li>30ml tomato paste</li>
+                <li>100g ricotta</li>
             </ul>
         </div>
     
         <div id="instructions">
-            <h3>Instructions</h3>
+            <h3 className="view_sec_title">Instructions</h3>
             <ol>
                 <li>Lorem ipsum dolor sit amet, consectetur .</li>
                 <li>Odi corpori, natus facilis laudantium.</li>
@@ -81,7 +81,7 @@ const ViewRecipe = () => {
         </div>
 
         <div id="review-section">
-                <h3>Reviews </h3>
+                <h3 className="view_sec_title">Reviews </h3>
             <div className="review-container">
                 <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum accusantium vel laborum enim aut architecto delectus error, alias incidunt nam, possimus earum ab suscipit aspernatur exercitationem consectetur ducimus excepturi. Et?S</p>
                 <p>5.0 ★★★★★</p>
