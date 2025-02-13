@@ -2,42 +2,48 @@ import logo from './logo.svg';
 import './App.css';
 import { HashRouter as Router, Route, Routes } from 'react-router-dom';
 
-import Header from "./components/Header";
-
 import Login from './pages/Login';
 import Settings from './pages/Settings';
 import Profile from './pages/Profile';
-import NewRecipe from './pages/NewRecipe';
 import Search from './pages/Search';
 import Home from './pages/Home';
+import ViewRecipe from './pages/ViewRecipe';
+import SavedRecipes from './pages/SavedRecipes';
+import CreateNewRecipe from "./pages/NewRecipe";
 import ProtectedRoute from './components/ProtectedRoute';
-
 function App() {
   return (
     <div className="App">
       <Router>
-        <Header/>
         <Routes>
           <Route path='/' element={
               <Home/>
           }/>
-          <Route path='/search' element={
+          <Route path='/Search' element={
               <Search/>
           }/>
-          <Route path='/login' element={
+          <Route path='/Login' element={
             <Login/>
           }/>
-          <Route path='/profile' element={
+          <Route path='/CreateNewRecipe' element={
+            <CreateNewRecipe/>
+          }/>
+          <Route path='/Profile' element={
             <Profile/>
           }/>
-          <Route path='/settings' element={
+          <Route path='/Settings' element={
             <Settings/>
           }/>
-          <Route path='/new-recipe' element={
-            <NewRecipe/>
+          <Route path='/ViewRecipe' element={
+            <ViewRecipe/>
+          }/>
+          <Route path='/SavedRecipes' element={
+            <SavedRecipes/>
           }/>
         </Routes>
       </Router>
+  
+
     </div>
   );
 }
