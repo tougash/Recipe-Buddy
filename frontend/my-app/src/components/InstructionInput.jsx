@@ -9,7 +9,7 @@ const InstructionInput = () =>
     var [instruction,setValue] = useState('');
     
     return(
-            <li> <input type="text" className="is_input" placeholder="New Instruction" value = {instruction} onChange={(e)=>setValue(e.target.value)}></input></li>
+            <li> <input type="text" className="is_input new_recipe_field" placeholder="New Instruction" value = {instruction} onChange={(e)=>setValue(e.target.value)}></input></li>
         );}
 
 export default InstructionInput;

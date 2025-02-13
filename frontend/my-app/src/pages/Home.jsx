@@ -37,7 +37,7 @@ const Home = () => {
                 <div className="featured">
                     <div className="featured_card">
                         <div className="feature_img">
-                            <div id="rectangle" />
+                            <div id="feature_rectangle" />
                         </div>
                         <h3>Skillet Chicken Pasta</h3>
                         <p>★★★★ (54)</p>
