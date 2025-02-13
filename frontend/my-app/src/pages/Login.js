@@ -11,6 +11,9 @@ function Login() {
     const navigate = useNavigate();
 
     const handleSubmit = async (event) => {
+        // Disable backend functionality
+        return;
+
         event.preventDefault();
 
         try {
