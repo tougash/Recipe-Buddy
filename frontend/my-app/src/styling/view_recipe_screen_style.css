@@ -1,43 +1,13 @@
 
 html, body {
     font-family: Arial, Helvetica, sans-serif;
-    margin: 0px;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    width: 100%;
+
 }
 
-header {
-    font-family:Georgia, 'Times New Roman', Times, serif;
-    overflow: hidden;
-    background-color:#f2e8c6;
-    position: relative;
-    padding: 0.5rem 2rem;
-    color: #481d24;
-}
-
-footer {
-    background-color: white;
-    font-size: 14px;
-    color: black;
-    text-align: center;
-    padding: 0.5rem;
-}
-
-a.icon-header {
-    display: block;
-    position: absolute;
-    right: 0;
-    top: 0;
-    padding: 2.2rem;
-    font-size: 25px;
-    color: #481d24;
-}
 
 main {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     flex: 1;
 }
 
@@ -53,24 +23,13 @@ nav{
     margin: 10px;
 }
 
-.icon {
-    display: block;
-    font-size: 24px;
-    margin: 4px;
-    color: #481d24;
-
+.top-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
 }
 
-a.icon-small {
-    display: block;
-    font-size: 20px;
-    margin: 4px;
-
-}
-
-.star{
-    color:rgb(236, 194, 8);
-}
 
 .image-container {
     width: 90%;
@@ -206,52 +165,3 @@ button {
     color: #481d24;
     background-color: white;
 }
-
-/* The side navigation menu */
-.side-nav {
-    height: 100%; /* 100% Full-height */
-    width: 0; /* 0 width - change this with JavaScript */
-    position: fixed; /* Stay in place */
-    z-index: 1; /* Stay on top */
-    top: 0; /* Stay at the top */
-    right: 0;
-    background-color: #1d232b;; /* Black*/
-    overflow-x: hidden; /* Disable horizontal scroll */
-    padding-top: 60px; /* Place content 60px from the top */
-    transition: 0.5s; /* 0.5 second transition effect to slide in the sidenav */
-  }
-  
-  /* The navigation menu links */
-  .side-nav a {
-    padding: 8px 8px 8px 32px;
-    text-decoration: none;
-    font-size: 25px;
-    color: #818181;
-    display: block;
-    transition: 0.3s;
-  }
-  
-  /* When you mouse over the navigation links, change their color */
-  .side-nav a:hover {
-    color: #f1f1f1;
-  }
-  
-  /* Position and style the close button (top right corner) */
-  .side-nav .closebtn {
-    position: absolute;
-    top: 0;
-    right: 0px;
-    font-size: 36px;
-    margin-left: 40px;
-  }
-  
-  /* Style page content - use this if you want to push the page content to the right when you open the side navigation */
-  #main {
-    transition: margin-left .5s;
-  }
-  
-  /* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
-  @media screen and (max-height: 450px) {
-    .side-nav {padding-top: 15px;}
-    .side-nav a {font-size: 18px;}
-  }
