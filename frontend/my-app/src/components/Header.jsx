@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import '../styling/header_style.css';
-import { RxHamburgerMenu } from "react-icons/rx";
+//import { RxHamburgerMenu } from "react-icons/rx";
 
 function Header() {
     return (

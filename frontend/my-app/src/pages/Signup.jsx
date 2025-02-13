@@ -62,6 +62,7 @@ function Signup() {
                         placeholder="Username"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
+                        required
                     />
                     <input 
                         type="email" 
@@ -70,6 +71,7 @@ function Signup() {
                         placeholder="Email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        required
                     />
                     <input 
                         type="password" 
@@ -78,6 +80,7 @@ function Signup() {
                         placeholder="Password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        required
                     />
                     <input 
                         type="password" 
@@ -86,6 +89,7 @@ function Signup() {
                         placeholder="Confirm password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
+                        required
                     />
                     {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
                     <button id="submit" onClick={handleSubmit}>Register</button>
