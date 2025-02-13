@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom';
 import '../styling/profile_screen_style.css';
 import defaultProPic from "../assets/person.svg";
 import Header from "../components/Header";
-
 import SideBar from "../components/Sidebar";
 
 const Profile = () => {

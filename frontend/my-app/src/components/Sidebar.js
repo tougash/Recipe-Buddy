@@ -11,7 +11,7 @@ export default props => {
       <Link to="/">Home</Link>
       <Link to="/Profile">My Profile</Link>
       <Link to="/SavedRecipes">Saved Recipes</Link>
-      <Link to="/search">Create New Recipe</Link>
+      <Link to="/CreateNewRecipe">Create New Recipe</Link>
       <Link to="/Settings">Settings</Link>
       <Link to="/Login">Sign Out</Link>
     </Menu>

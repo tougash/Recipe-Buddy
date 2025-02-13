@@ -6,6 +6,9 @@ import InstructionInput from '../components/InstructionInput.jsx';
 
 const BACKEND_URL = "http://localhost:8080";
 
+import Header from "../components/Header";
+import SideBar from "../components/Sidebar";
+
 function NewRecipe()
 {
     var [recipe_name, setName] = useState('New Recipe');
@@ -46,6 +49,8 @@ function NewRecipe()
 
     return (
         <div>
+            <SideBar/>
+            <Header />
             <main>
                 <h2>
                     <input type="text" value={recipe_name} onChange={(e)=>setName(e.target.value)} className="r_name"></input>
