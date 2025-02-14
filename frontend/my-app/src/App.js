@@ -11,9 +11,11 @@ import Home from './pages/Home';
 import ViewRecipe from './pages/ViewRecipe';
 import SavedRecipes from './pages/SavedRecipes';
 import CreateNewRecipe from "./pages/NewRecipe";
+import Footer from "./components/Footer";
 import ProtectedRoute from './components/ProtectedRoute';
 function App() {
   return (
+    <>
     <div className="App">
       <Router>
         <Routes>
@@ -46,9 +48,9 @@ function App() {
           }/>
         </Routes>
       </Router>
-  
-
     </div>
+    <Footer/>
+    </>
   );
 }
 

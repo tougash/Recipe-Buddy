@@ -193,15 +193,3 @@ a.icon {
     margin: 0.2rem;
     color: white;
 }
-
-footer {
-    position: fixed;
-    background-color: white;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    font-size: 14px;
-    color: black;
-    text-align: center;
-    padding: 0.5rem;
-}

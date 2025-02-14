@@ -28,3 +28,10 @@ a.icon {
 a.icon:hover {
     color:#a71d31;
 }
+
+footer {
+    background-color: #f2e8c6;
+    color: black;
+    text-align: center;
+    padding: 20px;
+}

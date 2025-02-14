@@ -6,6 +6,7 @@ import { FaSearch } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 
 import Header from "../components/Header";
+import Footer from "../components/Footer";
 import SideBar from "../components/Sidebar";
 
 const Home = () => {
@@ -52,6 +53,7 @@ const Home = () => {
                     </div>
                 </div>
             </div>
+            <Footer/>
         </>
     )
 }
