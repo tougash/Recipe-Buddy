@@ -1,9 +1,11 @@
 import { useState } from "react";
 import '../styling/view_recipe_screen_style.css';
-import { FaArrowLeft, FaSave, FaSearch, FaShare } from "react-icons/fa";
+import { FaArrowLeft, FaBookmark, FaSave, FaSearch, FaShare } from "react-icons/fa";
 
 import Header from "../components/Header";
 import SideBar from "../components/Sidebar";
+import SaveShareButtons from "../components/SaveShareButtons";
+import Review from "../components/Review";
 
 const ViewRecipe = () => {
     const [count, setCount] = useState(0);
@@ -29,34 +31,26 @@ const ViewRecipe = () => {
         <h1>Recipe Title</h1>
         <p>By [Author Name]</p>
 
-
-        <div className="options">
-            <div className="circle-shape" id="save-recipe-button"> 
-                <FaSave id="icon" />
-            </div>
-            <div className="circle-shape"> 
-                <FaShare id="icon" />
-
-            </div>
-        </div>
+        <SaveShareButtons/>
 
         <nav>
             <a id= "nav-recipe" href= "#recipe-section">↓ Jump to Recipe</a>
         </nav>
+
         <div className="image-container"></div>
             <p className="view_r_description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
         </div>
-        <div id="recipe-info">
-            <p>Prep Time: 10 min</p>
-            <p>Cook Time: 25 min</p>
-            <p>Total Time: 35 min</p>
-            <p>Servings: 6</p>
-        </div>
 
-        <div class="container">
+            <div id="recipe-info">
+                <p>Prep Time: 10 min</p>
+                <p>Cook Time: 25 min</p>
+                <p>Total Time: 35 min</p>
+                <p>Servings: 6</p>
+            </div>
+
+
         <div id="ingredients">
             <h3 className="view_sec_title">Ingredients</h3>
-            
             <ul className="view-list">
                 <li>500g pasta</li>
                 <li>500ml tomato sauce</li>
@@ -73,17 +67,19 @@ const ViewRecipe = () => {
                 <li>Lorem ipsum dolor sit amet, consectetur .</li>
                 <li>Odi corpori, natus facilis laudantium.</li>
                 <li>Quir ioio, natus facilis soop.</li>
-                <li>Quos corporis, laboriosam beatae vi.</li>
+                <li> Quos corporis, laboriosam beatae vi.</li>
             </ol>
+
         </div>
-        </div>
+
         <div id="review-section">
                 <h3 className="view_sec_title">Reviews </h3>
-            <div className="review-container">
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum accusantium vel laborum enim aut architecto delectus error, alias incidunt nam, possimus earum ab suscipit aspernatur exercitationem consectetur ducimus excepturi. Et?S</p>
-                <p>5.0 ★★★★★</p>
-                <p>- [Username]</p>
+
+            <div class="reviews-container">
+                <Review/>
+                <Review/>
             </div>
+
             <form>
                 <h3>Write A Review</h3>
                 <textarea rows="3" id="review-comment" placeholder="Write a comment..."></textarea>
