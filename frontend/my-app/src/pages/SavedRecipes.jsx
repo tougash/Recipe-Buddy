@@ -4,6 +4,7 @@ import { FaSearch } from "react-icons/fa";
 
 import Header from "../components/Header";
 import SideBar from "../components/Sidebar";
+import Tag from "../components/Tag";
 import { Link } from 'react-router-dom';
 
 
@@ -12,75 +13,60 @@ const SavedRecipes = () => {
 
   const increment = () => setCount(count + 1);
 
+  const recipes = [
+    {
+        id: 1,
+        name: "Grandma's Chicken Noodle Soup",
+        author: "AmyPenguin",
+        rating: "★★★★★ (511)",
+        tags: ["Gluten-Free"],
+    },
+    {
+        id: 2,
+        name: "Sick Day Soup",
+        author: "Benny124",
+        rating: "★★★★ (29)",
+        tags: ["Gluten-Free", "Quick"],
+    },
+    {
+        id: 3,
+        name: "Spicy Chicken Noodle Soup",
+        author: "Polly_Foler",
+        rating: "★★★★ (54)",
+        tags: ["Gluten-Free", "Holiday"],
+    },
+    ];
+
   return (
     <>        
     <SideBar/>
     <Header />
         <div id="main_content">
             <h3 className="results_title">Saved Recipes</h3>
-            <div className="results_container">
-                <div className="result_card">
-                    <div className="result_card_body">
-                        <div className="result_card_text">
-                            <h4>
-                                <Link to="/ViewRecipe">Grandma's Chicken Noodle Soup</Link>
+                <div className="results_container">
+                    {recipes.map((recipe) => (
+                        <div className="result_card" key={recipe.id}>
+                            <div className="result_card_body">
+                                <div className="result_card_text">
+                                    <h4>
+                                        <a href="view_recipe_screen.html">{recipe.name}</a>
+                                    </h4>
+                                    <p>By <b>{recipe.author}</b></p>
+                                    <p>{recipe.rating}</p>
+                                </div>
+                                <div className="result_img">
+                                    <div className="rectangle_result" />
+                                </div>
+                            </div>
 
-                            </h4>
-                            <p>
-                                By <b>AmyPenguin</b>
-                            </p>
-                            <p>★★★★★ (511)</p>
+                            <div className="result_tags">
+                                {recipe.tags.map((tag) => (
+                                    <Tag key={tag} name={tag} onClick={() => console.log(`Clicked tag: ${tag}`)} />
+                                ))}
+                            </div>
                         </div>
-                    <div className="result_img">
-                        <div className="rectangle_result" />
-                    </div>
+                    ))}
                 </div>
-
-                <div className="result_tags">
-                    <div className="mini_tag">Gluten-Free</div>
-                </div>
-                </div>
-                <div className="result_card">
-                    <div className="result_card_body">
-                        <div className="result_card_text">
-                            <h4>
-                                <a href="view_recipe_screen.html">Sick Day Soup</a>
-                            </h4>
-                            <p>
-                                By <b>Benny124</b>
-                            </p>
-                            <p>★★★★ (29)</p>
-                        </div>
-                        <div className="result_img">
-                            <div className="rectangle_result" />
-                        </div>
-                    </div>
-                    <div className="result_tags">
-                        <div className="mini_tag">Gluten-Free</div>
-                        <div className="mini_tag">Quick</div>
-                    </div>
-                </div>
-                <div className="result_card">
-                    <div className="result_card_body">
-                        <div className="result_card_text">
-                            <h4>
-                                <a href="view_recipe_screen.html">Spicy Chicken Noodle Soup</a>
-                            </h4>
-                            <p>
-                                By <b>Polly_Foler</b>
-                            </p>
-                            <p>★★★★ (54)</p>
-                        </div>
-                        <div className="result_img">
-                            <div className="rectangle_result" />
-                        </div>
-                    </div>
-                    <div className="result_tags">
-                        <div className="mini_tag">Gluten-Free</div>
-                        <div className="mini_tag">Holiday</div>
-                    </div>
-                </div>
-            </div>
         </div>
     </>
   );

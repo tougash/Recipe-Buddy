@@ -8,8 +8,20 @@ import { Link } from 'react-router-dom';
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import SideBar from "../components/Sidebar";
+import Tag from "../components/Tag"
 
 const Home = () => {
+    const allTags = [
+        "Breakfast", "Vegan", "Gluten-Free", "Low Calorie",
+        "Holiday", "Dessert", "Dairy-Free", "Quick To Make"
+    ];
+
+    const [selectedTag, setSelectedTag] = useState(null); // Store the selected tag
+
+    const handleTagClick = (tag) => {
+        setSelectedTag(tag); // Store the clicked tag
+    };
+
     return (
         <>
         <SideBar/>
@@ -27,16 +39,14 @@ const Home = () => {
                         </Link>
 
                     </div>
+                    
+                    <h4 className='home_subtitle'>Or search by tag:</h4>
                     <div className="search_tag_container">
-                        <button className="tag_select">Breakfast</button>
-                        <button className="tag_select">Vegan</button>
-                        <button className="tag_select">Gluten-Free</button>
-                        <button className="tag_select">Low Calorie</button>
-                        <button className="tag_select">Holiday</button>
-                        <button className="tag_select">Dessert</button>
-                        <button className="tag_select">Dairy-Free</button>
-                        <button className="tag_select">Quick To Make</button>
+                        {allTags.map((tag) => (
+                            <Tag key={tag} name={tag} onClick={handleTagClick} />
+                        ))}
                     </div>
+
                 </div>
                 <h2>Our Pick</h2>
                 <div className="featured">
@@ -53,7 +63,6 @@ const Home = () => {
                     </div>
                 </div>
             </div>
-            <Footer/>
         </>
     )
 }
