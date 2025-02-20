@@ -1,100 +1,87 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-
-import '../styling/search_screen_style.css';
+import React, { useState } from "react";
 import { FaSearch } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
+import "../styling/search_screen_style.css";
 import Header from "../components/Header";
 import SideBar from "../components/Sidebar";
+import Tag from "../components/Tag";
 
 const Search = () => {
+    const [searchTags, setSearchTags] = useState(["Gluten-Free"]); // Tags selected for search
+
+    const recipes = [
+        {
+            id: 1,
+            name: "Grandma's Chicken Noodle Soup",
+            author: "AmyPenguin",
+            rating: "★★★★★ (511)",
+            tags: ["Gluten-Free"],
+        },
+        {
+            id: 2,
+            name: "Sick Day Soup",
+            author: "Benny124",
+            rating: "★★★★ (29)",
+            tags: ["Gluten-Free", "Quick"],
+        },
+        {
+            id: 3,
+            name: "Spicy Chicken Noodle Soup",
+            author: "Polly_Foler",
+            rating: "★★★★ (54)",
+            tags: ["Gluten-Free", "Holiday"],
+        },
+    ];
+
     return (
-        <>        
-        <SideBar/>
-        <Header />
+        <>
+            <SideBar />
+            <Header />
             <div id="main_content">
                 <div className="search_container_result">
                     <div className="search_row">
-                        <input
-                            type="text"
-                            placeholder="Chicken noodle soup"
-                            className="search_bar"
-                        />
-                        <a className="search_button" href={`#search`}>
+                        <input type="text" placeholder="Chicken noodle soup" className="search_bar" />
+                        <Link to="/Search" className="search_button">
                             <FaSearch />
-                        </a>
+                        </Link>
                     </div>
+
                     <div className="search_result_tag_container">
-                        <button className="tag_select">Gluten-Free ✖</button>
+                        {searchTags.map((tag) => (
+                            <Tag key={tag} name={tag} onClick={() => console.log(`Clicked: ${tag}`)} />
+                        ))}
                     </div>
                 </div>
 
-                <h3 className='results_title'>Search Results</h3>
+                <h3 className="results_title">Search Results</h3>
                 <div className="results_container">
-                    <div className="result_card">
-                        <div className="result_card_body">
-                            <div className="result_card_text">
-                                <h4>
-                                    <a href="view_recipe_screen.html">Grandma's Chicken Noodle Soup</a>
-                                </h4>
-                                <p>
-                                    By <b>AmyPenguin</b>
-                                </p>
-                                <p>★★★★★ (511)</p>
+                    {recipes.map((recipe) => (
+                        <div className="result_card" key={recipe.id}>
+                            <div className="result_card_body">
+                                <div className="result_card_text">
+                                    <h4>
+                                        <a href="view_recipe_screen.html">{recipe.name}</a>
+                                    </h4>
+                                    <p>By <b>{recipe.author}</b></p>
+                                    <p>{recipe.rating}</p>
+                                </div>
+                                <div className="result_img">
+                                    <div className="rectangle_result" />
+                                </div>
                             </div>
-                        <div className="result_img">
-                            <div className="rectangle_result" />
-                        </div>
-                    </div>
 
-                    <div className="result_tags">
-                        <div className="mini_tag">Gluten-Free</div>
-                    </div>
-                    </div>
-                    <div className="result_card">
-                        <div className="result_card_body">
-                            <div className="result_card_text">
-                                <h4>
-                                    <a href="view_recipe_screen.html">Sick Day Soup</a>
-                                </h4>
-                                <p>
-                                    By <b>Benny124</b>
-                                </p>
-                                <p>★★★★ (29)</p>
-                            </div>
-                            <div className="result_img">
-                                <div className="rectangle_result" />
+                            <div className="result_tags">
+                                {recipe.tags.map((tag) => (
+                                    <Tag key={tag} name={tag} onClick={() => console.log(`Clicked tag: ${tag}`)} />
+                                ))}
                             </div>
                         </div>
-                        <div className="result_tags">
-                            <div className="mini_tag">Gluten-Free</div>
-                            <div className="mini_tag">Quick</div>
-                        </div>
-                    </div>
-                    <div className="result_card">
-                        <div className="result_card_body">
-                            <div className="result_card_text">
-                                <h4>
-                                    <a href="view_recipe_screen.html">Spicy Chicken Noodle Soup</a>
-                                </h4>
-                                <p>
-                                    By <b>Polly_Foler</b>
-                                </p>
-                                <p>★★★★ (54)</p>
-                            </div>
-                            <div className="result_img">
-                                <div className="rectangle_result" />
-                            </div>
-                        </div>
-                        <div className="result_tags">
-                            <div className="mini_tag">Gluten-Free</div>
-                            <div className="mini_tag">Holiday</div>
-                        </div>
-                    </div>
+                    ))}
                 </div>
             </div>
         </>
-    )
-}
+    );
+};
 
 export default Search;
