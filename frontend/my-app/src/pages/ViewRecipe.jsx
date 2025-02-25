@@ -3,6 +3,7 @@ import '../styling/view_recipe_screen_style.css';
 import { FaArrowLeft, FaBookmark, FaSave, FaSearch, FaShare } from "react-icons/fa";
 
 import Header from "../components/Header";
+import Tag from "../components/Tag";
 import SideBar from "../components/Sidebar";
 import SaveShareButtons from "../components/SaveShareButtons";
 import Review from "../components/Review";
@@ -11,6 +12,8 @@ const ViewRecipe = () => {
     const [count, setCount] = useState(0);
 
     const increment = () => setCount(count + 1);
+
+    const recipeTags = ["Quick", "Dinner", "Vegetarian"];
   
   return (
     <>
@@ -20,9 +23,9 @@ const ViewRecipe = () => {
         <div className="top-container">
             <FaArrowLeft id="icon" />
             <div className="flex-container">
-                <div className="mini-tag">Quick</div>
-                <div className="mini-tag">Dinner</div>
-                <div className="mini-tag">Vegetarian</div>
+                {recipeTags.map((tag) => (
+                    <Tag key={tag} name={tag} />
+                ))}
             </div>
         </div>
         

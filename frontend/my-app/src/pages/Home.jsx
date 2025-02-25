@@ -13,8 +13,15 @@ import Tag from "../components/Tag"
 const Home = () => {
     const allTags = [
         "Breakfast", "Vegan", "Gluten-Free", "Low Calorie",
-        "Holiday", "Dessert", "Dairy-Free", "Quick To Make"
+        "Holiday", "Dessert", "Dairy-Free", "Quick"
     ];
+
+    const featuredRecipe = {
+        title: "Skillet Chicken Pasta",
+        rating: "★★★★★ (63)",
+        description: "A delicious and easy one-pan meal packed with flavors.",
+        link: "/ViewRecipe"
+    }
 
     const [selectedTag, setSelectedTag] = useState(null); // Store the selected tag
 
@@ -54,12 +61,10 @@ const Home = () => {
                         <div className="feature_img">
                             <div id="feature_rectangle" />
                         </div>
-                        <h3>Skillet Chicken Pasta</h3>
-                        <p>★★★★ (54)</p>
-                        <p>
-                            Description text goes here containing a few sentences about the
-                            dish.
-                        </p>
+                        <h3>{featuredRecipe.title}</h3>
+                        <p>{featuredRecipe.rating}</p>
+                        <p>{featuredRecipe.description}</p>
+                        <Link to={featuredRecipe.link} className='view_recipe_button'>Go To Recipe</Link>
                     </div>
                 </div>
             </div>

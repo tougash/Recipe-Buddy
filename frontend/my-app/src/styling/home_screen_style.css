@@ -117,3 +117,7 @@ h1, h2 {
     background: grey;
     border-radius: 12px;
 }
+
+.view_recipe_button {
+    padding: 0 0.5rem;
+}
