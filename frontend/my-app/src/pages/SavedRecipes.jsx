@@ -12,7 +12,6 @@ const SavedRecipes = () => {
   const [count, setCount] = useState(0);
 
   const increment = () => setCount(count + 1);
-
   const recipes = [
     {
         id: 1,
@@ -49,7 +48,7 @@ const SavedRecipes = () => {
                             <div className="result_card_body">
                                 <div className="result_card_text">
                                     <h4>
-                                        <a href="view_recipe_screen.html">{recipe.name}</a>
+                                    <Link to="/ViewRecipe">{recipe.name}</Link>
                                     </h4>
                                     <p>By <b>{recipe.author}</b></p>
                                     <p>{recipe.rating}</p>
