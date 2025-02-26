@@ -7,23 +7,35 @@ import Tag from "../components/Tag";
 import SideBar from "../components/Sidebar";
 import SaveShareButtons from "../components/SaveShareButtons";
 import Review from "../components/Review";
+import { useNavigate, Link, useLocation} from 'react-router-dom';
 
 const ViewRecipe = () => {
+    let navigate = useNavigate();
     const [count, setCount] = useState(0);
 
+    const location = useLocation();
+    const data = location.state;
     const increment = () => setCount(count + 1);
 
     const recipeTags = ["Quick", "Dinner", "Vegetarian"];
-  
+    const handleNavBackClick = async (event) => {
+        event.preventDefault();
+        
+        navigate(-1);
+    }
   return (
     <>
         <SideBar/>
         <Header />
         <main>
         <div className="top-container">
-            <FaArrowLeft id="icon" />
+            
+            <div>
+            <FaArrowLeft id="icon" onClick={handleNavBackClick}/>
+            </div>
+
             <div className="flex-container">
-                {recipeTags.map((tag) => (
+                {data.tags.map((tag) => (
                     <Tag key={tag} name={tag} />
                 ))}
             </div>
@@ -31,8 +43,8 @@ const ViewRecipe = () => {
         
         <div id="hook-section">
     
-        <h1>Recipe Title</h1>
-        <p>By [Author Name]</p>
+        <h1>{data.name}</h1>
+        <p>By {data.author}</p>
 
         <SaveShareButtons/>
 
@@ -78,7 +90,7 @@ const ViewRecipe = () => {
         <div id="review-section">
                 <h3 className="view_sec_title">Reviews </h3>
 
-            <div class="reviews-container">
+            <div className="reviews-container">
                 <Review/>
                 <Review/>
             </div>

@@ -5,11 +5,14 @@ import { FaSearch } from "react-icons/fa";
 import Header from "../components/Header";
 import SideBar from "../components/Sidebar";
 import Tag from "../components/Tag";
-import { Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 
 const SavedRecipes = () => {
   const [count, setCount] = useState(0);
+  let navigate = useNavigate();
+
+  let GoToViewRecipe = navigate("/ViewRecipe");
 
   const increment = () => setCount(count + 1);
   const recipes = [
@@ -48,7 +51,7 @@ const SavedRecipes = () => {
                             <div className="result_card_body">
                                 <div className="result_card_text">
                                     <h4>
-                                    <Link to="/ViewRecipe">{recipe.name}</Link>
+                                    <Link to="/ViewRecipe" state={recipe}>{recipe.name}</Link>
                                     </h4>
                                     <p>By <b>{recipe.author}</b></p>
                                     <p>{recipe.rating}</p>
