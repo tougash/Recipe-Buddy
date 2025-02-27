@@ -20,7 +20,7 @@ function App() {
       <Router>
         <Routes>
           <Route path='/' element={
-              <CreateNewRecipe/>
+              <Home/>
           }/>
           <Route path='/Home' element={
               <Home/>
