@@ -1,0 +1,91 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import '../styling/login_screen_style.css';
+
+import Header from "../helpers/Header";
+import SideBar from "../helpers/Sidebar";
+
+const BACKEND_URL = "http://localhost:8080";
+
+function Login() {
+    const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState(null);
+    const navigate = useNavigate();
+
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+
+        try {
+            const response = await fetch(`${BACKEND_URL}/auth`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, password }),
+            });
+
+            if (!response.ok) {
+                throw new Error('Login failed');
+            }
+
+            // Store jwt token for future use
+            const token = await response.text();
+            localStorage.setItem('jwt', token);
+            console.log('JWT saved in local storage:', token);
+
+            // Redirect to next page here !!!
+            navigate('/home');
+
+        } catch (error) {
+            setError('Login failed. Please try again.');
+            console.error('Error:', error);
+        }
+    };
+
+    const handleSignupClick = async (event) => {
+        event.preventDefault();
+        
+        navigate('/Register');
+    }
+
+    return (
+        <div>
+            <main>
+                <div id="content">
+                    <h1>Welcome back! Your recipes await!</h1>
+
+                    <form id="login" onSubmit={handleSubmit}>
+                        <input
+                            type="text"
+                            className='login_field'
+                            placeholder="Enter your username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            required
+                        />
+                        <input
+                            type="password"
+                            className='login_field'
+                            placeholder="Enter your password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            required
+                        />
+                        <button id="submit" type="submit">
+                            Login
+                        </button>
+                    </form>
+
+                    {error && <div id="error-message" style={{textAlign: "center"}}>{error}</div>}
+                </div>
+            </main>
+
+            <footer style={{'backgroundColor': 'white', 'marginBottom': '80%'}}>
+                <p>Don't have an account? <a onClick={handleSignupClick}>Register Now</a></p>
+            </footer>
+        </div>
+    );
+}
+
+export default Login;
