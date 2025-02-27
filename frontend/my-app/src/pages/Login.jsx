@@ -5,7 +5,6 @@ import '../styling/login_screen_style.css';
 import Header from "../components/Header";
 import SideBar from "../components/Sidebar";
 
-
 const BACKEND_URL = "http://localhost:8080";
 
 function Login() {
@@ -15,31 +14,6 @@ function Login() {
     const navigate = useNavigate();
 
     const handleSubmit = async (event) => {
-        event.preventDefault();
-
-        const userData = {
-            username: username,
-            password: password
-        };
-    
-        const realUserData = {
-            username: "123",
-            password: "pass123"
-        }
-    
-        if (userData.username === realUserData.username && userData.password === realUserData.password) {
-            console.log(userData);  
-            navigate('/home');
-        }
-        else {
-            console.log(userData);  
-            console.error("Invalid Login");
-            setError('Login failed. Please try again.');
-        }
-
-        // Disable backend functionality
-        return;
-
         event.preventDefault();
 
         try {
@@ -107,7 +81,7 @@ function Login() {
                 </div>
             </main>
 
-            <footer>
+            <footer style={{'backgroundColor': 'white', 'marginBottom': '80%'}}>
                 <p>Don't have an account? <a onClick={handleSignupClick}>Register Now</a></p>
             </footer>
         </div>

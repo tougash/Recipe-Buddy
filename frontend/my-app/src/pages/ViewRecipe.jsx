@@ -12,7 +12,6 @@ import InstructionsList from "../components/InstructionsList";
 
 import Review from "../components/Review";
 import { useNavigate, Link, useLocation} from 'react-router-dom';
-import { HashLink } from 'react-router-hash-link';
 import { useRef } from 'react';
 
 const ViewRecipe = () => {

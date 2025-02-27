@@ -20,6 +20,12 @@ function App() {
       <Router>
         <Routes>
           <Route path='/' element={
+              <Home/>
+          }/>
+          <Route path='/Home' element={
+              <Home/>
+          }/>
+          <Route path='/Login' element={
               <Login/>
           }/>
           <Route path='/Register' element={
@@ -28,23 +34,28 @@ function App() {
           <Route path='/Search' element={
               <Search/>
           }/>
-          <Route path='/Home' element={
-              <Home/>
-          }/>
           <Route path='/CreateNewRecipe' element={
-            <CreateNewRecipe/>
+            <ProtectedRoute>
+              <CreateNewRecipe/>
+            </ProtectedRoute>
           }/>
           <Route path='/Profile' element={
-            <Profile/>
+            <ProtectedRoute>
+              <Profile/>
+            </ProtectedRoute>
           }/>
           <Route path='/Settings' element={
-            <Settings/>
+            <ProtectedRoute>
+              <Settings/>
+            </ProtectedRoute>
           }/>
           <Route path='/ViewRecipe' element={
             <ViewRecipe/>
           }/>
           <Route path='/SavedRecipes' element={
-            <SavedRecipes/>
+            <ProtectedRoute>
+              <SavedRecipes/>
+            </ProtectedRoute>
           }/>
         </Routes>
       </Router>

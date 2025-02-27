@@ -36,18 +36,29 @@ function Signup() {
         
         const signupData = {
             username: username,
-            email: email,
             password: password
         };
+
+        const response = await fetch(`${BACKEND_URL}/users/register`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(signupData),
+        });
+
+        if (!response.ok) {
+            setError(response);
+        }
     
         console.log(signupData);
         console.log("Created Account!");
-        navigate('/');
+        navigate('/Login');
     };
 
     const handleLoginClick = (event) => {
         event.preventDefault();
-        navigate('/');
+        navigate('/Login');
     }
 
     return (
@@ -62,6 +73,7 @@ function Signup() {
                         placeholder="Username"
                         value={username}
                         onChange={(e) => setUsername(e.target.value)}
+                        required
                     />
                     <input 
                         type="email" 
@@ -70,6 +82,7 @@ function Signup() {
                         placeholder="Email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        required
                     />
                     <input 
                         type="password" 
@@ -78,6 +91,7 @@ function Signup() {
                         placeholder="Password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
+                        required
                     />
                     <input 
                         type="password" 
@@ -86,12 +100,13 @@ function Signup() {
                         placeholder="Confirm password"
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
+                        required
                     />
                     {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
                     <button id="submit" onClick={handleSubmit}>Register</button>
                 </div>
             </main>
-            <footer>
+            <footer style={{'backgroundColor': 'white', 'marginBottom': '80%'}}>
                 <p>Already have an account? <a href="#" onClick={handleLoginClick}>Login Now</a></p>
             </footer>
         </div>

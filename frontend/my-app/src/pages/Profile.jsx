@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+import { jwtDecode } from 'jwt-decode'; 
 
 import '../styling/profile_screen_style.css';
 import defaultProPic from "../assets/person.svg";
@@ -7,6 +9,16 @@ import Header from "../components/Header";
 import SideBar from "../components/Sidebar";
 
 const Profile = () => {
+    const [username, setUsername] = useState("InventiveChef56");
+    
+    useEffect(() => {
+        const token = localStorage.getItem('jwt');
+        if (token) {
+            const decoded = jwtDecode(token); 
+            setUsername(decoded.username);
+        }
+    }, []);
+
     const [postedRecipes, setPostedRecipes] = useState([
         {id: 100, title: "Homemade Pizza", date: "Feb 3, 2025"},
         {id: 101, title: "Spring Rolls To-Go", date: "Oct 25, 2024"},
@@ -24,9 +36,9 @@ const Profile = () => {
             <Header />
                 <main>
                 <img className="profile_photo" src={defaultProPic} />
-                <h2 id="username" className="username">InventiveChef56</h2>
+                <h2 id="username" className="username">{username}</h2>
                 <p id="bio" className="bio">
-                    Hello!! I'm here to share some of my favourite recipes from my grandmother's cookbook. Hope you all enjoy :D
+                    Please enter a bio ...
                 </p>
                 <div className="stats_container">
                     <div className="stats_half">
