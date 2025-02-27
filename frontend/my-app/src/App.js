@@ -2,17 +2,17 @@ import logo from './logo.svg';
 import './App.css';
 import { HashRouter as Router, Route, Routes } from 'react-router-dom';
 
-import Login from './pages/Login';
-import Signup from './pages/Signup';
-import Settings from './pages/Settings';
-import Profile from './pages/Profile';
-import Search from './pages/Search';
-import Home from './pages/Home';
-import ViewRecipe from './pages/ViewRecipe';
-import SavedRecipes from './pages/SavedRecipes';
-import CreateNewRecipe from "./pages/NewRecipe";
-import Footer from "./components/Footer";
-import ProtectedRoute from './components/ProtectedRoute';
+import Login from './components/Login';
+import Signup from './components/Signup';
+import Settings from './components/Settings';
+import Profile from './components/Profile';
+import Search from './components/Search';
+import Home from './components/Home';
+import ViewRecipe from './components/ViewRecipe';
+import SavedRecipes from './components/SavedRecipes';
+import CreateNewRecipe from "./components/NewRecipe";
+import Footer from "./helpers/Footer";
+import ProtectedRoute from './helpers/ProtectedRoute';
 function App() {
   return (
     <>
