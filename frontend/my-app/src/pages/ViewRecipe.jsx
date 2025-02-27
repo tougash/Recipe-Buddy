@@ -6,79 +6,107 @@ import Header from "../components/Header";
 import Tag from "../components/Tag";
 import SideBar from "../components/Sidebar";
 import SaveShareButtons from "../components/SaveShareButtons";
+import RecipeInformation from "../components/RecipeInformation";
+import IngredientsList from "../components/IngredientsList";
+import InstructionsList from "../components/InstructionsList";
+
 import Review from "../components/Review";
+import { useNavigate, Link, useLocation} from 'react-router-dom';
+import { HashLink } from 'react-router-hash-link';
+import { useRef } from 'react';
 
 const ViewRecipe = () => {
+    let navigate = useNavigate();
     const [count, setCount] = useState(0);
 
+    const location = useLocation();
+    const data = location.state;
     const increment = () => setCount(count + 1);
 
-    const recipeTags = ["Quick", "Dinner", "Vegetarian"];
-  
+    const section1 = useRef(null)
+
+    const recipe = {
+        name: data.name,
+        author: data.author,
+        description: "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.",
+        info: {
+            prepTime: 12,
+            cookTime: 15,
+            totalServings: 6
+
+        },
+        ingredients: [ 
+            {
+                id: 0,
+                name: "pasta",
+                measurement: "g",
+                value: 500
+            }, 
+            {
+                id: 1,
+                name: "tomato sauce",
+                measurement: "ml",
+                value: 500
+            }, 
+            {
+                id: 2,
+                name: "cheese",
+                measurement: "g",
+                value: 100
+            },
+        ], 
+        instructions: [
+             { id: 0,
+                step: "Lorem ipsum dolor sit amet, consectetur "}, 
+             {id: 1,
+                step: "Odi corpori, natus facilis laudantium."},
+                {
+                    id: 2,
+             step: "Quir ioio, natus facilis soop."
+                }
+            ]
+    }
+
+    const handleNavBackClick = async (event) => {
+        event.preventDefault();
+        navigate(-1);
+    }
+
   return (
     <>
         <SideBar/>
         <Header />
         <main>
         <div className="top-container">
-            <FaArrowLeft id="icon" />
+            <div>
+            <FaArrowLeft id="icon" onClick={handleNavBackClick}/>
+            </div>
+
             <div className="flex-container">
-                {recipeTags.map((tag) => (
+                {data.tags.map((tag) => (
                     <Tag key={tag} name={tag} />
                 ))}
             </div>
         </div>
         
         <div id="hook-section">
-    
-        <h1>Recipe Title</h1>
-        <p>By [Author Name]</p>
-
+        <h1>{recipe.name}</h1>
+        <p>By {recipe.author}</p>
         <SaveShareButtons/>
-
-        <nav>
-            <a id= "nav-recipe" href= "#recipe-section">↓ Jump to Recipe</a>
-        </nav>
-
         <div className="image-container"></div>
-            <p className="view_r_description">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.</p>
+        <p className="view_r_description">{recipe.description}</p>
+
+
         </div>
+        <RecipeInformation info={recipe.info}/>
 
-            <div id="recipe-info">
-                <p>Prep Time: 10 min</p>
-                <p>Cook Time: 25 min</p>
-                <p>Total Time: 35 min</p>
-                <p>Servings: 6</p>
-            </div>
-
-
-        <div id="ingredients">
-            <h3 className="view_sec_title">Ingredients</h3>
-            <ul className="view-list">
-                <li>500g pasta</li>
-                <li>500ml tomato sauce</li>
-                <li>salt; <em>to taste</em></li>
-                <li>100g cheese</li>
-                <li>30ml tomato paste</li>
-                <li>100g ricotta</li>
-            </ul>
-        </div>
+        <IngredientsList ingredients={recipe.ingredients}/>
+        <InstructionsList instructions={recipe.instructions}/>
     
-        <div id="instructions">
-            <h3 className="view_sec_title">Instructions</h3>
-            <ol className="view-list">
-                <li>Lorem ipsum dolor sit amet, consectetur .</li>
-                <li>Odi corpori, natus facilis laudantium.</li>
-                <li>Quir ioio, natus facilis soop.</li>
-                <li> Quos corporis, laboriosam beatae vi.</li>
-            </ol>
-
-        </div>
 
         <div id="review-section">
                 <h3 className="view_sec_title">Reviews </h3>
-
-            <div class="reviews-container">
+            <div className="reviews-container">
                 <Review/>
                 <Review/>
             </div>
