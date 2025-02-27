@@ -90,7 +90,7 @@ function validateToken(req, res) {
             return;
         }
     } catch (err) {
-        console.log("HEHE" + err.message);
+        console.log(err.message);
         return;
     }
 }
