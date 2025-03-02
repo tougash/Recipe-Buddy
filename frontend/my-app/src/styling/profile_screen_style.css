@@ -14,7 +14,7 @@ main {
     margin-bottom: 1rem;
 }
 
-.edit {
+#edit {
     background-color: #a71d31;
     border: 2px solid #a71d31;
     border-radius: 12px;
@@ -24,7 +24,7 @@ main {
     color: white;
 }
 
-.edit:hover {
+#edit:hover {
     background-color: white;
     color: #a71d31;
     border: 2px solid #a71d31;

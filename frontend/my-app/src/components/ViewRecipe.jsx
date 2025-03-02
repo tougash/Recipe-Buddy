@@ -19,7 +19,7 @@ const ViewRecipe = () => {
     const [count, setCount] = useState(0);
 
     const location = useLocation();
-    const data = location.state;
+    const data = location.state || { name: "Placeholder", author: "User", tags: [] };
     const increment = () => setCount(count + 1);
 
     const section1 = useRef(null)

@@ -50,7 +50,7 @@ const Profile = () => {
                         <p className="stats_caption">Ratings Given</p>
                     </div>
                 </div>
-                <button id="edit" className="edit">Edit Profile</button>
+                <a id="edit" className="button" href='/#Settings'>Edit Profile</a>
 
                 <div className='posts_container'>
                     <div className='column'>
