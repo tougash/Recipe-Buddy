@@ -13,6 +13,7 @@ import SavedRecipes from './components/SavedRecipes';
 import CreateNewRecipe from "./components/NewRecipe";
 import Footer from "./helpers/Footer";
 import ProtectedRoute from './helpers/ProtectedRoute';
+
 function App() {
   return (
     <>
