@@ -1,0 +1,20 @@
+[
+    { 
+        "_id": 1, 
+        "name": "Skillet Chicken Pasta", 
+        "authorId": 1002,
+        "description": "This meal is a yummy combination of vegetables, chicken, and pasta prepared in a cast iron skillet.",
+        "prepTime": 10,
+        "cookTime": 30,
+        "serves": 2,
+        "instructions": [
+            "Bring water to a boil and cook pasta for 8 minutes until al dente.",
+            "Heat oil in the skillet and stir in tomato sauce. Cook until fully heated and reserve.",
+            "Heat oil once again, and this time stir in chicken and cook until browned.",
+            "Stir in garlic cloves and cook for one additional minute.",
+            "Remove chicken and garlic. With heat on high, add peppers, onions, and mushrooms and cook until they begin to soften.",
+            "Stir in browned chicken, turn heat to medium and cook until chicken and vegetables are fully cooked.",
+            "Toss chicken and vegetables in tomato sauce and serve."
+        ]
+    }
+]
