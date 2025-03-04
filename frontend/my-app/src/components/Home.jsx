@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import '../styling/home_screen_style.css';
@@ -10,18 +10,32 @@ import Footer from "../helpers/Footer";
 import SideBar from "../helpers/Sidebar";
 import Tag from "../helpers/Tag"
 
+const BACKEND_URL = "http://localhost:8080";
+
 const Home = () => {
+    const [feature, setFeature] = useState(null);
     const allTags = [
         "Breakfast", "Vegan", "Gluten-Free", "Low Calorie",
         "Holiday", "Dessert", "Dairy-Free", "Quick"
     ];
 
-    const featuredRecipe = {
-        title: "Skillet Chicken Pasta",
-        rating: "★★★★★ (63)",
-        description: "A delicious and easy one-pan meal packed with flavors.",
-        link: "/ViewRecipe"
-    }
+    // Fetch the featured recipe only once when the component is loaded
+    useEffect(() => {
+        const getFeatured = async () => {
+            try {
+                const response = await fetch(`${BACKEND_URL}/recipes/1`);
+                if (!response.ok) {
+                    throw new Error('Retrieval failed');
+                }
+                const data = await response.json();
+                setFeature(data);
+            } catch (error) {
+                console.error('Error: something went wrong.', error);
+            }
+        };
+
+        getFeatured();
+    }, []);
 
     const [selectedTag, setSelectedTag] = useState(null); // Store the selected tag
 
@@ -61,10 +75,17 @@ const Home = () => {
                         <div className="feature_img">
                             <div id="feature_rectangle" />
                         </div>
-                        <h3>{featuredRecipe.title}</h3>
-                        <p>{featuredRecipe.rating}</p>
-                        <p>{featuredRecipe.description}</p>
-                        <Link to={featuredRecipe.link} className='view_recipe_button'>Go To Recipe</Link>
+                        {/* Only display the recipe if data exists */}
+                        {feature ? (
+                            <>
+                                <h3>{feature.name}</h3>
+                                <p>Rating</p>
+                                <p>{feature.description}</p>
+                                <Link to="/ViewRecipe" className='view_recipe_button'>Go To Recipe</Link>
+                            </>
+                        ) : (
+                            <p>Loading...</p> // Show a loading message while fetching
+                        )}
                     </div>
                 </div>
             </div>

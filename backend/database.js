@@ -1,6 +1,7 @@
 const { MongoClient } = require("mongodb");
 const bcrypt = require("bcrypt");
 const config = require("./config.json");
+const fs = require("fs");
 
 const url = config.DBURL;
 const dbName = config.DBName;
@@ -28,6 +29,13 @@ async function connectDB() {
 }
 
 async function setupDB() {
+    // *NOTE*: use the lines below if old data persists
+    //await db.collection("users").deleteMany({});
+    //await db.collection("recipes").deleteMany({});
+    //await db.collection("ingredients").deleteMany({});
+    //await db.collection("tags").deleteMany({});
+    //console.log("Old user data cleared");
+
     try {
         await db.createCollection("users");
         console.log("User table created!");
@@ -47,12 +55,39 @@ async function setupDB() {
         }
     }
 
+    try {
+        await db.createCollection("ingredients");
+        console.log("Ingredients table created!");
+    } catch (err) {
+        if (err.codeName !== "NamespaceExists") {
+            console.error("Ingredients table creation error:", err);
+        }
+    }
+
+    try {
+        await db.createCollection("tags");
+        console.log("Tags table created!");
+    } catch (err) {
+        if (err.codeName !== "NamespaceExists") {
+            console.error("Tags table creation error:", err);
+        }
+    }
+
+    try {
+        await db.createCollection("tagged");
+        console.log("Tagged table created!");
+    } catch (err) {
+        if (err.codeName !== "NamespaceExists") {
+            console.error("Tagged table creation error:", err);
+        }
+    }
+
     // Test Data (Only insert if collection is empty)
     const userCount = await db.collection("users").countDocuments();
     if (userCount === 0) {
         const userData = [
-            { username: "user1", password: "pass123" },
-            { username: "user2", password: "pass456" }
+            { _id: 1001, username: "user1", password: "pass123" },
+            { _id: 1002, username: "user2", password: "pass456" }
         ];
 
         for (let user of userData) {
@@ -69,17 +104,42 @@ async function setupDB() {
 
     const recipeCount = await db.collection("recipes").countDocuments();
     if (recipeCount === 0) {
-        const recipeData = [
-            { name: "pasta" },
-        ];
-
         try {
+            const recipeData = JSON.parse(fs.readFileSync("test_recipes.json", "utf-8"));
             await db.collection("recipes").insertMany(recipeData);
-            console.log("Recipe data inserted with hashed password");
+            console.log("Recipe data inserted");
         } catch (err) {
             console.error("Recipe data insert error:", err);
         }
     }
+
+    const ingCount = await db.collection("ingredients").countDocuments();
+    if (ingCount === 0) {
+        try {
+            const ingData = JSON.parse(fs.readFileSync("test_ingredients.json", "utf-8"));
+            await db.collection("ingredients").insertMany(ingData);
+            console.log("Ingredient data inserted");
+        } catch (err) {
+            console.error("Ingredient data insert error:", err);
+        }
+    }
+
+    const tagCount = await db.collection("tags").countDocuments();
+    if (tagCount === 0) {
+        const tagData = [
+            { _id: 1, name: "Quick" }, { _id: 2, name: "Breakfast" }, { _id: 3, name: "Vegan" },
+            { _id: 4, name: "Lunch" }, { _id: 5, name: "Low Calorie" }, { _id: 6, name: "Holiday" },
+            { _id: 7, name: "Dairy-Free" }, { _id: 8, name: "Dessert" },
+        ];
+
+        try {
+            await db.collection("tags").insertMany(tagData);
+            console.log("Tag data inserted with hashed password");
+        } catch (err) {
+            console.error("Tag data insert error:", err);
+        }
+    }
+
 }
 
 module.exports = { connectDB };
