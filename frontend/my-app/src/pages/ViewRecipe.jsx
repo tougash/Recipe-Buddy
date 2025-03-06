@@ -1,6 +1,7 @@
 import { useState } from "react";
 import '../styling/view_recipe_screen_style.css';
 import { FaArrowLeft, FaBookmark, FaSave, FaSearch, FaShare } from "react-icons/fa";
+import ReactStars from 'react-rating-stars-component';
 
 import Header from "../components/Header";
 import Tag from "../components/Tag";
@@ -23,6 +24,10 @@ const ViewRecipe = () => {
     const increment = () => setCount(count + 1);
 
     const section1 = useRef(null)
+
+    const ratingChanged = (newRating) => {
+        console.log(newRating);
+        };
 
     const recipe = {
         name: data.name,
@@ -115,6 +120,12 @@ const ViewRecipe = () => {
                 <textarea rows="3" id="review-comment" placeholder="Write a comment..."></textarea>
                 <div className="rating-container">
                     <label>Rating: </label>
+                    <ReactStars
+                        count={5}
+                        onChange={ratingChanged}
+                        size={24}
+                        activeColor="#ffd700"
+                    />
                     <select id="review-rating">
                         <option value="0">0</option>
                         <option value="1">1</option>

@@ -9,6 +9,7 @@ import SaveShareButtons from "../helpers/SaveShareButtons";
 import RecipeInformation from "../helpers/RecipeInformation";
 import IngredientsList from "../helpers/IngredientsList";
 import InstructionsList from "../helpers/InstructionsList";
+import Rating from "../helpers/ReviewRating";
 
 import Review from "../helpers/Review";
 import { useNavigate, Link, useLocation} from 'react-router-dom';
@@ -17,6 +18,7 @@ import { useRef } from 'react';
 const ViewRecipe = () => {
     let navigate = useNavigate();
     const [count, setCount] = useState(0);
+    const [rating, setRating] = useState(0)
 
     const location = useLocation();
     const data = location.state || { name: "Placeholder", author: "User", tags: [] };
@@ -113,17 +115,7 @@ const ViewRecipe = () => {
             <form>
                 <h3>Write A Review</h3>
                 <textarea rows="3" id="review-comment" placeholder="Write a comment..."></textarea>
-                <div className="rating-container">
-                    <label>Rating: </label>
-                    <select id="review-rating">
-                        <option value="0">0</option>
-                        <option value="1">1</option>
-                        <option value="2">2</option>
-                        <option value="3">3</option>
-                        <option value="4">4</option>
-                        <option value="5">5</option>
-                    </select>
-                </div>
+                <Rating rating={rating} setRating={setRating} />
 
             </form>
             <button id="review-submit-button">Submit</button>
