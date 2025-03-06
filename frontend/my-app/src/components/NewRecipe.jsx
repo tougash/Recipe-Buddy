@@ -12,7 +12,7 @@ const BACKEND_URL = "http://localhost:8080";
 
 function NewRecipe()
 {
-    const new_recipe = {name:"", authorId:1003, image:"", description:"", prepTime:0,cookTime:0,serves:0, instructions:[]}
+    const new_recipe = {name:"", authorId:1003, description:"", prepTime:0,cookTime:0,serves:0, instructions:[]}
     // Inputs from this class
     var [recipe_name, setName] = useState('New Recipe');
     var [image, setImage] = useState(require("../assets/lasagna.png"));
@@ -62,12 +62,14 @@ function NewRecipe()
     // Put all information from state variables into one object
     const collectInfo = async(event)=>
     {
+        event.preventDefault();
         new_recipe.name = recipe_name;
-        new_recipe.image = image;
         new_recipe.description = description;
         new_recipe.prepTime = prepTime;
         new_recipe.cookTime = cookTime;
         new_recipe.serves = serves;
+        new_recipe.instructions = instruction_list;
+
         const response = await fetch(`${BACKEND_URL}/recipes/create`, {
             method: 'POST',
             headers: {
@@ -80,10 +82,8 @@ function NewRecipe()
             setError(response);
         }
     
-        console.log(new_recipe);
-        console.log("Created Recipe!");
-        navigate('/SavedRecipes');
-            
+        //console.log("Created Recipe!");
+        //navigate('/SavedRecipes');  
     }
 
     return (

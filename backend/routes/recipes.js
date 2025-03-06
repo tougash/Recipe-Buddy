@@ -48,26 +48,25 @@ router.get("/:id", async (req, res) => {
     }
 });
 
-async function addRecipe(name, authorId, image, description, prepTime,cookTime,serves, instructions) {
+async function addRecipe(name, authorId, description, prepTime,cookTime,serves, instructions) {
     const db = await connectDB();
     
     // Get the latest _id and increment it
     const lastRecipe = await db.collection("recipes").find().sort({ _id: -1 }).limit(1).toArray();
     const newId = lastRecipe.length > 0 ? lastRecipe[0]._id + 1 : 1001;
-    
-    await db.collection("recipe").insertOne({ _id: newId, name, authorId, description, prepTime,cookTime,serves, instructions});
+
+    await db.collection("recipes").insertOne({ _id: newId, name, authorId, description, prepTime,cookTime,serves, instructions});
 }
 
 router.post("/create", async (req, res) => {
     console.log(req.body);
-    const { name, authorId, image, description, prepTime,cookTime,serves, instructions } = req.body;
-
+    const { name, authorId, description, prepTime,cookTime,serves, instructions } = req.body;
     try {
-        await addRecipe(name, authorId, image, description, prepTime,cookTime,serves, instructions);
+        await addRecipe(name, authorId, description, prepTime,cookTime,serves, instructions);
         res.status(201).json({ message: "Recipe created successfully" });
     } catch (err) {
         if (err.code === 11000) {
-            res.status(300).json({ error: "Recipe already exists" });
+            res.status(400).json({ error: "Recipe already exists" });
         } else {
             console.error("Error creating recipe:", err);
             res.status(500).json({ error: "Internal server error" });
