@@ -86,8 +86,8 @@ async function setupDB() {
     const userCount = await db.collection("users").countDocuments();
     if (userCount === 0) {
         const userData = [
-            { _id: 1001, username: "user1", password: "pass123" },
-            { _id: 1002, username: "user2", password: "pass456" }
+            { _id: 1001, username: "user1", password: "pass123", email: "1@1.com", bio: "I am user 1 haha" },
+            { _id: 1002, username: "user2", password: "pass456", email: "2@2.ca", bio: "I go by the name user 2" }
         ];
 
         for (let user of userData) {

@@ -4,6 +4,7 @@ const cors = require('cors');
 const { authRouter, validateToken } = require("./routes/auth")
 
 const usersRouter = require("./routes/users");
+const profileRouter = require("./routes/profile");
 const recipesRouter = require("./routes/recipes");
 
 // Server
@@ -69,6 +70,7 @@ app.use((req, res, next) => {
         console.log("Successfully Verified");
         console.log(result.time, result.username);
         res.locals.username = result.username;
+        res.locals.bio = result.bio;
     } else {
         console.warn("unable to auth")
     }
@@ -76,6 +78,7 @@ app.use((req, res, next) => {
 });
 
 // All other endpoints that require auth should go below this
+app.use("/profile", profileRouter);
 app.use("/recipes", recipesRouter);
 
 http.createServer(app).listen(config.serverPort, () => {

@@ -9,13 +9,15 @@ import Header from "../helpers/Header";
 import SideBar from "../helpers/Sidebar";
 
 const Profile = () => {
-    const [username, setUsername] = useState("InventiveChef56");
+    const [username, setUsername] = useState("{username}");
+    const [bio, setBio] = useState("{bio}");
     
     useEffect(() => {
         const token = localStorage.getItem('jwt');
         if (token) {
             const decoded = jwtDecode(token); 
             setUsername(decoded.username);
+            setBio(decoded.bio);
         }
     }, []);
 
@@ -37,9 +39,7 @@ const Profile = () => {
                 <main>
                 <img className="profile_photo" src={defaultProPic} />
                 <h2 id="username" className="username">{username}</h2>
-                <p id="bio" className="bio">
-                    Please enter a bio ...
-                </p>
+                <p id="bio" className="bio">{bio}</p>
                 <div className="stats_container">
                     <div className="stats_half">
                         <h2 className="big_number">{postedRecipes.length}</h2>

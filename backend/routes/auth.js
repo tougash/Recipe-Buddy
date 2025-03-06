@@ -9,31 +9,54 @@ const bcrypt = require("bcrypt");
 const url = config.DBURL;
 const dbName = config.DBName;
 
+const { connectDB } = require("../database.js");
+
+async function getBio(username) {
+    try {
+        const db = await connectDB();
+        const user = await db.collection("users").findOne({ username: username });
+
+        if (!user) {
+            console.log("User not found");
+            return null;
+        }
+
+        console.log("User Bio:", user.bio);
+        return user.bio;
+    } catch (err) {
+        console.error("Error fetching user bio:", err);
+        return null;
+    }
+}
+
 /**
  * Authentication
  */
-authRouter.post("/", (req, res) => {
-    checkUserCredentials(req.body.username, req.body.password)
-        .then((result) => {
-            console.log(result);
-            if (result) {
-                let jwtSecretKey = config.jwtSecretKey;
-                let data = {
-                    time: Date(),
-                    username: req.body.username
-                };
+authRouter.post("/", async (req, res) => {
+    try {
+        const { username, password } = req.body;
+        const isValidUser = await checkUserCredentials(username, password);
 
-                const token = jwt.sign(data, jwtSecretKey);
-                res.send(token);
-            } else {
-                console.log("Invalid credentials");
-                res.status(404).send("Invalid username or password");
-            }
-        })
-        .catch((err) => {
-            console.error("Error in authentication:", err);
-            res.status(500).send("Internal server error");
-        });
+        if (isValidUser) {
+            const bio = await getBio(username); 
+
+            let jwtSecretKey = config.jwtSecretKey;
+            let data = {
+                time: Date(),
+                username: username,
+                bio: bio || "No bio available",
+            };
+
+            const token = jwt.sign(data, jwtSecretKey);
+            res.send(token);
+        } else {
+            console.log("Invalid credentials");
+            res.status(404).send("Invalid username or password");
+        }
+    } catch (err) {
+        console.error("Error in authentication:", err);
+        res.status(500).send("Internal server error");
+    }
 });
 
 async function checkUserCredentials(username, password) {

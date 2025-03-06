@@ -1,18 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+
+import { jwtDecode } from 'jwt-decode'; 
 
 import '../styling/settings_screen_style.css';
 
 import Header from "../helpers/Header";
 import SideBar from "../helpers/Sidebar";
 
+const BACKEND_URL = "http://localhost:8080";
+
 const Settings = () => {
-    const [username, setUsername] = useState("InventiveChef56");
-    const [bio, setBio] = useState("Hello!! I'm here to share some of my favourite recipes from my grandmother's cookbook. Hope you all enjoy :D");
+    const [username, setUsername] = useState("");
+    const [bio, setBio] = useState("");
     const [email, setEmail] = useState("coreypeterson123@hotmail.com");
     const [newEmail, setNewEmail] = useState("");
     const [pw, setPw] = useState("");
     const [newPw, setNewPw] = useState("");
     const [errors, setErrors] = useState({});
+
+    useEffect(() => {
+        const token = localStorage.getItem('jwt');
+        if (token) {
+            const decoded = jwtDecode(token); 
+            setUsername(decoded.username);
+            setBio(decoded.bio);
+        }
+    }, []);
 
     const validateForm = (field) => {
         const errors = {};
@@ -37,13 +50,43 @@ const Settings = () => {
         return errors;
     };
 
-    const handleProfileChange = () => {
+    const handleProfileChange = async(event) => {
+        event.preventDefault();
         const validationErrors = { ...validateForm("username"), ...validateForm("bio")};
+
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
         } else {
             alert("Profile updated successfully!");
-            console.log("New username: "+username+"\nNew bio: "+bio);
+        
+            const updateData = {
+                username: username,
+                bio: bio
+            };
+            
+            let token = localStorage.getItem('jwt');
+            
+            const response = await fetch(`${BACKEND_URL}/profile/update_profile`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `${token}`
+                },
+                body: JSON.stringify(updateData),
+            });
+    
+            if (!response.ok) {
+                setErrors(response);
+            }
+
+            // Store jwt token for future use
+            token = await response.text();
+            localStorage.setItem('jwt', token);
+            console.log('JWT saved in local storage:', token);
+        
+            console.log(updateData);
+            console.log("Updated Account!");
+
             setErrors({});
         }
     };

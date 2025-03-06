@@ -16,19 +16,38 @@ async function getUsers() {
     }
 }
 
+async function addUser(username, password, email) {
+    const db = await connectDB();
+    const hashedPassword = await bcrypt.hash(password, saltRounds);
+    
+    // Get the latest _id and increment it
+    const lastUser = await db.collection("users").find().sort({ _id: -1 }).limit(1).toArray();
+    const newId = lastUser.length > 0 ? lastUser[0]._id + 1 : 1001;
+    
+    await db.collection("users").insertOne({ _id: newId, username, password: hashedPassword, email, bio: "Template Bio ..." });
+}
+
+const validateEmail = (email) => {
+    // Regular expression for validating an email
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+};
+
 // Create a User
 router.post("/register", async (req, res) => {
     console.log(req.body);
+    const { username, password, email } = req.body;
+
+    if (!username || !password || !email) {
+        return res.status(400).json({ error: "Username, email and password are required" });
+    }
+
+    if (!validateEmail(email)) {
+        return res.status(400).json({ error: "Email format is invalid" });
+    }
+
     try {
-        const { username, password } = req.body;
-        if (!username || !password) {
-            return res.status(400).json({ error: "Username and password are required" });
-        }
-
-        const db = await connectDB();
-        const hashedPassword = await bcrypt.hash(password, saltRounds);
-
-        await db.collection("users").insertOne({ username, password: hashedPassword });
+        await addUser(username, password, email);
         res.status(201).json({ message: "User registered successfully" });
     } catch (err) {
         if (err.code === 11000) {
