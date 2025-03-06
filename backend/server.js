@@ -64,6 +64,11 @@ app.use("/users", usersRouter);
 // Endpoint for Authorization
 app.use("/auth", authRouter);
 
+// Endpoint for Non-User Recipe Access
+app.use("/recipes", recipesRouter);
+
+// *** IF USER DOES NOT REQUIRE LOGIN, PUT ROUTER BEFORE THIS CODE ***
+// *** IF USER DOES REQUIRE LOGIN, PUT ROUTER AFTER THIS CODE ***
 app.use((req, res, next) => {
     result = validateToken(req, res);
     if (result) {
@@ -76,10 +81,10 @@ app.use((req, res, next) => {
     }
     next();
 });
+// *** END OF THE LOGIN CODE ***
 
 // All other endpoints that require auth should go below this
 app.use("/profile", profileRouter);
-app.use("/recipes", recipesRouter);
 
 http.createServer(app).listen(config.serverPort, () => {
     console.log(`http server running on port ${config.serverPort}`);

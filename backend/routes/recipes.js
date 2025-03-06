@@ -4,6 +4,8 @@ const router = express.Router();
 
 const { connectDB } = require("../database.js");
 
+// This router is for non-user recipes - no validation needed
+
 async function getRecipeInfo(recipeId) {
     try {
         const db = await connectDB();
