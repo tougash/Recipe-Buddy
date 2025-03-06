@@ -34,6 +34,7 @@ async function setupDB() {
     //await db.collection("recipes").deleteMany({});
     //await db.collection("ingredients").deleteMany({});
     //await db.collection("tags").deleteMany({});
+    //await db.collection("tagged").deleteMany({});
     //console.log("Old user data cleared");
 
     try {
@@ -157,6 +158,20 @@ async function setupDB() {
             console.log("Tag data inserted with hashed password");
         } catch (err) {
             console.error("Tag data insert error:", err);
+        }
+    }
+
+    const taggedCount = await db.collection("tagged").countDocuments();
+    if (taggedCount === 0) {
+        const taggedData = [
+            { recipeId: 1, tagId: 1 },
+        ];
+
+        try {
+            await db.collection("tagged").insertMany(taggedData);
+            console.log("Tagged data inserted");
+        } catch (err) {
+            console.error("Tagged data insert error:", err);
         }
     }
 
