@@ -36,7 +36,8 @@ function Signup() {
         
         const signupData = {
             username: username,
-            password: password
+            password: password,
+            email: email || "NA@NA.NA"
         };
 
         const response = await fetch(`${BACKEND_URL}/users/register`, {

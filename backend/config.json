@@ -2,5 +2,6 @@
     "serverPort": 8080,
     "DBURL": "mongodb://localhost:27017",
     "DBName": "RecipeBuddyDB",
-    "jwtSecretKey": "12345"
+    "jwtSecretKey": "12345",
+    "tokenHeaderKey": "Authorization"
 }
