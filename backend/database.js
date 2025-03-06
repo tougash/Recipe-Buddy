@@ -81,6 +81,14 @@ async function setupDB() {
             console.error("Tagged table creation error:", err);
         }
     }
+    try {
+        await db.createCollection("reviews");
+        console.log("Reviews table created!");
+    } catch (err) {
+        if (err.codeName !== "NamespaceExists") {
+            console.error("Reviews table creation error:", err);
+        }
+    }
 
     // Test Data (Only insert if collection is empty)
     const userCount = await db.collection("users").countDocuments();
@@ -110,6 +118,18 @@ async function setupDB() {
             console.log("Recipe data inserted");
         } catch (err) {
             console.error("Recipe data insert error:", err);
+        }
+    }
+
+    
+    const reviewCount = await db.collection("reviews").countDocuments();
+    if (reviewCount === 0) {
+        try {
+            const recipeData = JSON.parse(fs.readFileSync("test_reviews.json", "utf-8"));
+            await db.collection("reviews").insertMany(recipeData);
+            console.log("Review data inserted");
+        } catch (err) {
+            console.error("Review data insert error:", err);
         }
     }
 
