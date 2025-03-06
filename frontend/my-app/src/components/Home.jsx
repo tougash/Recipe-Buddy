@@ -23,13 +23,7 @@ const Home = () => {
     useEffect(() => {
         const getFeatured = async () => {
             try {
-                let token = localStorage.getItem('jwt');
-                const response = await fetch(`${BACKEND_URL}/recipes/1`, {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `${token}`
-                    },
-                });
+                const response = await fetch(`${BACKEND_URL}/recipes/1`);
                 if (!response.ok) {
                     throw new Error('Retrieval failed');
                 }
