@@ -25,7 +25,7 @@ const Home = () => {
             try {
                 let token = localStorage.getItem('jwt');
 
-                const response = await fetch(`${BACKEND_URL}/recipes/1`, {
+                const response = await fetch(`${BACKEND_URL}/recipes/2`, {
                     method: 'GET',
                     headers: {
                         'Content-Type': 'application/json',

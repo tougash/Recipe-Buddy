@@ -33,5 +33,162 @@
         "name": "garlic cloves",
         "measurement": "tbsp",
         "value": 2
+    },
+
+    {
+        "_id": 6,
+        "recipe_id": 2,
+        "name": "shrimp",
+        "measurement": "grams",
+        "value": 400
+    },
+    {
+        "_id": 7,
+        "recipe_id": 2,
+        "name": "butter",
+        "measurement": "tbsp",
+        "value": 3
+    },
+    {
+        "_id": 8,
+        "recipe_id": 2,
+        "name": "garlic cloves",
+        "measurement": "tsp",
+        "value": 4
+    },
+    {
+        "_id": 9,
+        "recipe_id": 2,
+        "name": "salt",
+        "measurement": "tsp",
+        "value": 1
+    },
+    {
+        "_id": 10,
+        "recipe_id": 2,
+        "name": "red pepper flakes",
+        "measurement": "tsp",
+        "value": 0.5
+    },
+    {
+        "_id": 11,
+        "recipe_id": 2,
+        "name": "parsley",
+        "measurement": "tbsp",
+        "value": 2
+    },
+    {
+        "_id": 12,
+        "recipe_id": 2,
+        "name": "lemon wedges",
+        "measurement": "pieces",
+        "value": 4
+    },
+    {
+        "_id": 13,
+        "recipe_id": 3,
+        "name": "beef",
+        "measurement": "grams",
+        "value": 300
+    },
+    {
+        "_id": 14,
+        "recipe_id": 3,
+        "name": "soy sauce",
+        "measurement": "tbsp",
+        "value": 3
+    },
+    {
+        "_id": 15,
+        "recipe_id": 3,
+        "name": "cornstarch",
+        "measurement": "tbsp",
+        "value": 1
+    },
+    {
+        "_id": 16,
+        "recipe_id": 3,
+        "name": "broccoli",
+        "measurement": "cups",
+        "value": 2
+    },
+    {
+        "_id": 17,
+        "recipe_id": 3,
+        "name": "vegetable oil",
+        "measurement": "tbsp",
+        "value": 2
+    },
+    {
+        "_id": 18,
+        "recipe_id": 3,
+        "name": "stir-fry sauce",
+        "measurement": "tbsp",
+        "value": 4
+    },
+    {
+        "_id": 19,
+        "recipe_id": 3,
+        "name": "rice",
+        "measurement": "cups",
+        "value": 2
+    },
+
+    {
+        "_id": 20,
+        "recipe_id": 4,
+        "name": "bread",
+        "measurement": "pieces",
+        "value": 2
+    },
+    {
+        "_id": 21,
+        "recipe_id": 4,
+        "name": "avocado",
+        "measurement": "pieces",
+        "value": 1
+    },
+    {
+        "_id": 22,
+        "recipe_id": 4,
+        "name": "cherry tomatoes",
+        "measurement": "cup",
+        "value": 1
+    }, 
+
+    {
+        "_id": 23,
+        "recipe_id": 5,
+        "name": "quinoa",
+        "measurement": "cups",
+        "value": 1
+    },
+    {
+        "_id": 24,
+        "recipe_id": 5,
+        "name": "chopped zucchini",
+        "measurement": "cup",
+        "value": 1
+    },
+    {
+        "_id": 25,
+        "recipe_id": 5,
+        "name": "bell pepper",
+        "measurement": "pieces",
+        "value": 1
+    },
+    {
+        "_id": 26,
+        "recipe_id": 5,
+        "name": "sweet potato",
+        "measurement": "pieces",
+        "value": 1
+    },
+    {
+        "_id": 27,
+        "recipe_id": 5,
+        "name": "lemon",
+        "measurement": "pieces",
+        "value": 1
     }
 ]

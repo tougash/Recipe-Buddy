@@ -30,12 +30,14 @@ async function connectDB() {
 
 async function setupDB() {
     // *NOTE*: use the lines below if old data persists
-    //await db.collection("users").deleteMany({});
-    //await db.collection("recipes").deleteMany({});
-    //await db.collection("ingredients").deleteMany({});
-    //await db.collection("tags").deleteMany({});
-    //await db.collection("tagged").deleteMany({});
-    //console.log("Old user data cleared");
+    // await db.collection("users").deleteMany({});
+    // await db.collection("recipes").deleteMany({});
+    // await db.collection("ingredients").deleteMany({});
+    // await db.collection("tags").deleteMany({});
+    // await db.collection("tagged").deleteMany({});
+    // await db.collection("reviews").deleteMany({});
+    // await db.collection("saved").deleteMany({});
+    // console.log("Old user data cleared");
 
     try {
         await db.createCollection("users");
@@ -82,12 +84,22 @@ async function setupDB() {
             console.error("Tagged table creation error:", err);
         }
     }
+
     try {
         await db.createCollection("reviews");
         console.log("Reviews table created!");
     } catch (err) {
         if (err.codeName !== "NamespaceExists") {
             console.error("Reviews table creation error:", err);
+        }
+    }
+
+    try {
+        await db.createCollection("saved");
+        console.log("Saved recipe table created!");
+    } catch (err) {
+        if (err.codeName !== "NamespaceExists") {
+            console.error("Saved recipe table creation error:", err);
         }
     }
 
@@ -150,12 +162,13 @@ async function setupDB() {
         const tagData = [
             { _id: 1, name: "Quick" }, { _id: 2, name: "Breakfast" }, { _id: 3, name: "Vegan" },
             { _id: 4, name: "Lunch" }, { _id: 5, name: "Low Calorie" }, { _id: 6, name: "Holiday" },
-            { _id: 7, name: "Dairy-Free" }, { _id: 8, name: "Dessert" },
+            { _id: 7, name: "Dairy-Free" }, { _id: 8, name: "Dessert" }, {_id: 9, name: "Dinner"},
+            {_id: 10, name: "Gluten-Free"},
         ];
 
         try {
             await db.collection("tags").insertMany(tagData);
-            console.log("Tag data inserted with hashed password");
+            console.log("Tag data inserted");
         } catch (err) {
             console.error("Tag data insert error:", err);
         }
@@ -163,15 +176,23 @@ async function setupDB() {
 
     const taggedCount = await db.collection("tagged").countDocuments();
     if (taggedCount === 0) {
-        const taggedData = [
-            { recipeId: 1, tagId: 1 },
-        ];
-
         try {
+            const taggedData = JSON.parse(fs.readFileSync("test_tagged.json", "utf-8"));
             await db.collection("tagged").insertMany(taggedData);
             console.log("Tagged data inserted");
         } catch (err) {
             console.error("Tagged data insert error:", err);
+        }
+    }
+
+    const savedCount = await db.collection("saved").countDocuments();
+    if (savedCount === 0) {
+        try {
+            const savedData = JSON.parse(fs.readFileSync("test_saved.json", "utf-8"));
+            await db.collection("saved").insertMany(savedData);
+            console.log("Saved recipe data inserted");
+        } catch (err) {
+            console.error("Saved recipe data insert error:", err);
         }
     }
 
