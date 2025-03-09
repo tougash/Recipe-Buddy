@@ -32,30 +32,6 @@ const Search = () => {
         getRecipes();
     }, []);
 
-    /*const recipes = [
-        {
-            id: 1,
-            name: "Grandma's Chicken Noodle Soup",
-            author: "AmyPenguin",
-            rating: "★★★★★ (511)",
-            tags: ["Gluten-Free"],
-        },
-        {
-            id: 2,
-            name: "Sick Day Soup",
-            author: "Benny124",
-            rating: "★★★★ (29)",
-            tags: ["Gluten-Free", "Quick"],
-        },
-        {
-            id: 3,
-            name: "Spicy Chicken Noodle Soup",
-            author: "Polly_Foler",
-            rating: "★★★★ (54)",
-            tags: ["Gluten-Free", "Holiday"],
-        },
-    ];*/
-
     return (
         <>
             <SideBar />
@@ -85,7 +61,7 @@ const Search = () => {
                                     <h4>
                                     <Link to="/ViewRecipe" state={recipe}>{recipe.name}</Link>
                                     </h4>
-                                    <p>By <b>{recipe.authorId}</b></p>
+                                    <p>By <b>{recipe.authorDetails ? recipe.authorDetails.username : "Unknown"}</b></p>
                                     <p>Rating</p>
                                 </div>
                                 <div className="result_img">

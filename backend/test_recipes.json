@@ -16,5 +16,73 @@
             "Stir in browned chicken, turn heat to medium and cook until chicken and vegetables are fully cooked.",
             "Toss chicken and vegetables in tomato sauce and serve."
         ]
+    },
+    
+    {
+        "_id": 2,
+        "name": "Garlic Butter Shrimp",
+        "authorId": 1001,
+        "description": "A simple and flavorful shrimp dish cooked in a rich garlic butter sauce.",
+        "prepTime": 5,
+        "cookTime": 20,
+        "serves": 4,
+        "instructions": [
+            "Melt butter in a skillet over medium heat.",
+            "Add minced garlic and sauté until fragrant.",
+            "Stir in shrimp and cook for 2-3 minutes per side until pink and opaque.",
+            "Season with salt, pepper, and red pepper flakes.",
+            "Garnish with freshly chopped parsley and serve with lemon wedges."
+        ]
+    },
+    
+    {
+        "_id": 3,
+        "name": "Beef and Broccoli Stir-Fry",
+        "authorId": 1002,
+        "description": "A classic stir-fry dish featuring tender beef and crisp broccoli in a savory sauce.",
+        "prepTime": 15,
+        "cookTime": 15,
+        "serves": 3,
+        "instructions": [
+            "Slice beef into thin strips and marinate with soy sauce, cornstarch, and garlic.",
+            "Heat oil in a wok and cook beef until browned. Remove and set aside.",
+            "Add more oil and stir-fry broccoli until tender-crisp.",
+            "Return beef to the wok, pour in the stir-fry sauce, and cook for another 2 minutes.",
+            "Serve hot with steamed rice."
+        ]
+    },
+    {
+        "_id": 4,
+        "name": "Avocado Toast with Cherry Tomatoes",
+        "authorId": 1002,
+        "description": "A simple and healthy vegan breakfast featuring creamy avocado and juicy cherry tomatoes on toast.",
+        "prepTime": 5,
+        "cookTime": 5,
+        "serves": 2,
+        "instructions": [
+            "Toast two slices of bread until golden and crispy.",
+            "Mash one ripe avocado in a bowl, adding salt and pepper to taste.",
+            "Slice the cherry tomatoes in halves.",
+            "Spread the mashed avocado evenly on each slice of toast.",
+            "Top with sliced cherry tomatoes, a drizzle of olive oil, and a sprinkle of chili flakes."
+        ]
+    },
+    {
+        "_id": 5,
+        "name": "Quinoa and Roasted Vegetable Salad",
+        "authorId": 1001,
+        "description": "A hearty and nutritious salad with quinoa and a variety of roasted vegetables, topped with a lemon vinaigrette.",
+        "prepTime": 15,
+        "cookTime": 25,
+        "serves": 4,
+        "instructions": [
+            "Preheat the oven to 400°F.",
+            "Chop zucchini, bell peppers, and sweet potatoes into bite-sized pieces.",
+            "Toss vegetables in olive oil, salt, and pepper. Roast for 20 minutes, stirring halfway through.",
+            "Cook quinoa according to package instructions (about 15 minutes).",
+            "In a large bowl, combine cooked quinoa and roasted vegetables.",
+            "Whisk together olive oil, lemon juice, mustard, and honey to make the vinaigrette.",
+            "Drizzle the vinaigrette over the salad and toss to combine."
+        ]
     }
 ]

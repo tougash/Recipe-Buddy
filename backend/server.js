@@ -6,6 +6,7 @@ const { authRouter, validateToken } = require("./routes/auth")
 const usersRouter = require("./routes/users");
 const profileRouter = require("./routes/profile");
 const recipesRouter = require("./routes/recipes");
+const tagsRouter = require("./routes/tags");
 
 // Server
 const express = require('express');
@@ -66,6 +67,9 @@ app.use("/auth", authRouter);
 
 // Endpoint for Non-User Recipe Access
 app.use("/recipes", recipesRouter);
+
+// Endpoint for Tag/Tagged data
+app.use("/tags", tagsRouter);
 
 // *** IF USER DOES NOT REQUIRE LOGIN, PUT ROUTER BEFORE THIS CODE ***
 // *** IF USER DOES REQUIRE LOGIN, PUT ROUTER AFTER THIS CODE ***
