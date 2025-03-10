@@ -60,7 +60,6 @@ app.get("/", (req, res) => {
     return;
 });
 
-app.use("/recipes", recipesRouter);
 
 // Endpoint for User Creation
 app.use("/users", usersRouter);
