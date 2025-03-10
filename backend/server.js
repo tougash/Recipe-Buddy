@@ -7,6 +7,7 @@ const usersRouter = require("./routes/users");
 const profileRouter = require("./routes/profile");
 const recipesRouter = require("./routes/recipes");
 const recipeAuthRouter = require("./routes/recipe_auth");
+const tagsRouter = require("./routes/tags");
 
 // Server
 const express = require('express');
@@ -67,6 +68,14 @@ app.use("/users", usersRouter);
 // Endpoint for Authorization
 app.use("/auth", authRouter);
 
+// Endpoint for Non-User Recipe Access
+app.use("/recipes", recipesRouter);
+
+// Endpoint for Tag/Tagged data
+app.use("/tags", tagsRouter);
+
+// *** IF USER DOES NOT REQUIRE LOGIN, PUT ROUTER BEFORE THIS CODE ***
+// *** IF USER DOES REQUIRE LOGIN, PUT ROUTER AFTER THIS CODE ***
 app.use((req, res, next) => {
     result = validateToken(req, res);
     if (result) {
@@ -79,6 +88,7 @@ app.use((req, res, next) => {
     }
     next();
 });
+// *** END OF THE LOGIN CODE ***
 
 // All other endpoints that require auth should go below this
 app.use("/profile", profileRouter);

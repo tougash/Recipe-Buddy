@@ -4,11 +4,42 @@ const router = express.Router();
 
 const { connectDB } = require("../database.js");
 
+// This router is for non-user recipes - no validation needed
+
 async function getRecipeInfo(recipeId) {
     try {
         const db = await connectDB();
-        const recipe = await db.collection("recipes").findOne({ _id: parseInt(recipeId) });
-        return recipe;
+        const recipe = await db.collection("recipes").aggregate([
+            {
+                $match: { _id: parseInt(recipeId) } // Match recipe by ID
+            },
+            {
+                $lookup: {
+                    from: "users", // Join with the users table
+                    localField: "authorId",
+                    foreignField: "_id",
+                    as: "authorDetails" // Alias for user info
+                }
+            },
+            {
+                $unwind: {
+                    path: "$authorDetails",   // Flatten the user data (unwrap array)
+                    preserveNullAndEmptyArrays: true  // Allow no matching user
+                }
+            },
+            {
+                $project: { // Return only relevant fields, exclude sensitive ones
+                    _id: 1,
+                    name: 1,
+                    description: 1,
+                    ingredients: 1,
+                    authorId: 1,
+                    "authorDetails.username": 1 // Include only username
+                }
+            }
+        ]).toArray();
+        
+        return recipe[0];
     } catch (err) {
         console.error("Error fetching recipe:", err);
         return null;

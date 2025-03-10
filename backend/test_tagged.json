@@ -1,0 +1,11 @@
+[
+    { "recipeId": 1, "tagId": 1 },
+    { "recipeId": 1, "tagId": 5 },
+    { "recipeId": 2, "tagId": 9 },
+    { "recipeId": 3, "tagId": 9 },
+    { "recipeId": 4, "tagId": 2 },
+    { "recipeId": 4, "tagId": 3 },
+    { "recipeId": 5, "tagId": 4 },
+    { "recipeId": 5, "tagId": 10 },
+    { "recipeId": 5, "tagId": 5 }
+]
