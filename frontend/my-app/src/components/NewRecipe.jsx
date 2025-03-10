@@ -12,11 +12,16 @@ const BACKEND_URL = "http://localhost:8080";
 
 function NewRecipe()
 {
-    const new_recipe = {name:"", image:"", description:"", ingredients:[], instructions:[]}
+    const new_recipe = {name:"", authorId:1003, description:"", prepTime:0,cookTime:0,serves:0, instructions:[]}
     // Inputs from this class
     var [recipe_name, setName] = useState('New Recipe');
     var [image, setImage] = useState(require("../assets/lasagna.png"));
     var [description, setDescription] = useState('');
+    var [prepTime, setPrep] = useState(0);
+    var [cookTime, setCook] = useState(0);
+    var [serves, setServes] = useState(0);
+    const navigate = useNavigate();
+    const [error, setError] = useState(null);
 
     // Inputs from IngredientInput components
     var [measurements, update_measurements] = useState([]);
@@ -55,19 +60,30 @@ function NewRecipe()
     }
 
     // Put all information from state variables into one object
-    function collectInfo()
+    const collectInfo = async(event)=>
     {
+        event.preventDefault();
         new_recipe.name = recipe_name;
-        new_recipe.image = image;
         new_recipe.description = description;
-        for(var i = 0; i < ingredient_components.length; i ++)
-        {
-            new_recipe.ingredients.push({measurement:measurements[i], unit:units[i], ingredient:ingredients[i]});
+        new_recipe.prepTime = prepTime;
+        new_recipe.cookTime = cookTime;
+        new_recipe.serves = serves;
+        new_recipe.instructions = instruction_list;
+
+        const response = await fetch(`${BACKEND_URL}/recipes/create`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(new_recipe),
+        });
+
+        if (!response.ok) {
+            setError(response);
         }
-        axios
-            .get("/api/saved-recipe")
-            .then(function(response) {console.log(response.data)})
-            
+    
+        //console.log("Created Recipe!");
+        //navigate('/SavedRecipes');  
     }
 
     return (
@@ -87,6 +103,21 @@ function NewRecipe()
                 </div>
                 <h3 className='sec_subtitle'>Description</h3>
                 <div className ="input_section">
+                    <div className='prep_row'>
+                        <div className='prep_row'>
+                            <p>Prep Time:(min.)</p>
+                            <input type='number' step = "1" className="qntty_input new_recipe_field" value = {prepTime} onChange={(e)=>setPrep(e.target.value)}></input>
+                        </div>
+                        <div className='prep_row'>
+                            <p>Cook Time:(min.)</p>
+                            <input type='number' step = "1" className="qntty_input new_recipe_field" value = {cookTime} onChange={(e)=>setCook(e.target.value)}></input>
+
+                        </div>
+                        <div className='prep_row'>
+                            <p>Serves:</p>
+                            <input type='number' step = "1" className="qntty_input new_recipe_field" value = {serves} onChange={(e)=>setServes(e.target.value)}></input>
+                        </div>
+                    </div>
                     <textarea rows="5" cols="80" value = {description} onChange={(e)=>setDescription(e.target.value)}></textarea>
                 </div>
                 <h3 className='sec_subtitle'>Ingredients</h3>
