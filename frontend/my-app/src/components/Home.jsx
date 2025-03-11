@@ -6,7 +6,6 @@ import { FaSearch } from "react-icons/fa";
 import { Link } from 'react-router-dom';
 
 import Header from "../helpers/Header";
-import Footer from "../helpers/Footer";
 import SideBar from "../helpers/Sidebar";
 import Tag from "../helpers/Tag"
 

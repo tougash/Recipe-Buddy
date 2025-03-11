@@ -9,9 +9,8 @@ body {
 }
 
 #page-wrap {
-  text-align: center;
+  text-align: left;
   overflow: auto;
-  top: 45%;
   position: relative;
 }
 
@@ -21,13 +20,21 @@ body {
 
   /* Our sidebar item styling */
   text-decoration: none;
-  margin-bottom: 10px;
-  color: #d1d1d1;
+  color: #481d24;
   transition: color 0.2s;
+  background-color: #f2e8c6;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+/* Sets the log in and log out buttons apart */
+.auth_item {
+  margin-top: 40px;
 }
 
 .bm-item:hover {
-  color: white;
+  color: #a71d31;
 }
 
 .bm-burger-button {
@@ -51,28 +58,28 @@ body {
 
 /* Color/shape of close button cross */
 .bm-cross {
-  background: #bdc3c7;
+  background: #ffffff00;
 }
 
 /* General sidebar styles */
 .bm-menu {
-  background: #000;
-  padding: 2.6em 1.5em 0;
-  font-size: 1.15em;
-
+  background: #ffffff00;
+  padding: 1.4em 0em;
+  font-size: 0.95em;
+  overflow: hidden !important;
 }
 
 /* Morph shape necessary with bubble or elastic */
 .bm-morph-shape {
-  fill: #373a47;
+  fill: #ffffff00;
 }
 
 /* Wrapper for item list */
 .bm-item-list {
-  color: #b8b7ad;
+  color: #ffffff00;
 }
 
 /* Styling of overlay */
 .bm-overlay {
-  background: rgba(0, 0, 0, 0.3);
+  background-color: rgba(255, 255, 255, 0);
 }

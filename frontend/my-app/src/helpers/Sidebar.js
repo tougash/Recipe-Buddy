@@ -8,7 +8,7 @@ export default props => {
   const isAuthenticated = !!token;
 
   return (
-    <Menu {...props}>
+    <Menu {...props} width={"180px"} id="page-wrap">
       <Link to="/Home">Home</Link>
       {isAuthenticated ? (
         <Link to="/Profile">My Profile</Link>
@@ -31,9 +31,9 @@ export default props => {
         <></>
       )}
       {isAuthenticated ? (
-        <Link to="/" onClick={() => localStorage.removeItem("jwt")}>Sign Out</Link>
+        <Link to="/" onClick={() => localStorage.removeItem("jwt")} className="auth_item">Log Out</Link>
       ) : (
-        <Link to="/Login">Login</Link>
+        <Link to="/Login" className="auth_item">Log in</Link>
       )}
     </Menu>
   );
