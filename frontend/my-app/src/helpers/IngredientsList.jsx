@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import '../styling/view_recipe_screen_style.css';
 
 function IngredientsList({ingredients}) {
-    const ingredientsList = ingredients.map(ingredient => <li key={ingredient.id}>{ingredient.value}{ingredient.measurement} {ingredient.name}</li>);
+    const ingredientsList = ingredients.map(ingredient => <li key={ingredient.id}>{ingredient.value} {ingredient.measurement} {ingredient.name}</li>);
 
     return (
         <>

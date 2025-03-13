@@ -13,11 +13,8 @@ const BACKEND_URL = "http://localhost:8080";
 
 const Home = () => {
     const [feature, setFeature] = useState(null);
-    const allTags = [
-        "Breakfast", "Vegan", "Gluten-Free", "Low Calorie",
-        "Holiday", "Dessert", "Dairy-Free", "Quick"
-    ];
-
+    const [allTags, setAllTags] = useState([]);
+    
     // Fetch the featured recipe only once when the component is loaded
     useEffect(() => {
         const getFeatured = async () => {
@@ -37,11 +34,33 @@ const Home = () => {
                 const data = await response.json();
                 setFeature(data);
             } catch (error) {
-                console.error('Error: something went wrong.', error);
+                console.error('Error: something went wrong getting the feature.', error);
+            }
+        };
+
+        const getAllTags = async () => {
+            try {
+                let token = localStorage.getItem('jwt');
+
+                const response = await fetch(`${BACKEND_URL}/tags/all`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `${token}`
+                    },
+                });
+                if (!response.ok) {
+                    throw new Error('Retrieval failed');
+                }
+                const data = await response.json();
+                setAllTags(data);
+            } catch (error) {
+                console.error('Error: something went wrong getting tags.', error);
             }
         };
 
         getFeatured();
+        getAllTags();
     }, []);
 
     const [selectedTag, setSelectedTag] = useState(null); // Store the selected tag
@@ -71,7 +90,7 @@ const Home = () => {
                     <h4 className='home_subtitle'>Or search by tag:</h4>
                     <div className="search_tag_container">
                         {allTags.map((tag) => (
-                            <Tag key={tag} name={tag} onClick={handleTagClick} />
+                            <Tag key={tag._id} name={tag.name} onClick={handleTagClick} />
                         ))}
                     </div>
 
@@ -88,7 +107,6 @@ const Home = () => {
                                 <h3>{feature.name}</h3>
                                 <p>Rating</p>
                                 <p>{feature.description}</p>
-                                <Link to="/ViewRecipe" className='view_recipe_button'>Go To Recipe</Link>
                             </>
                         ) : (
                             <p>Loading...</p> // Show a loading message while fetching

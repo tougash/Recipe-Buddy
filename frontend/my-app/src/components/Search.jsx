@@ -10,20 +10,22 @@ import Tag from "../helpers/Tag";
 const BACKEND_URL = "http://localhost:8080";
 
 const Search = () => {
-    const [searchTags, setSearchTags] = useState([]); // Tags selected for search
-
+    const [searchTags, setSearchTags] = useState([]);
     const [recipes, setRecipes] = useState([]);
 
     useEffect(() => {
         const getRecipes = async () => {
             try {
-                const response = await fetch(`${BACKEND_URL}/recipes/1`);
+                const response = await fetch(`${BACKEND_URL}/recipes/4`);
                 if (!response.ok) {
                     throw new Error('Retrieval failed');
                 }
                 const data = await response.json();
-                const rdata = { ...data, tags: [] };
+                
+                // Ensure tags are correctly set from the API response
+                const rdata = { ...data, tags: data.tags || [] };
                 setRecipes([rdata]);
+
             } catch (error) {
                 console.error('Error: something went wrong.', error);
             }
@@ -58,7 +60,7 @@ const Search = () => {
                             <div className="result_card_body">
                                 <div className="result_card_text">
                                     <h4>
-                                    <Link to="/ViewRecipe" state={recipe}>{recipe.name}</Link>
+                                        <Link to="/ViewRecipe" state={recipe}>{recipe.name}</Link>
                                     </h4>
                                     <p>By <b>{recipe.authorDetails ? recipe.authorDetails.username : "Unknown"}</b></p>
                                     <p>Rating</p>
@@ -68,11 +70,11 @@ const Search = () => {
                                 </div>
                             </div>
 
-                            {/* Only display the recipe if tags exist */}
+                            {/* Display recipe tags if available */}
                             <div className="result_tags">
                                 {recipe.tags && recipe.tags.length > 0 ? (
-                                    recipe.tags.map((tag) => (
-                                        <Tag key={tag} name={tag} onClick={() => console.log(`Clicked tag: ${tag}`)} />
+                                    recipe.tags.map((tag, index) => (
+                                        <Tag key={index} name={tag} onClick={() => console.log(`Clicked tag: ${tag}`)} />
                                     ))
                                 ) : (
                                     <p>No tags</p>
