@@ -14,7 +14,6 @@ const Settings = () => {
     const [bio, setBio] = useState("");
     const [email, setEmail] = useState("coreypeterson123@hotmail.com");
     const [newEmail, setNewEmail] = useState("");
-    const [pw, setPw] = useState("");
     const [newPw, setNewPw] = useState("");
     const [errors, setErrors] = useState({});
 
@@ -24,6 +23,7 @@ const Settings = () => {
             const decoded = jwtDecode(token); 
             setUsername(decoded.username);
             setBio(decoded.bio);
+            setEmail(decoded.email);
         }
     }, []);
 
@@ -43,7 +43,7 @@ const Settings = () => {
             errors.email = "Please enter a valid email.";
         }
     
-        if (field === "newPw" && (!newPw || newPw !== pw || newPw.length < 6)) {
+        if (field === "newPw" && (!newPw || newPw.length <= 6)) {
             errors.password = "Password must be at least 6 characters long. Make sure you re-type it the same way.";
         }
 
@@ -57,8 +57,6 @@ const Settings = () => {
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
         } else {
-            alert("Profile updated successfully!");
-        
             const updateData = {
                 username: username,
                 bio: bio
@@ -87,32 +85,89 @@ const Settings = () => {
             console.log(updateData);
             console.log("Updated Account!");
 
+            alert("Profile updated successfully!");
+
             setErrors({});
         }
     };
 
-    const handleEmailChange = () => {
+    const handleEmailChange = async() => {
         const validationErrors = validateForm("newEmail");
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
         } else {
+            const updateData = {
+                email: newEmail
+            };
+            
+            let token = localStorage.getItem('jwt');
+            
+            const response = await fetch(`${BACKEND_URL}/profile/update_email`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `${token}`
+                },
+                body: JSON.stringify(updateData),
+            });
+    
+            if (!response.ok) {
+                setErrors(response);
+            }
+
+            // Store jwt token for future use
+            token = await response.text();
+            localStorage.setItem('jwt', token);
+            console.log('JWT saved in local storage:', token);
+        
+            console.log(updateData);
+            console.log("Updated Account!");
+
+            alert("Email updated successfully!");
+
             setEmail(newEmail);
             setNewEmail("");
-            alert("Email updated successfully!");
-            console.log("Email: " + email + " -> " + newEmail);
+
             setErrors({});
         }
     };
 
-    const handlePasswordChange = () => {
+    const handlePasswordChange = async() => {
         const validationErrors = validateForm("newPw");
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
         } else {
-            setPw(newPw);
+            const updateData = {
+                password: newPw
+            };
+            
+            let token = localStorage.getItem('jwt');
+            
+            const response = await fetch(`${BACKEND_URL}/profile/update_password`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `${token}`
+                },
+                body: JSON.stringify(updateData),
+            });
+    
+            if (!response.ok) {
+                setErrors(response);
+            }
+
+            // Store jwt token for future use
+            token = await response.text();
+            localStorage.setItem('jwt', token);
+            console.log('JWT saved in local storage:', token);
+        
+            console.log(updateData);
+            console.log("Updated Account!");
+
             setNewPw("");
+            
             alert("Password updated successfully!");
-            console.log("Password: "+ pw + " -> " + newPw);
+
             setErrors({});
         }
     };
@@ -181,14 +236,6 @@ const Settings = () => {
 
                     <div className='settings_area'>
                         <h4>Update your password</h4>
-                        <label for="old_pw">Current password</label>
-                        <input 
-                            className='field' 
-                            id='old_pw' 
-                            value={pw}
-                            onChange={(e) => setPw(e.target.value)}
-
-                        />
                         <label for="new_pw">New password</label>
                         <input 
                             className='field' 
