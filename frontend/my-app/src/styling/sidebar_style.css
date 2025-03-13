@@ -18,20 +18,21 @@ body {
   display: inline-block;
   font-family: Arial, Helvetica, sans-serif;
 
-  /* Our sidebar item styling */
+  /* Sidebar item styling */
   text-decoration: none;
-  color: #ffffff;
+  color: #481d24;
   transition: color 0.2s;
-  /*background-color: #3b3b3be4;*/
+  background-color: #a71d3200;
   border-radius: 10px;
-  padding: 5px;
+  padding: 10px;
   margin: 10px 0;
-  font-weight: bold;
 }
 
 /* Sets the log in and log out buttons apart */
 .auth_item {
-  margin-top: 40px;
+  position: absolute;
+  bottom: 0;
+  left: 10px;
 }
 
 .bm-burger-button {
@@ -60,11 +61,10 @@ body {
 
 /* General sidebar styles */
 .bm-menu {
-  background: #000000a1;
+  background: #e3e3e3; 
   padding: 6.4em 0em;
   font-size: 1em;
   overflow: hidden !important;
-
   border-bottom-right-radius: 10px;
   border-top-right-radius: 10px;
 }
@@ -81,5 +81,11 @@ body {
 
 /* Styling of overlay */
 .bm-overlay {
-  background-color: rgb(255, 0, 0);
+  background-color: rgb(155, 155, 155);
+}
+
+.greeting {
+  font-size: 1.2em;
+  margin-bottom: 40px;
+  font-weight: bold;
 }
