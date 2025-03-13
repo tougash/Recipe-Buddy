@@ -29,6 +29,24 @@ async function getBio(username) {
     }
 }
 
+async function getEmail(username) {
+    try {
+        const db = await connectDB();
+        const user = await db.collection("users").findOne({ username: username });
+
+        if (!user) {
+            console.log("User not found");
+            return null;
+        }
+
+        console.log("User Email:", user.email);
+        return user.email;
+    } catch (err) {
+        console.error("Error fetching user email:", err);
+        return null;
+    }
+}
+
 /**
  * Authentication
  */
@@ -39,12 +57,14 @@ authRouter.post("/", async (req, res) => {
 
         if (isValidUser) {
             const bio = await getBio(username); 
+            const email = await getEmail(username);
 
             let jwtSecretKey = config.jwtSecretKey;
             let data = {
                 time: Date(),
                 username: username,
                 bio: bio || "No bio available",
+                email: email,
             };
 
             const token = jwt.sign(data, jwtSecretKey);
