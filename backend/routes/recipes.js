@@ -60,6 +60,45 @@ async function getIngredientsByRecipeId(recipeId) {
     }
 }
 
+async function getTagsByRecipeId(recipeId) {
+    try {
+        const db = await connectDB();
+        const tags = await db.collection("tagged").aggregate([
+            {
+                $match: { recipeId: parseInt(recipeId) } // Match by recipeId
+            },
+            {
+                $lookup: {
+                    from: "tags", // Join with the "tags" collection
+                    localField: "tagId",
+                    foreignField: "_id",
+                    as: "tagDetails"
+                }
+            },
+            {
+                $unwind: "$tagDetails" // Convert tagDetails array to object
+            },
+            {
+                $group: {
+                    _id: "$recipeId",
+                    tags: { $push: "$tagDetails.name" }
+                }
+            },
+            {
+                $project: {
+                    _id: 0, // Remove _id field from output
+                    tags: 1
+                }
+            }
+        ]).toArray();
+
+        return tags.length > 0 ? tags[0].tags : []; // Return only tag names array
+    } catch (err) {
+        console.error("Error fetching tags:", err);
+        return [];
+    }
+}
+
 // API Route to get the recipe
 router.get("/:id", async (req, res) => {
     try {
@@ -75,7 +114,9 @@ router.get("/:id", async (req, res) => {
         }
         const ingredients = await getIngredientsByRecipeId(recipeId);
 
-        res.json({ ...recipe, ingredients }); // Merge both responses
+        const tags = await getTagsByRecipeId(recipeId);
+
+        res.json({ ...recipe, ingredients, tags }); // Merge both responses
     } catch (err) {
         console.error("Error fetching recipe:", err);
         res.status(500).json({ error: "Internal server error" });
