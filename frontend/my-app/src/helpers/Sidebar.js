@@ -2,13 +2,29 @@ import React from "react";
 import { slide as Menu } from "react-burger-menu";
 import '../styling/sidebar_style.css';
 import { Link } from 'react-router-dom';
+import { jwtDecode } from 'jwt-decode'; 
 
 export default props => {
   const token = localStorage.getItem("jwt");
   const isAuthenticated = !!token;
 
+  let username = "";
+
+  if (token) {
+    try {
+      const decodedToken = jwtDecode(token);
+      username = decodedToken.username || decodedToken.name || "User"; // Adjust based on your token structure
+    } catch (error) {
+      console.error("Invalid Token:", error);
+    }
+  }
+
   return (
-    <Menu {...props} width={"180px"} id="page-wrap">
+    <Menu {...props} width={"50vw"} id="page-wrap">
+      {isAuthenticated && (
+          <p className="greeting">Hello, {username}!</p>
+      )}
+
       <Link to="/Home">Home</Link>
       {isAuthenticated ? (
         <Link to="/Profile">My Profile</Link>

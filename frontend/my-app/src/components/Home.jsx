@@ -95,24 +95,7 @@ const Home = () => {
                     </div>
 
                 </div>
-                <h2>Our Pick</h2>
-                <div className="featured">
-                    <div className="featured_card">
-                        <div className="feature_img">
-                            <div id="feature_rectangle" />
-                        </div>
-                        {/* Only display the recipe if data exists */}
-                        {feature ? (
-                            <>
-                                <h3>{feature.name}</h3>
-                                <p>Rating</p>
-                                <p>{feature.description}</p>
-                            </>
-                        ) : (
-                            <p>Loading...</p> // Show a loading message while fetching
-                        )}
-                    </div>
-                </div>
+                
             </div>
         </>
     )

@@ -48,7 +48,7 @@ const ViewRecipe = () => {
 
     if (instructions.length != data.instructions.length){
         for (let i = 0; i < data.instructions.length; i++) {
-            console.log(data.instructions[i])
+            //console.log(data.instructions[i])
             instructions.push({id:i, step: data.instructions[i]})
         }
     }
