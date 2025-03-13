@@ -8,7 +8,7 @@ export default props => {
   const isAuthenticated = !!token;
 
   return (
-    <Menu {...props} width={"180px"} id="page-wrap">
+    <Menu {...props} width={"50vw"} id="page-wrap">
       <Link to="/Home">Home</Link>
       {isAuthenticated ? (
         <Link to="/Profile">My Profile</Link>
