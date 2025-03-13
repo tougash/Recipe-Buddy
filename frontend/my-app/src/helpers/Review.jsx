@@ -1,12 +1,35 @@
 import React, { useState } from 'react';
 import { FaArrowLeft, FaBookmark, FaSave, FaSearch, FaShare } from "react-icons/fa";
 
-function Review() {
+function Review({comment, rating, author}) {
+
+    let stars;
+    switch (rating) {
+    case 0:
+    stars = "";
+    break;
+    case 1:
+    stars = "★";
+    break;
+    case 2:
+    stars = "★★";
+    break;
+    case 3:
+    stars = "★★★";
+    break;
+    case 4:
+    stars = "★★★★";
+    break;
+    case 5:
+    stars = "★★★★★";
+    break;
+
+    }
     return (
         <div className="review-container">
-        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Eum accusantium vel laborum enim aut architecto delectus error, alias incidunt nam, possimus earum ab suscipit aspernatur exercitationem consectetur ducimus excepturi. Et?S</p>
-        <p>5.0 ★★★★★</p>
-        <p>- [Username]</p>
+        <p>{comment}</p>
+        <p>{rating}.0 {stars}</p>
+        <p>- {author}</p>
         </div>
     );
 }

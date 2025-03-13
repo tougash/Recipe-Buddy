@@ -34,11 +34,14 @@ async function getRecipeInfo(recipeId) {
                     description: 1,
                     ingredients: 1,
                     authorId: 1,
+                    prepTime: 1,
+                    cookTime: 1,
+                    serves: 1,
+                    instructions: 1,
                     "authorDetails.username": 1 // Include only username
                 }
             }
         ]).toArray();
-        
         return recipe[0];
     } catch (err) {
         console.error("Error fetching recipe:", err);
