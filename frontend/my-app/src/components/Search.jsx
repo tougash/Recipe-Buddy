@@ -28,7 +28,6 @@ const Search = () => {
                 console.error('Error: something went wrong.', error);
             }
         };
-
         getRecipes();
     }, []);
 

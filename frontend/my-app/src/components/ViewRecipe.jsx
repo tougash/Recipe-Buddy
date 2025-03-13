@@ -1,4 +1,6 @@
-import { useState } from "react";
+import React, { useState, useEffect } from 'react';
+import { jwtDecode } from 'jwt-decode'; 
+
 import '../styling/view_recipe_screen_style.css';
 import { FaArrowLeft, FaBookmark, FaSave, FaSearch, FaShare } from "react-icons/fa";
 
@@ -18,59 +20,46 @@ import { useRef } from 'react';
 const ViewRecipe = () => {
     let navigate = useNavigate();
     const [count, setCount] = useState(0);
-    const [rating, setRating] = useState(0)
+    const [rating, setRating] = useState(0);
+    const [comment, setComment] = useState("");
+    const [review_components, update_review_components] = useState([]);
+    const [username, setUsername] = useState("{username}");
 
+    useEffect(() => {
+        const token = localStorage.getItem('jwt');
+        if (token) {
+            const decoded = jwtDecode(token); 
+            setUsername(decoded.username);
+        }
+    }, []);
+    
+    const [review, setReview] = useState({rating: 0, comment: ""});
     const location = useLocation();
     const data = location.state || { name: "Placeholder", author: "User", tags: [] };
     const increment = () => setCount(count + 1);
 
-    const section1 = useRef(null)
+    const [recipeName, setRecipeName] = useState(data.name);
+    const [author, setAuthor] = useState(data.authorDetails.username);
+    const [description, setDescription] = useState(data.description);
+    const [tags, setTags] = useState(data.tags);
+    const [info, setInfo] = useState({prepTime: data.prepTime, cookTime: data.cookTime, totalServings: data.serves });
+    const [ingredients, setIngredients] = useState(data.ingredients);
+    const [instructions, setInstructions] = useState([]);
 
-    const recipe = {
-        name: data.name,
-        author: data.author,
-        description: "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Error quasi reiciendis modi neque similique quaerat? Suscipit laborum sint accusantium quam animi. Eaque aliquam beatae dolores sit eligendi quia accusamus sint.",
-        info: {
-            prepTime: 12,
-            cookTime: 15,
-            totalServings: 6
-
-        },
-        ingredients: [ 
-            {
-                id: 0,
-                name: "pasta",
-                measurement: "g",
-                value: 500
-            }, 
-            {
-                id: 1,
-                name: "tomato sauce",
-                measurement: "ml",
-                value: 500
-            }, 
-            {
-                id: 2,
-                name: "cheese",
-                measurement: "g",
-                value: 100
-            },
-        ], 
-        instructions: [
-             { id: 0,
-                step: "Lorem ipsum dolor sit amet, consectetur "}, 
-             {id: 1,
-                step: "Odi corpori, natus facilis laudantium."},
-                {
-                    id: 2,
-             step: "Quir ioio, natus facilis soop."
-                }
-            ]
+    if (instructions.length != data.instructions.length){
+        for (let i = 0; i < data.instructions.length; i++) {
+            console.log(data.instructions[i])
+            instructions.push({id:i, step: data.instructions[i]})
+        }
     }
-
     const handleNavBackClick = async (event) => {
         event.preventDefault();
         navigate(-1);
+    }
+
+    const submit_review = () => {
+        console.log(rating, comment, username);
+        update_review_components(review_components.concat(<Review comment={comment} rating={rating} author={username}/>));
     }
 
   return (
@@ -84,41 +73,41 @@ const ViewRecipe = () => {
             </div>
 
             <div className="flex-container">
-                {data.tags.map((tag) => (
+                {tags.map((tag) => (
                     <Tag key={tag} name={tag} />
                 ))}
             </div>
         </div>
         
         <div id="hook-section">
-        <h1>{recipe.name}</h1>
-        <p>By {recipe.author}</p>
+        <h1>{recipeName}</h1>
+        <p>By {author}</p>
         <SaveShareButtons/>
         <div className="image-container"></div>
-        <p className="view_r_description">{recipe.description}</p>
+        <p className="view_r_description">{description}</p>
 
 
         </div>
-        <RecipeInformation info={recipe.info}/>
+        <RecipeInformation info={info}/>
 
-        <IngredientsList ingredients={recipe.ingredients}/>
-        <InstructionsList instructions={recipe.instructions}/>
+        <IngredientsList ingredients={ingredients}/>
+        <InstructionsList instructions={instructions}/>
     
 
         <div id="review-section">
                 <h3 className="view_sec_title">Reviews </h3>
             <div className="reviews-container">
-                <Review/>
-                <Review/>
+                {review_components}
             </div>
 
             <form>
                 <h3>Write A Review</h3>
-                <textarea rows="3" id="review-comment" placeholder="Write a comment..."></textarea>
+                <textarea rows="3" id="review-comment" placeholder="Write a comment..." value={comment} onChange={(event) => {setComment(event.target.value);}} ></textarea>
                 <Rating rating={rating} setRating={setRating} />
 
             </form>
-            <button id="review-submit-button">Submit</button>
+            <button id="review-submit-button" onClick={submit_review}>Submit</button>
+
         </div>
         </main>
     </>
