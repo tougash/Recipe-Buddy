@@ -7,5 +7,9 @@
     { "recipeId": 4, "tagId": 3 },
     { "recipeId": 5, "tagId": 4 },
     { "recipeId": 5, "tagId": 10 },
-    { "recipeId": 5, "tagId": 5 }
+    { "recipeId": 5, "tagId": 5 },
+    { "recipeId": 6, "tagId": 8 },
+    { "recipeId": 6, "tagId": 11 },
+    { "recipeId": 7, "tagId": 6 },
+    { "recipeId": 7, "tagId": 10 }
 ]

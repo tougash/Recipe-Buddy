@@ -20,7 +20,7 @@ export default props => {
   }
 
   return (
-    <Menu {...props} width={"50vw"} id="page-wrap">
+    <Menu {...props} width={"190px"} id="page-wrap">
       {isAuthenticated && (
           <p className="greeting">Hello, {username}!</p>
       )}

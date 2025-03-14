@@ -16,7 +16,7 @@ const Search = () => {
     useEffect(() => {
         const getRecipes = async () => {
             try {
-                const response = await fetch(`${BACKEND_URL}/recipes/4`);
+                const response = await fetch(`${BACKEND_URL}/recipes/7`);
                 if (!response.ok) {
                     throw new Error('Retrieval failed');
                 }
