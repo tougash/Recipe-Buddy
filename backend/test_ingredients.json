@@ -190,5 +190,89 @@
         "name": "lemon",
         "measurement": "pieces",
         "value": 1
+    },
+    {
+        "_id": 28,
+        "recipe_id": 6,
+        "name": "large flake rolled oats",
+        "measurement": "cup",
+        "value": 1
+    },
+    {
+        "_id": 29,
+        "recipe_id": 6,
+        "name": "crunchy peanut butter",
+        "measurement": "cup",
+        "value": 0.5
+    },
+    {
+        "_id": 30,
+        "recipe_id": 6,
+        "name": "honey",
+        "measurement": "cup",
+        "value": 0.25
+    },
+    {
+        "_id": 31,
+        "recipe_id": 6,
+        "name": "salted peanuts, chopped",
+        "measurement": "cup",
+        "value": 0.5
+    },
+    {
+        "_id": 32,
+        "recipe_id": 6,
+        "name": "semisweet chocolate chips",
+        "measurement": "cup",
+        "value": 0.5
+    },
+    {
+        "_id": 33,
+        "recipe_id": 7,
+        "name": "gluten-free bread",
+        "measurement": "loaf",
+        "value": 1
+    },
+    {
+        "_id": 34,
+        "recipe_id": 7,
+        "name": "olive oil",
+        "measurement": "tbsp",
+        "value": 3
+    },
+    {
+        "_id": 35,
+        "recipe_id": 7,
+        "name": "medium onions, diced",
+        "measurement": "pieces",
+        "value": 2
+    },
+    {
+        "_id": 36,
+        "recipe_id": 7,
+        "name": "celery, diced",
+        "measurement": "pieces",
+        "value": 3
+    },
+    {
+        "_id": 37,
+        "recipe_id": 7,
+        "name": "gluten-free chicken broth",
+        "measurement": "cup",
+        "value": 2
+    },
+    {
+        "_id": 38,
+        "recipe_id": 7,
+        "name": "chopped fresh sage",
+        "measurement": "tsp",
+        "value": 1
+    },
+    {
+        "_id": 39,
+        "recipe_id": 7,
+        "name": "dried thyme",
+        "measurement": "tsp",
+        "value": 1
     }
 ]
