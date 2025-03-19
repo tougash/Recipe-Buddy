@@ -17,25 +17,41 @@ const SavedRecipes = () => {
   const increment = () => setCount(count + 1);
   const [recipes, setRecipes] = useState([]);
 
-    useEffect(() => {
-        const getRecipes = async () => {
-            try {
-                const response = await fetch(`${BACKEND_URL}/recipes/3`);
-                if (!response.ok) {
-                    throw new Error('Retrieval failed');
+  useEffect(() => {
+    const getSavedRecipes = async () => {
+        try {
+            let token = localStorage.getItem('jwt');
+            const response = await fetch(`${BACKEND_URL}/recipe_auth/saved/1001`, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                    'Authorization': `${token}`
                 }
-                const data = await response.json();
-                
-                // Ensure tags are correctly set from the API response
-                const rdata = { ...data, tags: data.tags || [] };
-                setRecipes([rdata]);
+            });
 
-            } catch (error) {
-                console.error('Error: something went wrong.', error);
+            if (!response.ok) {
+                throw new Error('Retrieval failed');
             }
-        };
-        getRecipes();
-    }, []);
+            const recipeIds = await response.json();
+            
+            // Fetch full recipe details for each recipe ID
+            const recipeDetails = await Promise.all(
+                recipeIds.map(async (id) => {
+                    const res = await fetch(`${BACKEND_URL}/recipes/${id}`);
+                    return res.ok ? res.json() : null;
+                })
+            );
+
+            // Filter out any failed fetches (null values)
+            setRecipes(recipeDetails.filter(recipe => recipe !== null));
+
+        } catch (error) {
+            console.error('Error: something went wrong.', error);
+        }
+    };
+
+    getSavedRecipes();
+}, []);
 
   return (
     <>        

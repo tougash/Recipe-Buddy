@@ -17,6 +17,8 @@ import Review from "../helpers/Review";
 import { useNavigate, Link, useLocation} from 'react-router-dom';
 import { useRef } from 'react';
 
+const BACKEND_URL = "http://localhost:8080";
+
 const ViewRecipe = () => {
     let navigate = useNavigate();
     const [count, setCount] = useState(0);
@@ -24,12 +26,15 @@ const ViewRecipe = () => {
     const [comment, setComment] = useState("");
     const [review_components, update_review_components] = useState([]);
     const [username, setUsername] = useState("{username}");
+    const [userId, setUserId] = useState("");
 
     useEffect(() => {
         const token = localStorage.getItem('jwt');
         if (token) {
             const decoded = jwtDecode(token); 
+            console.log(decoded)
             setUsername(decoded.username);
+            setUserId(decoded.userId);
         }
     }, []);
     
@@ -62,6 +67,33 @@ const ViewRecipe = () => {
         update_review_components(review_components.concat(<Review comment={comment} rating={rating} author={username}/>));
     }
 
+    const savedEntry = {userId: userId, recipeId: data._id};
+
+    const saveRecipe = async () => { 
+        try {
+            let token = localStorage.getItem('jwt');
+            const response = await fetch(`${BACKEND_URL}/recipe_auth/save`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    'Authorization': `${token}`
+                },
+                body: JSON.stringify(savedEntry),
+            });
+    
+            const data = await response.json();
+    
+            if (response.ok) {
+                alert("Recipe saved successfully!");
+            } else {
+                alert(data.message || "Error saving recipe.");
+            }
+        } catch (error) {
+            console.error("Error saving recipe:", error);
+            alert("Something went wrong. Try again.");
+        }
+    };
+
   return (
     <>
         <SideBar/>
@@ -82,7 +114,7 @@ const ViewRecipe = () => {
         <div id="hook-section">
         <h1>{recipeName}</h1>
         <p>By {author}</p>
-        <SaveShareButtons/>
+        <SaveShareButtons userId={userId} recipeId={data._id} onSave={saveRecipe}/>
         <div className="image-container"></div>
         <p className="view_r_description">{description}</p>
 
