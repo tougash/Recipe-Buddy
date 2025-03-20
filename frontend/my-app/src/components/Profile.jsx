@@ -8,6 +8,8 @@ import defaultProPic from "../assets/person.svg";
 import Header from "../helpers/Header";
 import SideBar from "../helpers/Sidebar";
 
+const BACKEND_URL = "http://localhost:8080";
+
 const Profile = () => {
     const [username, setUsername] = useState("{username}");
     const [bio, setBio] = useState("{bio}");
@@ -22,6 +24,25 @@ const Profile = () => {
             setBio(decoded.bio);
             setUserId(decoded.userId);
         }
+
+        const getReviews = async () => {
+            try {
+
+                const response = await fetch(`${BACKEND_URL}/reviews/getReviewsByUserId`);
+                if (!response.ok) {
+                    throw new Error('Retrieval failed');
+                }
+                console.log("wfeuhweu");
+                const reviewData = await response.json();
+                const rdata = { ...reviewData || [] };
+
+                // Ensure tags are correctly set from the API response
+                console.log("wewfe", reviewData);
+            } catch (error) {
+                console.error('Error: something went wrong.', error);
+            }
+        };
+        getReviews();   
     }, []);
 
 
@@ -44,7 +65,6 @@ const Profile = () => {
                 <img className="profile_photo" src={defaultProPic} />
                 <h2 id="username" className="username">{username}</h2>
                 <p id="bio" className="bio">{bio}</p>
-                <p id="bio" className="bio">{userId}</p>
                 <div className="stats_container">
                     <div className="stats_half">
                         <h2 className="big_number">{postedRecipes.length}</h2>

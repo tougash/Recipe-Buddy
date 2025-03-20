@@ -4,7 +4,8 @@ const { ObjectId } = require("mongodb");
   
 const reviewsController = require("../controllers/reviewsController")
 
-router.get("/:id", reviewsController.getReviewsByRecipeId);
+router.get("/getReviewsByRecipeId", reviewsController.getReviewsByRecipeId);
+router.get("/getReviewsByUserId", reviewsController.getReviewsByUserId);
 router.post("/addReview", reviewsController.createReview);
 
 module.exports = router;

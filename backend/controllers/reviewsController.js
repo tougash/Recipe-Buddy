@@ -10,14 +10,30 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+
+async function getAllReviews(recipeId) {
+    const db = await connectDB();
+    await db.collection("reviews").find({ recipeId: parseInt(recipeId) });
+}
+
+async function getAllReviewsByUserId(userId) {
+    const db = await connectDB();
+    await db.collection("reviews").find({ authorId: parseInt(userId) });
+}
+
 exports.getReviewsByRecipeId = async (req, res) => {
     try {
-         const recipeId = parseInt(req.params.id);   
+        const recipeId = parseInt(req.params.id);   
+        if (isNaN(recipeId)) {
+            return res.status(400).json({ error: "Invalid recipe ID format" });
+        }
+    //    const reviews = await db.collection("reviews")
+     //   .find({ recipeId: 7 })
+      //  .toArray();
+          
 
-        const db = await connectDB();
-        const reviews = await db.collection("reviews").find({ recipe_id: parseInt(recipeId) });
-        res.json({reviews});
-
+        res.json({x:"oeuwhw"});
+     //   res.json(reviews);
     } catch (err) {
         console.error("Error fetching reviews:", err)
         return [];
@@ -26,11 +42,6 @@ exports.getReviewsByRecipeId = async (req, res) => {
 
 async function addReview(rating, comment, authorId, recipeId) {
     const db = await connectDB();
-    
-    // Get the latest _id and increment it
-   // const lastReview = await db.collection("reviews").find().sort({ _id: -1 }).limit(1).toArray();
-    //const newId = lastRecipe.length > 0 ? lastReview[0]._id + 1 : 1;
-
     await db.collection("reviews").insertOne({authorId, recipeId, rating, comment});
 }
 
@@ -48,5 +59,20 @@ exports.createReview = async (req, res) => {
             console.error("Error creating review:", err);
             res.status(500).json({ error: "Internal server error" });
         }
+    }
+};
+
+
+exports.getReviewsByUserId = async (req, res) => {
+    console.log(req.body);
+    const userId = parseInt(req.params.id);   
+
+   // const reviews = await getReviewsByUserId(userId);
+   res.json({requestData:{test:"weofie"}});
+   //res.json({reviews}); // Merge both responses
+
+   try {
+    } catch (err) {
+        console.error("Error getting review:", err);
     }
 };
