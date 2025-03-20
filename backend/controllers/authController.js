@@ -47,6 +47,24 @@ async function getEmail(username) {
     }
 }
 
+async function getUserId(username) {
+    try {
+        const db = await connectDB();
+        const user = await db.collection("users").findOne({ username: username });
+
+        if (!user) {
+            console.log("User not found");
+            return null;
+        }
+
+        console.log("User Id:", user._id);
+        return user._id;
+    } catch (err) {
+        console.error("Error fetching user id:", err);
+        return null;
+    }
+}
+
 /**
  * Authentication
  */
@@ -58,10 +76,12 @@ exports.authenticate = async (req, res) => {
         if (isValidUser) {
             const bio = await getBio(username); 
             const email = await getEmail(username);
+            const userId = await getUserId(username);
 
             let jwtSecretKey = config.jwtSecretKey;
             let data = {
                 time: Date(),
+                userId: userId,
                 username: username,
                 bio: bio || "No bio available",
                 email: email,

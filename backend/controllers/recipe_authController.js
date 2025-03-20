@@ -52,3 +52,60 @@ exports.createRecipe = async (req, res) => {
         }
     }
 };
+
+exports.getSavedRecipeIds = async (req, res) => {
+    //const session = await mongoose.startSession();
+    //session.startTransaction();
+
+    try {
+      const db = await connectDB();
+      const userId = Number(req.params.userId); // user Id as a URL parameter
+
+      if (!userId) {
+        //await session.abortTransaction();
+        //session.endSession();
+        return res.status(401).json({ error: "Unauthorized. User not found." });
+      }
+
+      const savedRecipes = await db.collection("saved")
+      .find({ userId: userId })
+      .project({ recipeId: 1, _id: 0 }) // Select only recipeId field
+      .toArray();
+      
+      const recipeIds = savedRecipes.map(item => item.recipeId); // Extract IDs
+
+      //await session.commitTransaction();
+      //session.endSession();
+
+      res.json(recipeIds); // Return only recipe IDs
+    } catch (err) {
+      //await session.abortTransaction();
+      //session.endSession();
+      res.status(500).json({ error: err.message });
+    }
+};
+
+exports.saveRecipe = async (req, res) => {
+    try {
+        const db = await connectDB();
+        const { userId, recipeId } = req.body;
+
+        if (!userId || !recipeId) {
+            return res.status(400).json({ error: "User ID and Recipe ID are required" });
+        }
+
+        // Check if the recipe is already saved
+        const existing = await db.collection("saved").findOne({ userId, recipeId });
+        if (existing) {
+            return res.status(409).json({ message: "Recipe already saved" });
+        }
+
+        // Insert into the saved collection
+        await db.collection("saved").insertOne({ userId, recipeId });
+
+        res.status(201).json({ message: "Recipe saved successfully" });
+    } catch (err) {
+        console.error("Error saving recipe:", err);
+        res.status(500).json({ error: "Internal server error" });
+    }
+}

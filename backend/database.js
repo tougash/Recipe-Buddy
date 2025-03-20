@@ -30,14 +30,14 @@ async function connectDB() {
 
 async function setupDB() {
     // *NOTE*: use the lines below if old data persists
-    //await db.collection("users").deleteMany({});
-    //await db.collection("recipes").deleteMany({});
-    //await db.collection("ingredients").deleteMany({});
-    //await db.collection("tags").deleteMany({});
-    //await db.collection("tagged").deleteMany({});
-    //await db.collection("reviews").deleteMany({});
+    // await db.collection("users").deleteMany({});
+    // await db.collection("recipes").deleteMany({});
+    // await db.collection("ingredients").deleteMany({});
+    // await db.collection("tags").deleteMany({});
+    // await db.collection("tagged").deleteMany({});
+    // await db.collection("reviews").deleteMany({});
     //await db.collection("saved").deleteMany({});
-    //console.log("Old user data cleared");
+    // console.log("Old user data cleared");
 
     try {
         await db.createCollection("users");

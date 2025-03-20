@@ -79,8 +79,9 @@ app.use((req, res, next) => {
     result = validateToken(req, res);
     if (result) {
         console.log("Successfully Verified");
-        console.log(result.time, result.username);
+        //console.log(result.time, result.username);
         res.locals.username = result.username;
+        res.locals.userId = result.userId;
         res.locals.bio = result.bio;
     } else {
         console.warn("unable to auth")
