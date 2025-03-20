@@ -8,14 +8,16 @@ async function addRecipe(name, authorId, description, prepTime, cookTime, serves
     // Get the latest _id and increment it
     const lastRecipe = await db.collection("recipes").find().sort({ _id: -1 }).limit(1).toArray();
     const newId = lastRecipe.length > 0 ? lastRecipe[0]._id + 1 : 1001;
-    
+    console.log("b ing")
     for(let i = 0; i < ingredients.length; i++)
     {
         await addIngredient(newId, ingredients[i].ingredient, ingredients[i].unit, ingredients[i].value);
     }
-
-    await addTag(newId, tag);
-
+    console.log("b tag")
+    if(tag) {
+        await addTag(newId, tag);
+    }
+    console.log("b recp")
     await db.collection("recipes").insertOne({ _id: newId, name, authorId, description, prepTime,cookTime,serves, instructions});
 }
 
@@ -33,7 +35,9 @@ async function addTag(recipe_id, tag) {
     const db = await connectDB();
     const lastTag = await db.collection("tagged").find().sort({ _id: -1 }).limit(1).toArray();
     const newId = lastTag.length > 0 ? lastTag[0]._id + 1 : 1001;
-    await db.collection("tagged").insertOne({ _id: newId, recipe_id, tag});
+    var tagId = await db.collection("tags").find({name:tag}).limit(1).toArray();
+    tagId = tagId[0]._id
+    await db.collection("tagged").insertOne({ _id: newId, recipe_id, tagId});
 }
 
 exports.createRecipe = async (req, res) => {
