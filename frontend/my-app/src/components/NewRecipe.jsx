@@ -1,18 +1,49 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import IngredientInput from '../helpers/IngredientInput.jsx';
 import { useNavigate } from 'react-router-dom';
 import '../styling/new_recipe_screen_style.css';
 import InstructionInput from '../helpers/InstructionInput.jsx';
 import Header from "../helpers/Header.jsx";
 import SideBar from "../helpers/Sidebar.js";
-import axios from '../helpers/axiosMock.js';
+import Tag from "../helpers/Tag"
+import { jwtDecode } from 'jwt-decode';
 
 const BACKEND_URL = "http://localhost:8080";
 
 
 function NewRecipe()
 {
-    const new_recipe = {name:"", authorId:1003, description:"", prepTime:0,cookTime:0,serves:0, instructions:[]}
+    const new_recipe = {name:"", authorId:0,description:"", prepTime:0,cookTime:0,serves:0, instructions:[], ingredient_list:[], tag:""}
+    var [allTags, setAllTags] = useState([])
+    useEffect(() => {
+            const token = localStorage.getItem('jwt');
+            if (token) {
+                const decoded = jwtDecode(token); 
+                new_recipe.authorId = decoded.userID;
+            }
+            const getAllTags = async () => {
+                try {
+                    let token = localStorage.getItem('jwt');
+    
+                    const response = await fetch(`${BACKEND_URL}/tags/all`, {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `${token}`
+                        },
+                    });
+                    if (!response.ok) {
+                        throw new Error('Retrieval failed');
+                    }
+                    const data = await response.json();
+                    setAllTags(data);
+                } catch (error) {
+                    console.error('Error: something went wrong getting tags.', error);
+                }
+            };
+            getAllTags();
+        }, []);
+
     // Inputs from this class
     var [recipe_name, setName] = useState('New Recipe');
     var [image, setImage] = useState(require("../assets/lasagna.png"));
@@ -20,7 +51,10 @@ function NewRecipe()
     var [prepTime, setPrep] = useState(0);
     var [cookTime, setCook] = useState(0);
     var [serves, setServes] = useState(0);
-    const navigate = useNavigate();
+    
+    const [selectedTag, setSelectedTag] = useState(null); // Store the selected tag
+
+    let navigate = useNavigate();
     const [error, setError] = useState(null);
 
     // Inputs from IngredientInput components
@@ -40,12 +74,16 @@ function NewRecipe()
         update_ingredient(ingredients.concat(""));
         set_ingredients_components(ingredient_components.concat(<IngredientInput key ={ingredient_components.length} ingredients={ingredients} update_ingredients={update_ingredient} measurements ={measurements} update_measurements={update_measurements} units = {units} update_units = {update_units} id = {ingredient_components.length}/>));
     }
-    
+
     // Add new instruction variable to arrays, then add Instruction input field
     const add_instruction_component = () => {
         update_instruction_list(instruction_list.concat(''))
         set_instruction_components(instruction_components.concat(<InstructionInput key ={instruction_components.length} instructions ={instruction_list} onChange={update_instruction_list} id={instruction_components.length}/>));
     }
+
+    const handleTagClick = (tag) => {
+        setSelectedTag(tag); // Store the clicked tag
+    };
 
     function swapImage(e)
     {
@@ -69,21 +107,30 @@ function NewRecipe()
         new_recipe.cookTime = cookTime;
         new_recipe.serves = serves;
         new_recipe.instructions = instruction_list;
+        new_recipe.tag = selectedTag;
 
-        const response = await fetch(`${BACKEND_URL}/recipes/create`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(new_recipe),
-        });
-
-        if (!response.ok) {
-            setError(response);
+        for(let i = 0; i < ingredient_components.length; i++)
+        {
+            new_recipe.ingredient_list.push({value:measurements[i],unit:units[i], ingredient:ingredients[i]});
         }
-    
-        //console.log("Created Recipe!");
-        //navigate('/SavedRecipes');  
+        
+        try{
+            const response = await fetch(`${BACKEND_URL}/recipe_auth/create`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(new_recipe),
+            });
+            if (!response.ok) {
+                setError(response);
+            }
+        }
+        catch
+        {
+            setError("Error Creating Recipe")
+        }
+        navigate('/SavedRecipes');  
     }
 
     return (
@@ -120,6 +167,12 @@ function NewRecipe()
                     </div>
                     <textarea rows="5" cols="80" value = {description} onChange={(e)=>setDescription(e.target.value)}></textarea>
                 </div>
+                <h3 className='sec_subtitle'>Tags</h3>
+                <div className="search_tag_container">
+                        {allTags.map((tag) => (
+                            <Tag key={tag._id} name={tag.name} onClick={handleTagClick} />
+                        ))}
+                    </div>
                 <h3 className='sec_subtitle'>Ingredients</h3>
                 <div className ="input_section">
                         <ul className="new_recipe_list">
@@ -135,6 +188,7 @@ function NewRecipe()
                     <div><button className="new_recipe_button" onClick={add_instruction_component}>Add a Step</button></div>
                 </div>
                 <button className="complete_button" onClick={collectInfo}><b>Complete</b></button>
+                {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
             </main>
             <script src="new_recipe_screen.js"></script>
         </div>
