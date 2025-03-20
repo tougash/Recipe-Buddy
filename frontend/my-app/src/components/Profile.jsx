@@ -8,18 +8,43 @@ import defaultProPic from "../assets/person.svg";
 import Header from "../helpers/Header";
 import SideBar from "../helpers/Sidebar";
 
+const BACKEND_URL = "http://localhost:8080";
+
 const Profile = () => {
     const [username, setUsername] = useState("{username}");
     const [bio, setBio] = useState("{bio}");
+    const [userId, setUserId] = useState("{userId}");
     
     useEffect(() => {
         const token = localStorage.getItem('jwt');
         if (token) {
             const decoded = jwtDecode(token); 
+            console.log(decoded);
             setUsername(decoded.username);
             setBio(decoded.bio);
+            setUserId(decoded.userId);
         }
+
+        const getReviews = async () => {
+            try {
+
+                const response = await fetch(`${BACKEND_URL}/reviews/getReviewsByUserId`);
+                if (!response.ok) {
+                    throw new Error('Retrieval failed');
+                }
+                console.log("wfeuhweu");
+                const reviewData = await response.json();
+                const rdata = { ...reviewData || [] };
+
+                // Ensure tags are correctly set from the API response
+                console.log("wewfe", reviewData);
+            } catch (error) {
+                console.error('Error: something went wrong.', error);
+            }
+        };
+        getReviews();   
     }, []);
+
 
     const [postedRecipes, setPostedRecipes] = useState([
         {id: 100, title: "Homemade Pizza", date: "Feb 3, 2025"},

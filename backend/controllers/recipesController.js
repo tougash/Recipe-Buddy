@@ -61,6 +61,16 @@ async function getIngredientsByRecipeId(recipeId) {
     }
 }
 
+async function getReviewsByRecipeId(recipeId) {
+    try {
+        const db = await connectDB();
+        const reviews = await db.collection("reviews").find({ recipeId: parseInt(recipeId) }).toArray();
+        return reviews;
+    } catch (err) {
+        console.error("Error fetching ingredients:", err)
+        return [];
+    }
+}
 async function getTagsByRecipeId(recipeId) {
     try {
         const db = await connectDB();
@@ -114,10 +124,11 @@ exports.getRecipeById = async (req, res) => {
             return res.status(404).json({ error: `Recipe not found for ID: ${recipeId}` });
         }
         const ingredients = await getIngredientsByRecipeId(recipeId);
+        const reviews = await getReviewsByRecipeId(recipeId);
 
         const tags = await getTagsByRecipeId(recipeId);
 
-        res.json({ ...recipe, ingredients, tags }); // Merge both responses
+        res.json({ ...recipe, ingredients, tags, reviews }); // Merge both responses
     } catch (err) {
         console.error("Error fetching recipe:", err);
         res.status(500).json({ error: "Internal server error" });

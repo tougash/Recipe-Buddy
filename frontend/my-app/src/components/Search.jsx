@@ -23,7 +23,7 @@ const Search = () => {
                 const data = await response.json();
                 
                 // Ensure tags are correctly set from the API response
-                const rdata = { ...data, tags: data.tags || [] };
+                const rdata = { ...data, tags: data.tags, reviews: data.reviews || [] };
                 setRecipes([rdata]);
 
             } catch (error) {
