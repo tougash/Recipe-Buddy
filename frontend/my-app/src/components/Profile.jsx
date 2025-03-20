@@ -11,15 +11,19 @@ import SideBar from "../helpers/Sidebar";
 const Profile = () => {
     const [username, setUsername] = useState("{username}");
     const [bio, setBio] = useState("{bio}");
+    const [userId, setUserId] = useState("{userId}");
     
     useEffect(() => {
         const token = localStorage.getItem('jwt');
         if (token) {
             const decoded = jwtDecode(token); 
+            console.log(decoded);
             setUsername(decoded.username);
             setBio(decoded.bio);
+            setUserId(decoded.userId);
         }
     }, []);
+
 
     const [postedRecipes, setPostedRecipes] = useState([
         {id: 100, title: "Homemade Pizza", date: "Feb 3, 2025"},
@@ -40,6 +44,7 @@ const Profile = () => {
                 <img className="profile_photo" src={defaultProPic} />
                 <h2 id="username" className="username">{username}</h2>
                 <p id="bio" className="bio">{bio}</p>
+                <p id="bio" className="bio">{userId}</p>
                 <div className="stats_container">
                     <div className="stats_half">
                         <h2 className="big_number">{postedRecipes.length}</h2>

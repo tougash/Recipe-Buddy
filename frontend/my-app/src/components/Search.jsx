@@ -25,6 +25,7 @@ const Search = () => {
                 // Ensure tags are correctly set from the API response
                 const rdata = { ...data, tags: data.tags || [] };
                 setRecipes([rdata]);
+                console.log("322323", rdata);
 
             } catch (error) {
                 console.error('Error: something went wrong.', error);

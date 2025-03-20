@@ -28,20 +28,39 @@ const ViewRecipe = () => {
     const [username, setUsername] = useState("{username}");
     const [userId, setUserId] = useState("");
 
+    const [reviewList, setReviewList] = useState([]);
+    const location = useLocation();
+    const data = location.state || { name: "Placeholder", author: "User", tags: [] };
+    const increment = () => setCount(count + 1);
+    const [recipeId, setRecipeId] = useState(data._id);
+
     useEffect(() => {
         const token = localStorage.getItem('jwt');
         if (token) {
             const decoded = jwtDecode(token); 
-            console.log(decoded)
             setUsername(decoded.username);
             setUserId(decoded.userId);
         }
+
+        const getReviews = async () => {
+            try {
+                const response = await fetch(`${BACKEND_URL}/reviews/7`);
+                if (!response.ok) {
+                    throw new Error('Retrieval failed');
+                }
+                const data = await response.json();
+                
+                // Ensure tags are correctly set from the API response
+                setReviewList([data]);
+                console.log("efewijfweoif" , reviewList);
+
+            } catch (error) {
+                console.error('Error: something went wrong.', error);
+            }
+        };
+        getReviews();
     }, []);
     
-    const [review, setReview] = useState({rating: 0, comment: ""});
-    const location = useLocation();
-    const data = location.state || { name: "Placeholder", author: "User", tags: [] };
-    const increment = () => setCount(count + 1);
 
     const [recipeName, setRecipeName] = useState(data.name);
     const [author, setAuthor] = useState(data.authorDetails.username);
@@ -50,6 +69,9 @@ const ViewRecipe = () => {
     const [info, setInfo] = useState({prepTime: data.prepTime, cookTime: data.cookTime, totalServings: data.serves });
     const [ingredients, setIngredients] = useState(data.ingredients);
     const [instructions, setInstructions] = useState([]);
+
+    console.log(data);
+
 
     if (instructions.length != data.instructions.length){
         for (let i = 0; i < data.instructions.length; i++) {
@@ -60,11 +82,6 @@ const ViewRecipe = () => {
     const handleNavBackClick = async (event) => {
         event.preventDefault();
         navigate(-1);
-    }
-
-    const submit_review = () => {
-        console.log(rating, comment, username);
-        update_review_components(review_components.concat(<Review comment={comment} rating={rating} author={username}/>));
     }
 
     const savedEntry = {userId: userId, recipeId: data._id};
@@ -93,6 +110,17 @@ const ViewRecipe = () => {
             alert("Something went wrong. Try again.");
         }
     };
+
+    async function submitReview(ev){
+        update_review_components(review_components.concat(<Review comment={comment} rating={rating} author={username}/>));
+
+        ev.preventDefault();
+        await fetch (`${BACKEND_URL}/reviews/addReview`, {
+            method: 'POST',
+            body: JSON.stringify({rating, comment, userId, recipeId}),
+            headers: {'Content-Type':'application/json'},
+        })
+    }
 
   return (
     <>
@@ -130,6 +158,7 @@ const ViewRecipe = () => {
                 <h3 className="view_sec_title">Reviews </h3>
             <div className="reviews-container">
                 {review_components}
+                {reviewList}
             </div>
 
             <form>
@@ -138,7 +167,7 @@ const ViewRecipe = () => {
                 <Rating rating={rating} setRating={setRating} />
 
             </form>
-            <button id="review-submit-button" onClick={submit_review}>Submit</button>
+            <button id="review-submit-button" onClick={submitReview}>Submit</button>
 
         </div>
         </main>
