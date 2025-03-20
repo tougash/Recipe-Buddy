@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const bcrypt = require("bcrypt");
+const mongoose = require("mongoose");
 
 const saltRounds = 10;
 
@@ -35,24 +36,39 @@ const validateEmail = (email) => {
 
 // Create a User
 exports.registerUser = async (req, res) => {
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
     console.log(req.body);
     const { username, password, email } = req.body;
 
     if (!username || !password || !email) {
+        await session.abortTransaction();
+        session.endSession();
         return res.status(400).json({ error: "Username, email and password are required" });
     }
 
     if (!validateEmail(email)) {
+        await session.abortTransaction();
+        session.endSession();
         return res.status(400).json({ error: "Email format is invalid" });
     }
 
     try {
         await addUser(username, password, email);
+
+        await session.commitTransaction();
+        session.endSession();
+
         res.status(201).json({ message: "User registered successfully" });
     } catch (err) {
         if (err.code === 11000) {
+            await session.abortTransaction();
+            session.endSession();
             res.status(400).json({ error: "Username already exists" });
         } else {
+            await session.abortTransaction();
+            session.endSession();
             console.error("Error registering user:", err);
             res.status(500).json({ error: "Internal server error" });
         }
