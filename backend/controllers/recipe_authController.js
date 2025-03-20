@@ -2,6 +2,8 @@ const { ObjectId } = require("mongodb");
 
 const { connectDB } = require("../database.js");
 
+const mongoose = require("mongoose");
+
 async function addRecipe(name, authorId, description, prepTime, cookTime, serves, instructions, ingredients, tag) {
     const db = await connectDB();
     
@@ -41,16 +43,27 @@ async function addTag(recipe_id, tag) {
 }
 
 exports.createRecipe = async (req, res) => {
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
     console.log(req.body);
     const { name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tag } = req.body;
     
     try {
         await addRecipe(name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tag);
+
+        await session.commitTransaction();
+        session.endSession();
+
         res.status(201).json({ message: "Recipe created successfully" });
     } catch (err) {
         if (err.code === 11000) {
+            await session.abortTransaction();
+            session.endSession();
             res.status(400).json({ error: "Recipe already exists" });
         } else {
+            await session.abortTransaction();
+            session.endSession();
             console.error("Error creating recipe:", err);
             res.status(500).json({ error: "Internal server error" });
         }
@@ -90,25 +103,37 @@ exports.getSavedRecipeIds = async (req, res) => {
 };
 
 exports.saveRecipe = async (req, res) => {
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
     try {
         const db = await connectDB();
         const { userId, recipeId } = req.body;
 
         if (!userId || !recipeId) {
+            await session.abortTransaction();
+            session.endSession();
             return res.status(400).json({ error: "User ID and Recipe ID are required" });
         }
 
         // Check if the recipe is already saved
         const existing = await db.collection("saved").findOne({ userId, recipeId });
         if (existing) {
+            await session.abortTransaction();
+            session.endSession();
             return res.status(409).json({ message: "Recipe already saved" });
         }
 
         // Insert into the saved collection
         await db.collection("saved").insertOne({ userId, recipeId });
 
+        await session.commitTransaction();
+        session.endSession();
+
         res.status(201).json({ message: "Recipe saved successfully" });
     } catch (err) {
+        await session.abortTransaction();
+        session.endSession();
         console.error("Error saving recipe:", err);
         res.status(500).json({ error: "Internal server error" });
     }

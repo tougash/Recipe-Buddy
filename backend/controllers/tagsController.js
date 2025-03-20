@@ -2,6 +2,8 @@ const { ObjectId } = require("mongodb");
 
 const { connectDB } = require("../database.js");
 
+const mongoose = require("mongoose");
+
 async function getAllTags() {
     try {
         const db = await connectDB();

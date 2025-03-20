@@ -5,6 +5,7 @@ const config = require("../config.json");
 
 const { MongoClient } = require("mongodb");
 const bcrypt = require("bcrypt");
+const mongoose = require("mongoose");
 
 const url = config.DBURL;
 const dbName = config.DBName;

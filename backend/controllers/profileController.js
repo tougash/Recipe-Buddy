@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const bcrypt = require("bcrypt");
+const mongoose = require("mongoose");
 
 const saltRounds = 10;
 
@@ -54,6 +55,9 @@ async function updateEmailJWT(token, newEmail) {
 
 // Update Profile
 exports.updateProfile = async (req, res) => {
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
     console.log(req.body);
 
     let tokenHeaderKey = config.tokenHeaderKey;
@@ -65,6 +69,8 @@ exports.updateProfile = async (req, res) => {
 
         // Validate incoming data
         if (!token || !bio || !username) {
+            await session.abortTransaction();
+            session.endSession();
             return res.status(400).json({ error: "Token, new bio, and new username are required" });
         }
 
@@ -77,8 +83,13 @@ exports.updateProfile = async (req, res) => {
             { $set: { username: username, bio: bio } }
         );
 
+        await session.commitTransaction();
+        session.endSession();
+
         res.status(200).send(newToken);
     } catch (err) {
+        await session.abortTransaction();
+        session.endSession();
         console.error("Error updating profile:", err);
         res.status(500).json({ error: "Internal server error" });
     }
@@ -86,6 +97,9 @@ exports.updateProfile = async (req, res) => {
 
 // Update Email
 exports.updateEmail = async (req, res) => {
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
     console.log(req.body);
 
     let tokenHeaderKey = config.tokenHeaderKey;
@@ -97,6 +111,8 @@ exports.updateEmail = async (req, res) => {
 
         // Validate incoming data
         if (!token || !email) {
+            await session.abortTransaction();
+            session.endSession();
             return res.status(400).json({ error: "Token and email are required" });
         }
 
@@ -109,8 +125,13 @@ exports.updateEmail = async (req, res) => {
             { $set: { email: email } }
         );
 
+        await session.commitTransaction();
+        session.endSession();
+
         res.status(200).send(newToken);
     } catch (err) {
+        await session.abortTransaction();
+        session.endSession();
         console.error("Error updating email:", err);
         res.status(500).json({ error: "Internal server error" });
     }
@@ -118,15 +139,22 @@ exports.updateEmail = async (req, res) => {
 
 // Update Password
 exports.updtatePassword = async (req, res) => {
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
     try {
         const { password } = req.body;
         const token = req.header(config.tokenHeaderKey);
 
         // Validate incoming data
         if (!password) {
+            await session.abortTransaction();
+            session.endSession();
             return res.status(400).json({ error: "Password is required" });
         }
         if (!token) {
+            await session.abortTransaction();
+            session.endSession();
             return res.status(400).json({ error: "Token is required" });
         }
 
@@ -142,8 +170,13 @@ exports.updtatePassword = async (req, res) => {
             { $set: { password: hashedPassword } }
         );
 
+        await session.commitTransaction();
+        session.endSession();
+
         res.status(200).json({ message: "Password updated successfully" });
     } catch (err) {
+        await session.abortTransaction();
+        session.endSession();
         console.error("Error updating password:", err);
         res.status(500).json({ error: "Internal server error" });
     }
