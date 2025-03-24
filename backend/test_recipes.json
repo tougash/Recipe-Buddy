@@ -115,5 +115,106 @@
             "Add toasted bread cubes, chicken broth, and 2 beaten eggs to the skillet. Stir until well combined, then transfer mixture to a greased baking dish.",
             "Cover and bake in the preheated oven for 30 minutes. Uncover and continue baking until the top is crisp and lightly browned, about 10 more minutes."
         ]
-    }
+    },
+    {
+        "_id": 8,
+        "name": "Avocado Toast with Poached Egg",
+        "authorId": 1001,
+        "description": "A healthy and delicious avocado toast topped with a perfectly poached egg. Simple to make and perfect for breakfast or a light appetizer.",
+        "prepTime": 10,
+        "cookTime": 5,
+        "serves": 1,
+        "instructions": [
+            "Toast the bread slices until golden brown.",
+            "Mash the avocado with a fork and season with salt, pepper, and a squeeze of lemon juice.",
+            "Poach the egg by bringing a pot of water to a gentle simmer, adding a splash of vinegar, and carefully sliding in a cracked egg. Cook for about 3 minutes until whites are set.",
+            "Spread the mashed avocado evenly on the toasted bread.",
+            "Top with the poached egg and sprinkle with additional salt, pepper, and optional red pepper flakes.",
+            "Serve immediately and enjoy!"
+        ]
+    },
+    {
+        "_id": 9,
+        "name": "Bruschetta with Tomato & Basil",
+        "authorId": 1002,
+        "description": "A classic Italian dish featuring toasted bread topped with a fresh tomato and basil mixture.",
+        "prepTime": 10,
+        "cookTime": 5,
+        "serves": 4,
+        "instructions": [
+            "Preheat the oven to 375°F (190°C).",
+            "Slice the baguette into 1/2-inch thick pieces and place them on a baking sheet.",
+            "Brush each slice with olive oil and toast in the oven for about 5 minutes until golden brown.",
+            "In a bowl, combine diced tomatoes, minced garlic, chopped basil, olive oil, salt, and pepper.",
+            "Spoon the tomato mixture onto each toasted baguette slice.",
+            "Serve immediately and enjoy!"
+        ]
+    },
+    {
+        "_id": 10,
+        "name": "Spicy Roasted Chickpeas",
+        "authorId": 1002,
+        "description": "A crunchy, protein-packed snack that's perfect as an appetizer or topping for salads.",
+        "prepTime": 5,
+        "cookTime": 30,
+        "serves": 4,
+        "instructions": [
+            "Preheat the oven to 400°F (200°C).",
+            "Drain and rinse the chickpeas, then pat them dry with a paper towel.",
+            "In a bowl, toss the chickpeas with olive oil, salt, smoked paprika, garlic powder, and cayenne pepper.",
+            "Spread the chickpeas in a single layer on a baking sheet.",
+            "Roast for 25-30 minutes, shaking the pan halfway through, until they are golden and crispy.",
+            "Let them cool slightly before serving."
+        ]
+    },
+    {
+        "_id": 11,
+        "name": "Classic Mac and Cheese",
+        "authorId": 1001,
+        "description": "A creamy and cheesy homemade mac and cheese that's perfect for a cozy meal.",
+        "prepTime": 10,
+        "cookTime": 25,
+        "serves": 4,
+        "instructions": [
+            "Cook macaroni according to package directions; drain and set aside.",
+            "In a large saucepan, melt butter over medium heat. Stir in flour and cook for 1 minute.",
+            "Gradually add milk while whisking continuously until the sauce thickens.",
+            "Stir in shredded cheese until melted and smooth.",
+            "Mix in cooked macaroni, season with salt and pepper, and serve warm."
+        ]
+    },
+    {
+        "_id": 12,
+        "name": "Chicken Tikka Masala",
+        "authorId": 1002,
+        "description": "A rich and creamy Indian dish featuring spiced chicken in a flavorful tomato-based sauce.",
+        "prepTime": 20,
+        "cookTime": 40,
+        "serves": 4,
+        "instructions": [
+            "Marinate chicken in yogurt, garlic, ginger, and spices for at least 1 hour.",
+            "Grill or pan-sear the marinated chicken until cooked through, then set aside.",
+            "In a pan, heat oil and sauté onions, garlic, and ginger until fragrant.",
+            "Add tomato puree, garam masala, turmeric, and chili powder; simmer for 10 minutes.",
+            "Stir in heavy cream and cooked chicken; simmer for another 10 minutes.",
+            "Serve hot with basmati rice or naan bread."
+        ]
+    },
+    {
+        "_id": 13,
+        "name": "Korean Bibimbap",
+        "authorId": 1002,
+        "description": "A colorful and nutritious Korean rice bowl topped with sautéed vegetables, beef, and a fried egg.",
+        "prepTime": 15,
+        "cookTime": 20,
+        "serves": 2,
+        "instructions": [
+            "Cook rice and set aside.",
+            "In a pan, sauté carrots, spinach, and mushrooms separately with sesame oil and salt.",
+            "Cook ground beef with soy sauce, garlic, and sugar until browned.",
+            "Fry eggs sunny-side up.",
+            "Assemble the bowl: Place rice in a bowl, arrange vegetables and beef on top, and add the fried egg.",
+            "Drizzle with gochujang sauce and mix before eating."
+        ]
+    }    
 ]

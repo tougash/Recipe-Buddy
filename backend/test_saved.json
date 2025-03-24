@@ -10,5 +10,13 @@
     {
         "userId": 1002,
         "recipeId": 5
+    },
+    {
+        "userId": 1001,
+        "recipeId": 9
+    },
+    {
+        "userId": 1001,
+        "recipeId": 10
     }
 ]

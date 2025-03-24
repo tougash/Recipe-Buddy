@@ -11,5 +11,18 @@
     {"_id":9, "recipeId": 6, "tagId": 8 },
     {"_id":10, "recipeId": 6, "tagId": 11 },
     {"_id":11, "recipeId": 7, "tagId": 6 },
-    {"_id":12, "recipeId": 7, "tagId": 10 }
+    {"_id":12, "recipeId": 7, "tagId": 10 },
+    {"_id":13, "recipeId": 8, "tagId": 2 },
+    {"_id":14, "recipeId": 8, "tagId": 3 },
+    {"_id":15, "recipeId": 9, "tagId": 12 },
+    {"_id":16, "recipeId": 9, "tagId": 11 },
+    {"_id":17, "recipeId": 10, "tagId": 12 },
+    {"_id":18, "recipeId": 10, "tagId": 7 },
+    {"_id":19, "recipeId": 11, "tagId": 1 },
+    {"_id":20, "recipeId": 11, "tagId": 4 },
+    {"_id":21, "recipeId": 12, "tagId": 9 },
+    {"_id":22, "recipeId": 12, "tagId": 10 },
+    {"_id":23, "recipeId": 13, "tagId": 1 },
+    {"_id":24, "recipeId": 13, "tagId": 5 },
+    {"_id":25, "recipeId": 13, "tagId": 9 }
 ]

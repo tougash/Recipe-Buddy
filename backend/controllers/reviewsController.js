@@ -18,7 +18,35 @@ async function getAllReviews(recipeId) {
 
 async function getAllReviewsByUserId(userId) {
     const db = await connectDB();
-    await db.collection("reviews").find({ authorId: parseInt(userId) });
+    
+    const reviews = await db.collection("reviews").aggregate([
+        {
+            $match: { authorId: parseInt(userId) } // Filter reviews by userId
+        },
+        {
+            $lookup: {
+                from: "recipes",
+                localField: "recipeId", // Match recipeId in reviews
+                foreignField: "_id", // Match _id in recipes
+                as: "recipeDetails" // Store result as recipeDetails
+            }
+        },
+        {
+            $unwind: "$recipeDetails" // Convert array to object
+        },
+        {
+            $project: {
+                _id: 1,
+                authorId: 1,
+                recipeId: 1,
+                rating: 1,
+                comment: 1,
+                recipeName: "$recipeDetails.name"
+            }
+        }
+    ]).toArray();
+
+    return reviews;
 }
 
 exports.getReviewsByRecipeId = async (req, res) => {
@@ -64,15 +92,13 @@ exports.createReview = async (req, res) => {
 
 
 exports.getReviewsByUserId = async (req, res) => {
-    console.log(req.body);
-    const userId = parseInt(req.params.id);   
-
-   // const reviews = await getReviewsByUserId(userId);
-   res.json({requestData:{test:"weofie"}});
-   //res.json({reviews}); // Merge both responses
-
-   try {
+    try {
+        const userId = parseInt(req.params.id);
+        const reviews = await getAllReviewsByUserId(userId);
+        
+        res.json({ reviews });
     } catch (err) {
-        console.error("Error getting review:", err);
+        console.error("Error getting reviews:", err);
+        res.status(500).json({ error: "Internal server error" });
     }
 };

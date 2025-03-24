@@ -1,7 +1,5 @@
 const { ObjectId } = require("mongodb");
-
 const { connectDB } = require("../database.js");
-
 const mongoose = require("mongoose");
 
 async function addRecipe(name, authorId, description, prepTime, cookTime, serves, instructions, ingredients, tag) {
@@ -138,3 +136,28 @@ exports.saveRecipe = async (req, res) => {
         res.status(500).json({ error: "Internal server error" });
     }
 }
+
+exports.getRecipesByUserId = async (req, res) => {
+    try {
+        const userId = parseInt(req.params.id); // Ensure it's an integer
+
+        if (isNaN(userId)) {
+            return res.status(400).json({ error: "Invalid user ID format" });
+        }
+
+        const db = await connectDB();
+
+        // Find all recipes created by this user
+        const userRecipes = await db.collection("recipes")
+        .find({ authorId: userId })
+        .project({ _id: 1 }) // Select only recipeId field
+        .toArray();
+
+        const recipeIds = userRecipes.map(recipe => recipe._id);
+
+        res.json({ recipeIds });
+    } catch (err) {
+        console.error("Error getting recipes by user ID:", err);
+        res.status(500).json({ error: "Internal server error" });
+    }
+};
