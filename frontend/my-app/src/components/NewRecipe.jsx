@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react';
 import IngredientInput from '../helpers/IngredientInput.jsx';
 import { useNavigate } from 'react-router-dom';
 import '../styling/new_recipe_screen_style.css';
+import '../styling/tag_select_style.css';
 import InstructionInput from '../helpers/InstructionInput.jsx';
 import Header from "../helpers/Header.jsx";
 import SideBar from "../helpers/Sidebar.js";
-import Tag from "../helpers/Tag"
+import TagSelect from "../helpers/TagSelect"
 import { jwtDecode } from 'jwt-decode';
 
 const BACKEND_URL = "http://localhost:8080";
@@ -13,14 +14,9 @@ const BACKEND_URL = "http://localhost:8080";
 
 function NewRecipe()
 {
-    const new_recipe = {name:"", authorId:0,description:"", prepTime:0,cookTime:0,serves:0, instructions:[], ingredient_list:[], tag:""}
+    const new_recipe = {name:"", authorId:0,description:"", prepTime:0,cookTime:0,serves:0, instructions:[], ingredient_list:[], tags:[]}
     var [allTags, setAllTags] = useState([])
     useEffect(() => {
-            const token = localStorage.getItem('jwt');
-            if (token) {
-                const decoded = jwtDecode(token); 
-                new_recipe.authorId = decoded.userID;
-            }
             const getAllTags = async () => {
                 try {
                     let token = localStorage.getItem('jwt');
@@ -52,7 +48,7 @@ function NewRecipe()
     var [cookTime, setCook] = useState(0);
     var [serves, setServes] = useState(0);
     
-    const [selectedTag, setSelectedTag] = useState(null); // Store the selected tag
+    const [selectedTags, setSelectedTags] = useState([]); // Store the selected tag
 
     let navigate = useNavigate();
     const [error, setError] = useState(null);
@@ -82,7 +78,13 @@ function NewRecipe()
     }
 
     const handleTagClick = (tag) => {
-        setSelectedTag(tag); // Store the clicked tag
+        if(!selectedTags.includes(tag)) {
+            setSelectedTags(selectedTags.concat(tag)); // Store the clicked tag
+        }
+        else
+        {
+            setSelectedTags(selectedTags.filter(e => e !== tag))
+        }
     };
 
     function swapImage(e)
@@ -101,13 +103,22 @@ function NewRecipe()
     const collectInfo = async(event)=>
     {
         event.preventDefault();
+        const token = localStorage.getItem('jwt');
+        if (token) {
+            const decoded = jwtDecode(token); 
+            new_recipe.authorId = decoded.userId;
+        }
+        else{
+            setError("Error creating recipe.")
+            return
+        }
         new_recipe.name = recipe_name;
         new_recipe.description = description;
         new_recipe.prepTime = prepTime;
         new_recipe.cookTime = cookTime;
         new_recipe.serves = serves;
         new_recipe.instructions = instruction_list;
-        new_recipe.tag = selectedTag;
+        new_recipe.tags = selectedTags;
 
         for(let i = 0; i < ingredient_components.length; i++)
         {
@@ -115,10 +126,12 @@ function NewRecipe()
         }
         
         try{
+            const token = localStorage.getItem('jwt');
             const response = await fetch(`${BACKEND_URL}/recipe_auth/create`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Authorization': `${token}`
                 },
                 body: JSON.stringify(new_recipe),
             });
@@ -168,11 +181,13 @@ function NewRecipe()
                     <textarea rows="5" cols="80" value = {description} onChange={(e)=>setDescription(e.target.value)}></textarea>
                 </div>
                 <h3 className='sec_subtitle'>Tags</h3>
-                <div className="search_tag_container">
+                <div className="input_section">
+                    <div className='tags-select-container'>
                         {allTags.map((tag) => (
-                            <Tag key={tag._id} name={tag.name} onClick={handleTagClick} />
+                            <TagSelect key={tag._id} name={tag.name} onClick={handleTagClick} />
                         ))}
                     </div>
+                </div>
                 <h3 className='sec_subtitle'>Ingredients</h3>
                 <div className ="input_section">
                         <ul className="new_recipe_list">
