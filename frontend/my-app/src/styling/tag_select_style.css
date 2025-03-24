@@ -1,0 +1,44 @@
+.tag-select {
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0.2rem 0.1rem;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: none;
+}
+
+.tag-select:checked {
+    background-color: white;
+    color: #a71d31;
+    border: 2px solid #a71d31;
+}
+
+.tags-select-container {
+    margin: 0 auto;
+    width: 85%;
+    display: flex !important;
+    flex-wrap: wrap;
+    flex-direction: row;
+}
+
+.tag-label
+{
+    padding-left: 2px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.tag-check-container {
+    border-style: solid;
+    background-color: #a71d31;
+    border: 2px solid #a71d31;
+    padding: 10px;
+    margin: 5px;
+    color: white;
+    border-radius: 12px;
+}
+
+.tag-check-container:has(.tag-select:checked) {
+    background-color: white;
+    color: #a71d31;
+}

@@ -2,22 +2,25 @@ const { ObjectId } = require("mongodb");
 const { connectDB } = require("../database.js");
 const mongoose = require("mongoose");
 
-async function addRecipe(name, authorId, description, prepTime, cookTime, serves, instructions, ingredients, tag) {
+const jwt = require("jsonwebtoken");
+const config = require("../config.json");
+
+
+async function addRecipe(name, authorId, description, prepTime, cookTime, serves, instructions, ingredients, tags) {
     const db = await connectDB();
     
     // Get the latest _id and increment it
     const lastRecipe = await db.collection("recipes").find().sort({ _id: -1 }).limit(1).toArray();
     const newId = lastRecipe.length > 0 ? lastRecipe[0]._id + 1 : 1001;
-    console.log("b ing")
     for(let i = 0; i < ingredients.length; i++)
     {
         await addIngredient(newId, ingredients[i].ingredient, ingredients[i].unit, ingredients[i].value);
     }
-    console.log("b tag")
-    if(tag) {
-        await addTag(newId, tag);
+    if(tags) {
+        for(let i = 0; i < tags.length; i ++) {
+            await addTag(newId, tags[i]);
+        }
     }
-    console.log("b recp")
     await db.collection("recipes").insertOne({ _id: newId, name, authorId, description, prepTime,cookTime,serves, instructions});
 }
 
@@ -41,27 +44,35 @@ async function addTag(recipe_id, tag) {
 }
 
 exports.createRecipe = async (req, res) => {
-    const session = await mongoose.startSession();
-    session.startTransaction();
-
-    console.log(req.body);
-    const { name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tag } = req.body;
+    //const session = await mongoose.startSession();
+    //session.startTransaction();
+    let tokenHeaderKey = config.tokenHeaderKey
+    let token = req.header(tokenHeaderKey);
+    console.log(req.body)
+    const { name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tags } = req.body;
     
+    if(!token || !name || !authorId)
+    {
+        //await session.abortTransaction();
+        //session.endSession();
+        return res.status(400).json({ error: "Token, name, and authorID are required" });
+    }
+
     try {
-        await addRecipe(name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tag);
+        await addRecipe(name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tags);
 
-        await session.commitTransaction();
-        session.endSession();
+        //await session.commitTransaction();
+        //session.endSession();
 
-        res.status(201).json({ message: "Recipe created successfully" });
+        res.status(201).send("Recipe Created.");
     } catch (err) {
         if (err.code === 11000) {
-            await session.abortTransaction();
-            session.endSession();
+            //await session.abortTransaction();
+            //session.endSession();
             res.status(400).json({ error: "Recipe already exists" });
         } else {
-            await session.abortTransaction();
-            session.endSession();
+            //await session.abortTransaction();
+            //session.endSession();
             console.error("Error creating recipe:", err);
             res.status(500).json({ error: "Internal server error" });
         }
