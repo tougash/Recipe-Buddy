@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import { jwtDecode } from 'jwt-decode'; 
 
@@ -14,48 +14,90 @@ const Profile = () => {
     const [username, setUsername] = useState("{username}");
     const [bio, setBio] = useState("{bio}");
     const [userId, setUserId] = useState("{userId}");
-    
+    const [userReviews, setUserReviews] = useState([]);
+    const [userRecipes, setUserRecipes] = useState([]);
+
     useEffect(() => {
         const token = localStorage.getItem('jwt');
         if (token) {
             const decoded = jwtDecode(token); 
-            console.log(decoded);
             setUsername(decoded.username);
             setBio(decoded.bio);
-            setUserId(decoded.userId);
+            setUserId(decoded.userId);  // This updates asynchronously!
         }
+    }, []);
+    
+    useEffect(() => {
+        if (!userId) return; // Don't run if userId is not set, wait
 
-        const getReviews = async () => {
+        const getUserReviews = async () => {
+            const token = localStorage.getItem('jwt');
+            if (!userId) return;
             try {
-
-                const response = await fetch(`${BACKEND_URL}/reviews/getReviewsByUserId`);
+                const response = await fetch(`${BACKEND_URL}/reviews/user/${userId}`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        'Authorization': `${token}`
+                    }
+                });
                 if (!response.ok) {
                     throw new Error('Retrieval failed');
                 }
-                console.log("wfeuhweu");
-                const reviewData = await response.json();
-                const rdata = { ...reviewData || [] };
 
-                // Ensure tags are correctly set from the API response
-                console.log("wewfe", reviewData);
+                const data = await response.json();
+
+                if (!data.reviews || data.reviews.length === 0) {
+                    console.warn("No reviews found.");
+                    return;
+                }
+                
+                setUserReviews(data.reviews || []);
             } catch (error) {
                 console.error('Error: something went wrong.', error);
             }
         };
-        getReviews();   
-    }, []);
 
+        const getUserRecipes = async () => {
+            const token = localStorage.getItem('jwt');
+            if (!userId) return;
+            try {
+                const response = await fetch(`${BACKEND_URL}/recipe_auth/user/${userId}`, {
+                    method: "GET",
+                    headers: {
+                        "Content-Type": "application/json",
+                        'Authorization': `${token}`
+                    }
+                });
+        
+                if (!response.ok) {
+                    throw new Error('Retrieval failed');
+                }
+        
+                const data = await response.json();
+        
+                if (!data.recipeIds || data.recipeIds.length === 0) {
+                    console.warn("No recipes found for this user.");
+                    return;
+                }
+        
+                const recipeDetails = await Promise.all(
+                    data.recipeIds.map(async (id) => {
+                        const res = await fetch(`${BACKEND_URL}/recipes/${id}`);
+                        return res.ok ? res.json() : null;
+                    })
+                );
+            
+                setUserRecipes(recipeDetails.filter(recipe => recipe !== null));
+            } catch (error) {
+                console.error('Error: something went wrong.', error);
+            }
+        };        
 
-    const [postedRecipes, setPostedRecipes] = useState([
-        {id: 100, title: "Homemade Pizza", date: "Feb 3, 2025"},
-        {id: 101, title: "Spring Rolls To-Go", date: "Oct 25, 2024"},
-        {id: 102, title: "Fish Tacos", date: "Aug 1, 2024"}
-    ])
-
-    const [postedComments, setPostedComments] = useState([
-        {id: 200, text: "This was super easy to make!!", date: "Jan 4, 2025", recipe: "Confetti Cake", rating: 4},
-        {id: 201, text: "Love this one", date: "July 19, 2024", recipe: "Five Star Quesadilla", rating: 5}
-    ])
+        getUserReviews();
+        getUserRecipes();
+        console.log("reviews and recipes got");
+    }, [userId]);
 
     return (
         <>
@@ -67,11 +109,11 @@ const Profile = () => {
                 <p id="bio" className="bio">{bio}</p>
                 <div className="stats_container">
                     <div className="stats_half">
-                        <h2 className="big_number">{postedRecipes.length}</h2>
+                        <h2 className="big_number">{userRecipes.length}</h2>
                         <p className="stats_caption">Recipes Posted</p>
                     </div>
                     <div className="stats_half">
-                        <h2 className="big_number">{postedComments.length}</h2>
+                        <h2 className="big_number">{userReviews.length}</h2>
                         <p className="stats_caption">Ratings Given</p>
                     </div>
                 </div>
@@ -80,29 +122,27 @@ const Profile = () => {
                 <div className='posts_container'>
                     <div className='column'>
                         <h2>Recipes</h2>
-                        {postedRecipes.length > 0 ? (
-                            postedRecipes.map((recipe) => (
-                                <div key={recipe.id} className="activity_item">
-                                    <span>{recipe.title}</span>
-                                    <p className="date">{recipe.date}</p>
+                        {userRecipes.length > 0 ? (
+                            userRecipes.map((recipe) => (
+                                <div key={recipe._id} className="activity_item">
+                                    <span><Link to="/ViewRecipe" state={recipe}>{recipe.name}</Link></span>
                                 </div>
                             ))
-                        ) : (<p>No recipes posted yet.</p>)
+                        ) : (<span>No recipes posted yet.</span>)
                         }
                     </div>
 
                     <div className="column">
                         <h2>Ratings</h2>
-                        {postedComments.length > 0 ? (
-                            postedComments.map((comment) => (
-                                <div key={comment.id} className="activity_item">
-                                    <p>{comment.rating}/5</p>
-                                    <span>"{comment.text}"</span> 
-                                    <p>on <em>{comment.recipe}</em></p>
-                                    <span className="date">{comment.date}</span>
+                        {userReviews.length > 0 ? (
+                            userReviews.map((review) => (
+                                <div key={review._id} className="activity_item">
+                                    <p>{review.rating}/5</p>
+                                    <span>"{review.comment}"</span> 
+                                    <p>on <em>{review.recipeName}</em></p>
                                 </div>
                             ))
-                        ) : (<p>No comments made yet.</p>)
+                        ) : (<span>No comments made yet.</span>)
                         }
                     </div>
 

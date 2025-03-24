@@ -274,5 +274,292 @@
         "name": "dried thyme",
         "measurement": "tsp",
         "value": 1
+    },
+    {
+        "_id": 40,
+        "recipe_id": 8,
+        "name": "Whole grain bread",
+        "measurement": "slice",
+        "value": 2
+    },
+    {
+        "_id": 41,
+        "recipe_id": 8,
+        "name": "Avocado",
+        "measurement": "medium",
+        "value": 1
+    },
+    {
+        "_id": 42,
+        "recipe_id": 8,
+        "name": "Eggs",
+        "measurement": "large",
+        "value": 2
+    },
+    {
+        "_id": 43,
+        "recipe_id": 8,
+        "name": "Salt",
+        "measurement": "tsp",
+        "value": 0.25
+    },
+    {
+        "_id": 44,
+        "recipe_id": 8,
+        "name": "Black pepper",
+        "measurement": "tsp",
+        "value": 0.25
+    },
+    {
+        "_id": 45,
+        "recipe_id": 8,
+        "name": "Red pepper flakes",
+        "measurement": "tsp",
+        "value": 0.125
+    },
+    {
+        "_id": 46,
+        "recipe_id": 9,
+        "name": "Baguette",
+        "measurement": "loaf",
+        "value": 1
+    },
+    {
+        "_id": 47,
+        "recipe_id": 9,
+        "name": "Tomatoes",
+        "measurement": "medium",
+        "value": 3
+    },
+    {
+        "_id": 48,
+        "recipe_id": 9,
+        "name": "Fresh basil",
+        "measurement": "cup",
+        "value": 0.25
+    },
+    {
+        "_id": 49,
+        "recipe_id": 9,
+        "name": "Garlic",
+        "measurement": "clove",
+        "value": 2
+    },
+    {
+        "_id": 50,
+        "recipe_id": 9,
+        "name": "Olive oil",
+        "measurement": "tbsp",
+        "value": 2
+    },
+    {
+        "_id": 51,
+        "recipe_id": 10,
+        "name": "Cayenne pepper",
+        "measurement": "tsp",
+        "value": "0.25"
+    },
+    {
+        "_id": 52,
+        "recipe_id": 10,
+        "name": "Chickpeas",
+        "measurement": 1,
+        "value": "can (15 oz)"
+    },
+    {
+        "_id": 53,
+        "recipe_id": 10,
+        "name": "Olive oil",
+        "measurement": "tbsp",
+        "value": "1"
+    },
+    {
+        "_id": 54,
+        "recipe_id": 10,
+        "name": "Smoked paprika",
+        "measurement": "tsp",
+        "value": "1"
+    },
+    {
+        "_id": 55,
+        "recipe_id": 10,
+        "name": "Garlic powder",
+        "measurement": "tsp",
+        "value": "0.5"
+    },
+    {
+        "_id": 56,
+        "recipe_id": 11,
+        "name": "elbow macaroni",
+        "measurement": "cup",
+        "value": 2
+    },
+    {
+        "_id": 57,
+        "recipe_id": 11,
+        "name": "butter",
+        "measurement": "tablespoon",
+        "value": 2
+    },
+    {
+        "_id": 58,
+        "recipe_id": 11,
+        "name": "all-purpose flour",
+        "measurement": "tablespoon",
+        "value": 2
+    },
+    {
+        "_id": 59,
+        "recipe_id": 11,
+        "name": "milk",
+        "measurement": "cup",
+        "value": 2
+    },
+    {
+        "_id": 60,
+        "recipe_id": 11,
+        "name": "cheddar cheese, shredded",
+        "measurement": "cup",
+        "value": 2
+    },
+    {
+        "_id": 61,
+        "recipe_id": 12,
+        "name": "garam masala",
+        "measurement": "teaspoon",
+        "value": 2
+    },
+    {
+        "_id": 62,
+        "recipe_id": 12,
+        "name": "tomato puree",
+        "measurement": "cup",
+        "value": 1.5
+    },
+    {
+        "_id": 63,
+        "recipe_id": 12,
+        "name": "heavy cream",
+        "measurement": "cup",
+        "value": 0.75
+    },
+    {
+        "_id": 64,
+        "recipe_id": 12,
+        "name": "salt",
+        "measurement": "teaspoon",
+        "value": 1
+    },
+    {
+        "_id": 65,
+        "recipe_id": 12,
+        "name": "vegetable oil",
+        "measurement": "tablespoon",
+        "value": 2
+    },
+    {
+        "_id": 66,
+        "recipe_id": 12,
+        "name": "chicken breast, cubed",
+        "measurement": "pound",
+        "value": 1
+    },
+    {
+        "_id": 67,
+        "recipe_id": 12,
+        "name": "plain yogurt",
+        "measurement": "cup",
+        "value": 0.5
+    },
+    {
+        "_id": 68,
+        "recipe_id": 12,
+        "name": "garlic, minced",
+        "measurement": "clove",
+        "value": 3
+    },
+    {
+        "_id": 69,
+        "recipe_id": 12,
+        "name": "ginger, grated",
+        "measurement": "teaspoon",
+        "value": 1
+    },
+    {
+        "_id": 70,
+        "recipe_id": 13,
+        "name": "ground beef",
+        "measurement": "ounce",
+        "value": 6
+    },
+    {
+        "_id": 71,
+        "recipe_id": 13,
+        "name": "soy sauce",
+        "measurement": "tablespoon",
+        "value": 2
+    },
+    {
+        "_id": 72,
+        "recipe_id": 13,
+        "name": "sugar",
+        "measurement": "teaspoon",
+        "value": 1
+    },
+    {
+        "_id": 73,
+        "recipe_id": 13,
+        "name": "garlic, minced",
+        "measurement": "clove",
+        "value": 2
+    },
+    {
+        "_id": 74,
+        "recipe_id": 13,
+        "name": "sesame oil",
+        "measurement": "tablespoon",
+        "value": 1
+    },
+    {
+        "_id": 75,
+        "recipe_id": 13,
+        "name": "fried egg",
+        "measurement": "unit",
+        "value": 2
+    },
+    {
+        "_id": 76,
+        "recipe_id": 13,
+        "name": "gochujang (Korean chili paste)",
+        "measurement": "tablespoon",
+        "value": 2
+    },
+    {
+        "_id": 77,
+        "recipe_id": 13,
+        "name": "white rice, cooked",
+        "measurement": "cup",
+        "value": 2
+    },
+    {
+        "_id": 78,
+        "recipe_id": 13,
+        "name": "carrots, julienned",
+        "measurement": "cup",
+        "value": 0.5
+    },
+    {
+        "_id": 79,
+        "recipe_id": 13,
+        "name": "spinach",
+        "measurement": "cup",
+        "value": 1
+    },
+    {
+        "_id": 80,
+        "recipe_id": 13,
+        "name": "mushrooms, sliced",
+        "measurement": "cup",
+        "value": 0.5
     }
 ]

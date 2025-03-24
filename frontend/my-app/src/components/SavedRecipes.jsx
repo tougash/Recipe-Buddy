@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import '../styling/saved_recipes_screen_style.css';
 
+import { jwtDecode } from 'jwt-decode'; 
 import Header from "../helpers/Header";
 import SideBar from "../helpers/Sidebar";
 import Tag from "../helpers/Tag";
@@ -10,6 +11,8 @@ const BACKEND_URL = "http://localhost:8080";
 
 const SavedRecipes = () => {
   const [count, setCount] = useState(0);
+    const [username, setUsername] = useState("{username}");
+    const [userId, setUserId] = useState("{userId}");
   let navigate = useNavigate();
 
   //let GoToViewRecipe = navigate("/ViewRecipe");
@@ -17,11 +20,20 @@ const SavedRecipes = () => {
   const increment = () => setCount(count + 1);
   const [recipes, setRecipes] = useState([]);
 
+    useEffect(() => {
+        const token = localStorage.getItem('jwt');
+        if (token) {
+            const decoded = jwtDecode(token); 
+            setUsername(decoded.username);
+            setUserId(decoded.userId);
+        }
+    }, []);
+
   useEffect(() => {
     const getSavedRecipes = async () => {
         try {
             let token = localStorage.getItem('jwt');
-            const response = await fetch(`${BACKEND_URL}/recipe_auth/saved/1001`, {
+            const response = await fetch(`${BACKEND_URL}/recipe_auth/saved/${userId}`, {
                 method: "GET",
                 headers: {
                     "Content-Type": "application/json",
@@ -51,7 +63,7 @@ const SavedRecipes = () => {
     };
 
     getSavedRecipes();
-}, []);
+}, [userId]);
 
   return (
     <>        
