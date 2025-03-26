@@ -49,8 +49,9 @@ const ViewRecipe = () => {
             //}
             let comment = data.reviews[i].comment;
             let rating = data.reviews[i].rating;
-            let username = data.reviews[i].authorId;
-            update_review_components(review_components.concat(<Review comment={comment} rating={rating} author={username}/>));
+            let userId = data.reviews[i].authorId;
+            let r_username = data.reviews[i].authorUsername;
+            update_review_components(review_components.concat(<Review comment={comment} rating={rating} author={r_username}/>));
             }
         }
     }, []);
@@ -111,7 +112,7 @@ const ViewRecipe = () => {
         ev.preventDefault();
         await fetch (`${BACKEND_URL}/reviews/addReview`, {
             method: 'POST',
-            body: JSON.stringify({rating, comment, userId, recipeId}),
+            body: JSON.stringify({rating, comment, userId, recipeId, username}),
             headers: {'Content-Type':'application/json'},
         });
     }

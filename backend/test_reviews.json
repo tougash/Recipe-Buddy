@@ -3,6 +3,7 @@
     
         "_id": 1, 
         "authorId": 1001,
+        "authorUsername": "user1",
         "recipeId": 1,
         "rating": 5,
         "comment": "The dish was delicious!"
@@ -11,6 +12,7 @@
     
         "_id": 2, 
         "authorId": 1001,
+        "authorUsername": "user1",
         "recipeId": 9,
         "rating": 5,
         "comment": "I really enjoyed this one!"
@@ -18,7 +20,8 @@
     {
     
         "_id": 3, 
-        "authorId": 1002,
+        "authorId": 1002, 
+        "authorUsername": "user2",
         "recipeId": 6,
         "rating": 4,
         "comment": "Super great! I melted my chocolate before mixing and it was yummy."
@@ -27,6 +30,7 @@
     
         "_id": 4, 
         "authorId": 1002,
+        "authorUsername": "user2",
         "recipeId": 7,
         "rating": 5,
         "comment": "This was so perfect for my aunt who has celiac disease, she loved it and so did the family :)"

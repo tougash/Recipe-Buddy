@@ -68,17 +68,17 @@ exports.getReviewsByRecipeId = async (req, res) => {
     }
 }
 
-async function addReview(rating, comment, authorId, recipeId) {
+async function addReview(rating, comment, authorId, recipeId, authorUsername) {
     const db = await connectDB();
-    await db.collection("reviews").insertOne({authorId, recipeId, rating, comment});
+    await db.collection("reviews").insertOne({authorId, recipeId, rating, comment, authorUsername});
 }
 
 exports.createReview = async (req, res) => {
     console.log(req.body);
-    const {rating, comment, userId, recipeId} = req.body
+    const {rating, comment, userId, recipeId, username} = req.body
     
     try {
-        await addReview(rating, comment, userId, recipeId);
+        await addReview(rating, comment, userId, recipeId, username);
         res.status(201).json({ message: "review created successfully" });
     } catch (err) {
         if (err.code === 11000) {
@@ -89,7 +89,6 @@ exports.createReview = async (req, res) => {
         }
     }
 };
-
 
 exports.getReviewsByUserId = async (req, res) => {
     try {
