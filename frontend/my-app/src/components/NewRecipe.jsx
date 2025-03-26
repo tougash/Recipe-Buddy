@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import { useDispatch, useSelector } from "react-redux";
+import { fetchTags } from "../redux/tagsSlice";
 import IngredientInput from '../helpers/IngredientInput.jsx';
 import { useNavigate } from 'react-router-dom';
 import '../styling/new_recipe_screen_style.css';
@@ -15,30 +17,14 @@ const BACKEND_URL = "http://localhost:8080";
 function NewRecipe()
 {
     const new_recipe = {name:"", authorId:0,description:"", prepTime:0,cookTime:0,serves:0, instructions:[], ingredient_list:[], tags:[]}
-    var [allTags, setAllTags] = useState([])
+    const dispatch = useDispatch();
+    const allTags = useSelector((state) => state.tags.items);
+    const tagsStatus = useSelector((state) => state.tags.status);
     useEffect(() => {
-            const getAllTags = async () => {
-                try {
-                    let token = localStorage.getItem('jwt');
-    
-                    const response = await fetch(`${BACKEND_URL}/tags/all`, {
-                        method: 'GET',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Authorization': `${token}`
-                        },
-                    });
-                    if (!response.ok) {
-                        throw new Error('Retrieval failed');
-                    }
-                    const data = await response.json();
-                    setAllTags(data);
-                } catch (error) {
-                    console.error('Error: something went wrong getting tags.', error);
+        if (tagsStatus === "idle") {
+                    dispatch(fetchTags());
                 }
-            };
-            getAllTags();
-        }, []);
+    }, [tagsStatus, dispatch]);
 
     // Inputs from this class
     var [recipe_name, setName] = useState('New Recipe');
