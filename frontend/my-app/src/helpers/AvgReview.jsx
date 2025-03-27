@@ -13,7 +13,6 @@ function AvgReview({ratings}) {
         avg=avg/ratings.length;
         avg=avg.toFixed(2);
     }
-
     let stars;
     switch (parseInt(avg)) {
     case 0:
