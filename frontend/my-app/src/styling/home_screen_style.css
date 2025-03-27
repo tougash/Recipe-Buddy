@@ -40,22 +40,8 @@ h1, h2 {
     padding: 0 10px;
     margin: 0;
     outline: none;
-}
-
-.search_button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 50px;
-    height: 50px;
-    background-color: #818181;
-    color: white;
-    font-size: 20px;
-    border-radius: 0 9px 9px 0;
-}
-
-.search_button:hover {
-    background-color: #a71d31;
+    border: #481d24;
+    border-radius: 10px;
 }
 
 .home_subtitle {
@@ -67,7 +53,7 @@ h1, h2 {
 
 .tagline {
     text-align: center;
-    font-size: 45px;;
+    font-size: 34px;;
     color: #481d24;
     font-weight: bold;
     padding: 0rem 1rem;
@@ -120,4 +106,12 @@ h1, h2 {
 
 .view_recipe_button {
     padding: 0 0.5rem;
+}
+
+.results_title {
+    text-align: center;
+}
+
+.recipes_error {
+    text-align: center;
 }

@@ -6,7 +6,7 @@ import Login from './components/Login';
 import Signup from './components/Signup';
 import Settings from './components/Settings';
 import Profile from './components/Profile';
-import Search from './components/Search';
+// import Search from './components/Search';
 import Home from './components/Home';
 import ViewRecipe from './components/ViewRecipe';
 import SavedRecipes from './components/SavedRecipes';
@@ -32,9 +32,9 @@ function App() {
           <Route path='/Register' element={
               <Signup/>
           }/>
-          <Route path='/Search' element={
+          {/* <Route path='/Search' element={
               <Search/>
-          }/>
+          }/> */}
           <Route path='/CreateNewRecipe' element={
             <ProtectedRoute>
               <CreateNewRecipe/>

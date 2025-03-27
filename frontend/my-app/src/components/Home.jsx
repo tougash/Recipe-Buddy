@@ -19,6 +19,9 @@ const Home = () => {
     const tagsStatus = useSelector((state) => state.tags.status);
     const [feature, setFeature] = useState(null);
 
+    const [searchQuery, setSearchQuery] = useState("");
+    const [recipes, setRecipes] = useState([]);
+
     // Fetch the featured recipe
     useEffect(() => {
         const getFeatured = async () => {
@@ -51,10 +54,38 @@ const Home = () => {
         }
     }, [tagsStatus, dispatch]);
 
-    const [selectedTag, setSelectedTag] = useState(null);
+    // Fetch recipes from search
+    const fetchRecipes = async (query) => {
+        if (!query) return; 
+        try {
+            const response = await fetch(`${BACKEND_URL}/recipes/search/${encodeURIComponent(query)}`);
+            if (!response.ok) {
+                throw new Error("Retrieval failed");
+            }
+            const data = await response.json();
+            console.log("Fetched recipes:", data); 
 
-    const handleTagClick = (tag) => {
-        setSelectedTag(tag);
+            if (Array.isArray(data)) {
+                setRecipes(data);
+            } else {
+                setRecipes([]);
+            }
+        } catch (error) {
+            console.error("Error: something went wrong.", error);
+            setRecipes([]);
+        }
+    };
+
+    const handleInputChange = (event) => {
+        setSearchQuery(event.target.value);
+
+        fetchRecipes(event.target.value);
+    };
+
+    const handleKeyPress = (event) => {
+        if (event.key === "Enter") {
+            fetchRecipes(searchQuery);
+        }
     };
 
     return (
@@ -65,20 +96,58 @@ const Home = () => {
                 <h2 className="tagline">Discover recipes today</h2>
                 <div className="search_container_home">
                     <div className="search_row">
-                        <input type="text" placeholder="Search..." className="search_bar" />
-                        <Link to="/Search">
-                            <div className="search_button">
-                                <FaSearch />
-                            </div>
-                        </Link>
+                        <input
+                            type="text"
+                            placeholder="Search..."
+                            className="search_bar"
+                            value={searchQuery}
+                            onChange={handleInputChange}
+                            onKeyDown={handleKeyPress}
+                        />
                     </div>
 
                     <h4 className="home_subtitle">Or search by tag:</h4>
                     <div className="search_tag_container">
                         {tags.map((tag) => (
-                            <Tag key={tag._id} name={tag.name} onClick={handleTagClick} />
+                            <Tag key={tag._id} name={tag.name} onClick={() => {fetchRecipes(tag.name); setSearchQuery("");}} />
                         ))}
                     </div>
+                </div>
+
+                {/* Display search results below the search bar */}
+                <h3 className="results_title">Search Results</h3>
+                <div className="results_container">
+                    {recipes.length > 0 ? (
+                        recipes.map((recipe) => (
+                            <div className="result_card" key={recipe._id || Math.random()}>
+                                <div className="result_card_body">
+                                    <div className="result_card_text">
+                                        <h4>
+                                            <Link to="/ViewRecipe" state={recipe}>{recipe.name}</Link>
+                                        </h4>
+                                        <p>By <b>{recipe.authorDetails?.username || "Unknown"}</b></p>
+                                        <p>Rating</p>
+                                    </div>
+                                    <div className="result_img">
+                                        <div className="rectangle_result" />
+                                    </div>
+                                </div>
+
+                                {/* Display recipe tags if available */}
+                                <div className="result_tags">
+                                    {recipe.tags?.length > 0 ? (
+                                        recipe.tags.map((tag, index) => (
+                                            <Tag key={index} name={tag} onClick={() => {console.log("Tag Clicked")}} />
+                                        ))
+                                    ) : (
+                                        <p>No tags</p>
+                                    )}
+                                </div>
+                            </div>
+                        ))
+                    ) : (
+                        <p className="recipes_error">No recipes found</p>
+                    )}
                 </div>
             </div>
         </>
