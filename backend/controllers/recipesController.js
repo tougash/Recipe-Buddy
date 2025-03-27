@@ -71,6 +71,7 @@ async function getReviewsByRecipeId(recipeId) {
         return [];
     }
 }
+
 async function getTagsByRecipeId(recipeId) {
     try {
         const db = await connectDB();
@@ -110,6 +111,24 @@ async function getTagsByRecipeId(recipeId) {
     }
 }
 
+async function getAuthorDetailsByRecipeId(recipeId) {
+    try {
+        const db = await connectDB();
+        const recipe = await db.collection("recipes").findOne({ _id: parseInt(recipeId) });
+
+        if (!recipe || !recipe.authorId) {
+            return null; 
+        }
+
+        const author = await db.collection("users").findOne({ _id: recipe.authorId });
+
+        return author ? { username: author.username, email: author.email, bio: author.bio } : null;
+    } catch (err) {
+        console.error("Error fetching author details:", err);
+        return null;
+    }
+}
+
 // API Route to get the recipe
 exports.getRecipeById = async (req, res) => {
     try {
@@ -125,12 +144,68 @@ exports.getRecipeById = async (req, res) => {
         }
         const ingredients = await getIngredientsByRecipeId(recipeId);
         const reviews = await getReviewsByRecipeId(recipeId);
-
         const tags = await getTagsByRecipeId(recipeId);
+        const authorDetails = await getAuthorDetailsByRecipeId(recipeId);
 
-        res.json({ ...recipe, ingredients, tags, reviews }); // Merge both responses
+        res.json({ ...recipe, ingredients, tags, reviews, authorDetails }); 
     } catch (err) {
         console.error("Error fetching recipe:", err);
+        res.status(500).json({ error: "Internal server error" });
+    }
+};
+
+// API Route to search for recipes
+exports.searchRecipes = async (req, res) => {
+    try {
+        const keyword = req.params.keyword.trim();
+        if (!keyword) {
+            return res.status(400).json({ error: "Search keyword is required" });
+        }
+
+        const db = await connectDB();
+
+        const tag = await db.collection("tags").findOne({ name: keyword });
+        let recipes = [];
+
+        if (tag) {
+            console.log("Tag found:", tag);
+            const taggedRecipes = await db.collection("tagged").find({ tagId: tag._id }).toArray();
+            console.log("Tagged Recipes:", taggedRecipes); 
+
+            if (taggedRecipes.length === 0) {
+                return res.status(404).json({ message: `No recipes found for tag '${keyword}'` });
+            }
+
+            const recipeIds = taggedRecipes.map(t => t.recipeId);
+            recipes = await db.collection("recipes").find({
+                _id: { $in: recipeIds }
+            }).toArray();
+        } else {
+            recipes = await db.collection("recipes").find({
+                $or: [
+                    { name: { $regex: keyword, $options: "i" } },
+                    // { description: { $regex: keyword, $options: "i" } },
+                    // { ingredients: { $regex: keyword, $options: "i" } }
+                ]
+            }).toArray();
+        }
+
+        if (recipes.length === 0) {
+            return res.status(404).json({ message: `No matching recipes found for '${keyword}'` });
+        }
+
+        const fullRecipes = await Promise.all(recipes.map(async (recipe) => {
+            const ingredients = await getIngredientsByRecipeId(recipe._id);
+            const reviews = await getReviewsByRecipeId(recipe._id);
+            const tags = await getTagsByRecipeId(recipe._id);
+            const authorDetails = await getAuthorDetailsByRecipeId(recipe._id);
+
+            return { ...recipe, ingredients, tags, reviews, authorDetails };
+        }));
+
+        res.json(fullRecipes);
+    } catch (err) {
+        console.error("Error searching recipes:", err);
         res.status(500).json({ error: "Internal server error" });
     }
 };
