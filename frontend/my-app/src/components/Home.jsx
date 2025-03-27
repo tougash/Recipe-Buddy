@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import Header from "../helpers/Header";
 import SideBar from "../helpers/Sidebar";
 import Tag from "../helpers/Tag";
+import AvgReview from "../helpers/AvgReview";
 
 const BACKEND_URL = "http://localhost:8080";
 
@@ -126,7 +127,7 @@ const Home = () => {
                                             <Link to="/ViewRecipe" state={recipe}>{recipe.name}</Link>
                                         </h4>
                                         <p>By <b>{recipe.authorDetails?.username || "Unknown"}</b></p>
-                                        <p>Rating</p>
+                                        <p>Rating: <AvgReview ratings={recipe.reviews}/></p>
                                     </div>
                                     <div className="result_img">
                                         <div className="rectangle_result" />
