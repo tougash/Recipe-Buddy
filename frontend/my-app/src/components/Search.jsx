@@ -6,6 +6,7 @@ import "../styling/search_screen_style.css";
 import Header from "../helpers/Header";
 import SideBar from "../helpers/Sidebar";
 import Tag from "../helpers/Tag";
+import AvgReview from "../helpers/AvgReview";
 
 const BACKEND_URL = "http://localhost:8080";
 
@@ -34,7 +35,6 @@ const Search = () => {
             console.error("Error: something went wrong.", error);
         }
     };
-
     const handleInputChange = (event) => {
         setSearchQuery(event.target.value);
     };
@@ -83,7 +83,8 @@ const Search = () => {
                                             <Link to="/ViewRecipe" state={recipe}>{recipe.name}</Link>
                                         </h4>
                                         <p>By <b>{recipe.authorDetails?.username || "Unknown"}</b></p>
-                                        <p>Rating</p>
+                                        <p>Rating </p>
+                                        <AvgReview />
                                     </div>
                                     <div className="result_img">
                                         <div className="rectangle_result" />

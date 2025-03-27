@@ -12,6 +12,7 @@ import RecipeInformation from "../helpers/RecipeInformation";
 import IngredientsList from "../helpers/IngredientsList";
 import InstructionsList from "../helpers/InstructionsList";
 import Rating from "../helpers/ReviewRating";
+import AvgReview from "../helpers/AvgReview";
 
 import Review from "../helpers/Review";
 import { useNavigate, Link, useLocation} from 'react-router-dom';
@@ -24,7 +25,7 @@ const ViewRecipe = () => {
     const [count, setCount] = useState(0);
     const [rating, setRating] = useState(0);
     const [comment, setComment] = useState("");
-    const [review_components, update_review_components] = useState([]);
+    const [review_components, updateReviewComponents] = useState([]);
     const [username, setUsername] = useState("{username}");
     const [userId, setUserId] = useState("");
 
@@ -41,19 +42,6 @@ const ViewRecipe = () => {
             setUserId(decoded.userId);
         }
 
-        let reviews = [];
-        if (reviewList.length != data.reviews.length){
-            for (let i = 0; i < data.reviews.length; i++) {
-                //console.log(data.instructions[i])
-           //     reviewList.push({id:i, step: data.reviews[i]})
-            //}
-            let comment = data.reviews[i].comment;
-            let rating = data.reviews[i].rating;
-            let userId = data.reviews[i].authorId;
-            let r_username = data.reviews[i].authorUsername;
-            update_review_components(review_components.concat(<Review comment={comment} rating={rating} author={r_username}/>));
-            }
-        }
     }, []);
     
 
@@ -107,7 +95,7 @@ const ViewRecipe = () => {
     };
 
     async function submitReview(ev){
-        update_review_components(review_components.concat(<Review comment={comment} rating={rating} author={username}/>));
+        updateReviewComponents(review_components.concat(<Review comment={comment} rating={rating} authorUsername={username}/>));
 
         ev.preventDefault();
         await fetch (`${BACKEND_URL}/reviews/addReview`, {
@@ -150,8 +138,11 @@ const ViewRecipe = () => {
     
 
         <div id="review-section">
-                <h3 className="view_sec_title">Reviews </h3>
+                <h3 className="view_sec_title">Reviews <AvgReview ratings={data.reviews}/> </h3>
             <div className="reviews-container">
+                {data.reviews.length > 0 && data.reviews.map(review => (
+                <Review {...review} /> 
+            ))}
                 {review_components}
             </div>
 

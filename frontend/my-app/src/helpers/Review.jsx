@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FaArrowLeft, FaBookmark, FaSave, FaSearch, FaShare } from "react-icons/fa";
 
-function Review({comment, rating, author}) {
+function Review({comment, rating, authorUsername}) {
 
     let stars;
     switch (rating) {
@@ -29,7 +29,7 @@ function Review({comment, rating, author}) {
         <div className="review-container">
         <p>{comment}</p>
         <p>{rating}.0 {stars}</p>
-        <p>- {author}</p>
+        <p>- {authorUsername}</p>
         </div>
     );
 }
