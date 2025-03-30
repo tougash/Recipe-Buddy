@@ -1,12 +1,13 @@
 const { ObjectId } = require("mongodb");
 const { connectDB } = require("../database.js");
 const mongoose = require("mongoose");
+const fs = require('node:fs')
 
 const jwt = require("jsonwebtoken");
 const config = require("../config.json");
 
 
-async function addRecipe(name, authorId, description, prepTime, cookTime, serves, instructions, ingredients, tags) {
+async function addRecipe(name, authorId, description, prepTime, cookTime, serves, instructions, ingredients, tags, image) {
     const db = await connectDB();
     
     // Get the latest _id and increment it
@@ -21,7 +22,21 @@ async function addRecipe(name, authorId, description, prepTime, cookTime, serves
             await addTag(newId, tags[i]);
         }
     }
+    await addImage(newId, image)
     await db.collection("recipes").insertOne({ _id: newId, name, authorId, description, prepTime,cookTime,serves, instructions});
+}
+
+async function addImage(recipe_id, image)
+{
+    const db = await connectDB();
+    const lastRecipe = await db.collection("images").find().sort({ _id: -1 }).limit(1).toArray();
+    const newId = lastRecipe.length > 0 ? lastRecipe[0]._id + 1 : 1001;
+    const buffer = base64ToFile(image)
+    fs.writeFile("./assets/" + recipe_id + ".jpg", buffer, err => {
+        if (err) {
+            console.error(err)
+    } })
+    await db.collection("images").insertOne({_id:newId, recipe_id:recipe_id, image_name: "" +recipe_id + ".jpg"})
 }
 
 async function addIngredient(recipe_id, measurement, name, value) {
@@ -48,8 +63,7 @@ exports.createRecipe = async (req, res) => {
     //session.startTransaction();
     let tokenHeaderKey = config.tokenHeaderKey
     let token = req.header(tokenHeaderKey);
-    console.log(req.body)
-    const { name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tags } = req.body;
+    const { name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tags, image } = req.body;
     
     if(!token || !name || !authorId)
     {
@@ -59,7 +73,7 @@ exports.createRecipe = async (req, res) => {
     }
 
     try {
-        await addRecipe(name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tags);
+        await addRecipe(name, authorId, description, prepTime,cookTime,serves, instructions, ingredient_list, tags, image);
 
         //await session.commitTransaction();
         //session.endSession();
@@ -172,3 +186,16 @@ exports.getRecipesByUserId = async (req, res) => {
         res.status(500).json({ error: "Internal server error" });
     }
 };
+
+function base64ToFile(base64String) {
+    // Remove data URL scheme if present
+    const base64Data = base64String.replace(/^data:.+;base64,/, '');
+    const byteCharacters = atob(base64Data); // Decode Base64 string
+    const byteNumbers = new Array(byteCharacters.length);
+
+    for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+    }
+
+    return byteArray = new Uint8Array(byteNumbers);
+}

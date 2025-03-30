@@ -29,14 +29,15 @@ async function connectDB() {
 }
 
 async function setupDB() {
-    // *NOTE*: use the lines below if old data persists
+    //*NOTE*: use the lines below if old data persists
     // await db.collection("users").deleteMany({});
     // await db.collection("recipes").deleteMany({});
     // await db.collection("ingredients").deleteMany({});
     // await db.collection("tags").deleteMany({});
     // await db.collection("tagged").deleteMany({});
     // await db.collection("reviews").deleteMany({});
-    //await db.collection("saved").deleteMany({});
+    // await db.collection("images").deleteMany({});
+    // await db.collection("saved").deleteMany({});
     // console.log("Old user data cleared");
 
     try {
@@ -100,6 +101,15 @@ async function setupDB() {
     } catch (err) {
         if (err.codeName !== "NamespaceExists") {
             console.error("Saved recipe table creation error:", err);
+        }
+    }
+
+    try {
+        await db.createCollection("images");
+        console.log("Images table created!");
+    } catch (err) {
+        if (err.codeName !== "NamespaceExists") {
+            console.error("Images table creation error:", err);
         }
     }
 
@@ -193,6 +203,21 @@ async function setupDB() {
             console.log("Saved recipe data inserted");
         } catch (err) {
             console.error("Saved recipe data insert error:", err);
+        }
+    }
+
+    const imageCount = await db.collection("images").countDocuments();
+    if (imageCount === 0) {
+        const imageData = [
+            { _id: 101, recipe_id:1, image_name:"1.jpg" },
+        ];
+
+
+        try {
+            await db.collection("images").insertMany(imageData);
+            console.log("image data inserted");
+        } catch (err) {
+            console.error("image data insert error:", err);
         }
     }
 

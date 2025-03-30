@@ -48,9 +48,10 @@ app.use((req, res, next) => {
 // Body Parser for incoming JSON
 const bodyParser = require("body-parser");
 app.use(bodyParser.urlencoded({
+    limit:"12mb",
     extended: true
 }));
-app.use(bodyParser.json());
+app.use(bodyParser.json({limit:"12mb"}));
 
 connectDB();
 

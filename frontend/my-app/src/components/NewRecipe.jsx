@@ -16,7 +16,7 @@ const BACKEND_URL = "http://localhost:8080";
 
 function NewRecipe()
 {
-    const new_recipe = {name:"", authorId:0,description:"", prepTime:0,cookTime:0,serves:0, instructions:[], ingredient_list:[], tags:[]}
+    const new_recipe = {name:"", authorId:0,description:"", prepTime:0,cookTime:0,serves:0, instructions:[], ingredient_list:[], tags:[], image:[]}
     const dispatch = useDispatch();
     const allTags = useSelector((state) => state.tags.items);
     const tagsStatus = useSelector((state) => state.tags.status);
@@ -29,6 +29,7 @@ function NewRecipe()
     // Inputs from this class
     var [recipe_name, setName] = useState('New Recipe');
     var [image, setImage] = useState(require("../assets/lasagna.png"));
+    var [imageData, setImageData] = useState('')
     var [description, setDescription] = useState('');
     var [prepTime, setPrep] = useState(0);
     var [cookTime, setCook] = useState(0);
@@ -73,16 +74,36 @@ function NewRecipe()
         }
     };
 
-    function swapImage(e)
+    async function swapImage(e)
     {
         try
         {
             setImage(URL.createObjectURL(e.target.files[0]));
+            var base64 = await readFileDataAsBase64(e)
+            setImageData(base64)
         }
         catch(e)
         {
             console.log(e);
         }
+    }
+
+    function readFileDataAsBase64(e) {
+        const file = e.target.files[0];
+    
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+    
+            reader.onload = (event) => {
+                resolve(event.target.result);
+            };
+    
+            reader.onerror = (err) => {
+                reject(err);
+            };
+    
+            reader.readAsDataURL(file);
+        });
     }
 
     // Put all information from state variables into one object
@@ -105,7 +126,8 @@ function NewRecipe()
         new_recipe.serves = serves;
         new_recipe.instructions = instruction_list;
         new_recipe.tags = selectedTags;
-
+        //console.log(imageData)
+        new_recipe.image = imageData;
         for(let i = 0; i < ingredient_components.length; i++)
         {
             new_recipe.ingredient_list.push({value:measurements[i],unit:units[i], ingredient:ingredients[i]});
